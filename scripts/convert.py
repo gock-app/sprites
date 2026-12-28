@@ -235,10 +235,24 @@ def pink_river_dolphin():
     f = shared(surfacing='pink-river-dolphin-surfacing', diving='pink-river-dolphin-diving'); return {**f, **shared(jumping='pink-river-dolphin-jumping')}
 def blue_morpho(): return shared(flying='blue-morpho-flying', resting='blue-morpho-resting')
 
+# Those of the winter.
+def runner(name):                           # it runs in the first two poses of its drawing, and stays in the others
+    return {'near-going': poses(name, 2, 2)[:2], 'near-staying': tight(cells(name)[2:])}
+def snowshoe_hare(): return runner('snowshoe-hare')
+def ermine(): return runner('ermine')
+def cardinal(): return {'near': flaps('cardinal', 6, rows=1), 'perched': tight(cells('cardinal-perched'))}
+def snowy_owl(): return {'near': flaps('snowy-owl', rows=1), 'perched': tight(cells('snowy-owl-perched'))}
+def moose():                                # it has one drawing: it blinks, and its head goes down to smell the snow
+    stand = tight(poses('moose', 1, 1))[0]; blink = [r[:] for r in stand]; blink[16][50:52] = [stand[16][49]]*2; blink[17][50:52] = [stand[21][36]]*2
+    def lower(n): return [r[:43] + d[43:] if y > 28 else d for y, (r, d) in enumerate(zip(stand, nod(stand, 31, 45, n)))]   # not its legs
+    walk, *stay = walking('moose', stand, blink, *map(lower, (1, 2, 3))); f = sum(stay, [])
+    return {'walking': walk, 'standing': f[:2], 'smelling': f[2:]}
+
 RECIPES = [birds, fish, ducks, squirrel, rabbit, ufo, adrift, gock, butterfly, dragonfly, firefly, frog, otter, turtle, kingfisher, woodpecker, fox, nessie,
            owl, raccoon, deer, beaver, heron, hummingbird, bat, bee, crow, goose, loon, swan,
            amazon_parrot, blue_and_yellow_macaw, hyacinth_macaw, scarlet_macaw, toco_toucan, capybara, giant_anteater, jaguar, maned_wolf,
-           golden_lion_tamarin, sloth, anaconda, caiman, pink_river_dolphin, blue_morpho]
+           golden_lion_tamarin, sloth, anaconda, caiman, pink_river_dolphin, blue_morpho,
+           snowshoe_hare, ermine, cardinal, snowy_owl, moose]
 
 def write(folder, animal, drawn):
     n = save(folder, animal, drawn); print(animal, n, 'poses' + ''.join(f'; stride {v}{k[len(animal):]}' for k, v in STRIDES.items() if k.split(' at ')[0] == animal))

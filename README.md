@@ -80,6 +80,11 @@ squares into one.
 | `caiman` | `caiman-swimming`, `caiman-diving` and `caiman-basking` | 16 | 2×2 | full |
 | `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` and `pink-river-dolphin-jumping` | 16 | 2×2 | full |
 | `blue_morpho` | `blue-morpho-flying` and `blue-morpho-resting` | 32 | 2×2 | full |
+| `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | full |
+| `ermine` | `ermine` | 32 | 2×2 | full |
+| `cardinal` | `cardinal` and `cardinal-perched` | 32 | 2×1, 2×2 | full; it flaps by code |
+| `snowy_owl` | `snowy-owl` and `snowy-owl-perched` | 16 | 2×1, 2×2 | full; it flaps by code |
+| `moose` | `moose` | 16 | 1 | full; it walks, blinks and lowers its head by code |
 
 ## The picture of an animal
 
@@ -106,8 +111,8 @@ The poses are called `near-1`, `near-2` and so on, and those are the names that 
 
 ## Walks made by code
 
-The fox, the jaguar, the maned wolf, the giant anteater, the capybara, the deer, the raccoon and the golden lion tamarin have one drawing
-for their walk. `walk.py` makes the 12 poses of it: the legs go back on the ground and fold in the air, the body goes up and down by one
+The fox, the jaguar, the maned wolf, the giant anteater, the capybara, the deer, the raccoon, the golden lion tamarin and the moose have
+one drawing for their walk. `walk.py` makes the 12 poses of it: the legs go back on the ground and fold in the air, the body goes up and down by one
 square, and the tail sways. Squares only move, so nothing gets blurred, and the body is the same in all of the poses. A square
 never sticks out alone from a leg or from the tail, and the tiny holes between two crossing legs are closed. What you mark as a near leg must
 not have squares of the far one: they would walk along with it.
@@ -146,8 +151,8 @@ Save it as [FULL PATH, such as C:\...\new\puma.png].
 
 ## Flaps made by code
 
-The macaws, the parrot, the toucan, the owl, the heron, the crow, the hummingbird and the bat have two drawings to fly: with their wings up
-and with their wings down. `wing.py` makes the poses between them: the body stays still, and a wing only gets shorter or longer from the
+The macaws, the parrot, the toucan, the owls, the heron, the crow, the cardinal, the hummingbird and the bat have two drawings to fly: with
+their wings up and with their wings down. `wing.py` makes the poses between them: the body stays still, and a wing only gets shorter or longer from the
 shoulder on. To make it shorter it leaves the same rows of the whole wing out, so nothing blurs and a stripe stays a stripe.
 
 In a recipe, `flaps('owl')` makes 8 poses out of the sheet `owl`, and `flaps('crow', 6)` makes 6, which are enough for the small ones. The

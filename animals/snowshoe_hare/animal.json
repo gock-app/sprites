@@ -1,0 +1,72 @@
+{
+  "id": "snowshoe_hare",
+  "translations": {
+    "en-US": {
+      "name": "Snowshoe hare",
+      "about": "Hops on the snow, mostly at dawn and dusk. Only in winter."
+    },
+    "es-ES": {
+      "name": "Liebre blanca",
+      "about": "Salta por la nieve, sobre todo al amanecer y al atardecer. Solo en invierno."
+    },
+    "pt-BR": {
+      "name": "Lebre branca",
+      "about": "Pula pela neve, mais ao amanhecer e ao entardecer. Só no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "winter": {
+      "sunrise": 14,
+      "morning": 12,
+      "afternoon": 8,
+      "sunset": 16,
+      "night": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "moves": "visit",
+  "speed": 36,
+  "hop": 0.35,
+  "flock": [1, 1],
+  "stay": [20, 50],
+  "places": [
+    {
+      "name": "middle rock",
+      "drawing": "near",
+      "path": [[-16, 352], [60, 348], [108, 336], [138, 322]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [250, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [430, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [29, 16],
+      "poses": 2
+    },
+    {
+      "name": "near-staying",
+      "size": [21, 24],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"],
+      "staying": ["near-staying-1", "near-staying-2"]
+    }
+  }
+}

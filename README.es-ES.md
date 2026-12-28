@@ -80,6 +80,11 @@ conversor junta varios en uno.
 | `caiman` | `caiman-swimming`, `caiman-diving` y `caiman-basking` | 16 | 2×2 | entero |
 | `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` y `pink-river-dolphin-jumping` | 16 | 2×2 | entero |
 | `blue_morpho` | `blue-morpho-flying` y `blue-morpho-resting` | 32 | 2×2 | entero |
+| `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | entero |
+| `ermine` | `ermine` | 32 | 2×2 | entero |
+| `cardinal` | `cardinal` y `cardinal-perched` | 32 | 2×1, 2×2 | entero; bate las alas por código |
+| `snowy_owl` | `snowy-owl` y `snowy-owl-perched` | 16 | 2×1, 2×2 | entero; bate las alas por código |
+| `moose` | `moose` | 16 | 1 | entero; camina, parpadea y baja la cabeza por código |
 
 ## La imagen de un animal
 
@@ -106,7 +111,7 @@ Las poses se llaman `near-1`, `near-2` y así sucesivamente, y esos son los nomb
 
 ## Caminatas hechas por código
 
-El zorro, el jaguar, el aguará guazú, el oso hormiguero, el carpincho, el ciervo, el mapache y el tití león dorado tienen un solo dibujo
+El zorro, el jaguar, el aguará guazú, el oso hormiguero, el carpincho, el ciervo, el mapache, el tití león dorado y el alce tienen un solo dibujo
 para caminar. `walk.py` hace las 12 poses a partir de él: las patas retroceden en el suelo y se doblan en el aire, el cuerpo sube y baja un
 cuadrado, y la cola se balancea. Los cuadrados solo cambian de lugar, así que nada se difumina, y el cuerpo es el mismo en todas las poses.
 Un cuadrado nunca sobresale solo de una pata o de la cola, y los huecos mínimos entre dos patas que se cruzan se cierran. Lo que marques como
@@ -147,7 +152,7 @@ Guárdala en [RUTA COMPLETA, como C:\...\new\puma.png].
 
 ## Aleteos hechos por código
 
-Los guacamayos, el loro, el tucán, el búho, la garza, el cuervo, el colibrí y el murciélago tienen dos dibujos para volar: con las alas
+Los guacamayos, el loro, el tucán, los búhos, la garza, el cuervo, el cardenal, el colibrí y el murciélago tienen dos dibujos para volar: con las alas
 arriba y con las alas abajo. `wing.py` hace las poses intermedias: el cuerpo queda quieto, y el ala solo se acorta y se alarga desde el
 hombro. Para acortarla deja fuera las mismas filas del ala entera, así que nada se difumina y las franjas siguen enteras.
 

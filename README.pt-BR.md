@@ -79,6 +79,11 @@ vários em um.
 | `caiman` | `caiman-swimming`, `caiman-diving` e `caiman-basking` | 16 | 2×2 | inteiro |
 | `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` e `pink-river-dolphin-jumping` | 16 | 2×2 | inteiro |
 | `blue_morpho` | `blue-morpho-flying` e `blue-morpho-resting` | 32 | 2×2 | inteiro |
+| `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | inteiro |
+| `ermine` | `ermine` | 32 | 2×2 | inteiro |
+| `cardinal` | `cardinal` e `cardinal-perched` | 32 | 2×1, 2×2 | inteiro; bate as asas por código |
+| `snowy_owl` | `snowy-owl` e `snowy-owl-perched` | 16 | 2×1, 2×2 | inteiro; bate as asas por código |
+| `moose` | `moose` | 16 | 1 | inteiro; anda, pisca e abaixa a cabeça por código |
 
 ## A imagem de um bicho
 
@@ -105,7 +110,7 @@ As poses se chamam `near-1`, `near-2` e assim por diante, e são esses os nomes 
 
 ## Caminhadas feitas por código
 
-A raposa, a onça, o lobo-guará, o tamanduá, a capivara, o veado, o guaxinim e o mico-leão-dourado têm um desenho só para andar. O `walk.py`
+A raposa, a onça, o lobo-guará, o tamanduá, a capivara, o veado, o guaxinim, o mico-leão-dourado e o alce têm um desenho só para andar. O `walk.py`
 faz as 12 poses a partir dele: as patas recuam no chão e dobram no ar, o corpo sobe e desce um quadradinho, e a cauda balança. Os
 quadradinhos só mudam de lugar, então nada borra, e o corpo é o mesmo em todas as poses. Um quadradinho nunca fica
 sobrando sozinho em uma perna ou no rabo, e os buraquinhos entre duas pernas que se cruzam são fechados. O que você marca como perna da frente
@@ -146,7 +151,7 @@ Salve em [CAMINHO COMPLETO, como C:\...\new\puma.png].
 
 ## Asas batidas por código
 
-As araras, o papagaio, o tucano, a coruja, a garça, o corvo, o beija-flor e o morcego têm dois desenhos para voar: com as asas para cima e
+As araras, o papagaio, o tucano, as corujas, a garça, o corvo, o cardeal, o beija-flor e o morcego têm dois desenhos para voar: com as asas para cima e
 com as asas para baixo. O `wing.py` faz as poses do meio: o corpo fica parado, e a asa só encurta e alonga a partir do ombro. Para encurtar,
 ele deixa de fora as mesmas linhas da asa inteira, então nada borra e as listras continuam inteiras.
 

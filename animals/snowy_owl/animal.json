@@ -1,0 +1,100 @@
+{
+  "id": "snowy_owl",
+  "translations": {
+    "en-US": {
+      "name": "Snowy owl",
+      "about": "Crosses the sky, or lands on a branch or on a rock, at dusk and at night. Only in winter."
+    },
+    "es-ES": {
+      "name": "Búho nival",
+      "about": "Cruza el cielo, o se posa en una rama o en una roca, al atardecer y de noche. Solo en invierno."
+    },
+    "pt-BR": {
+      "name": "Coruja-das-neves",
+      "about": "Cruza o céu, ou pousa num galho ou numa pedra, ao entardecer e à noite. Só no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "winter": {
+      "sunset": 8,
+      "night": 18
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "moves": "visit",
+  "speed": 31,
+  "hop": 0,
+  "stride": 2.2,
+  "flock": [1, 1],
+  "stay": [15, 40],
+  "places": [
+    {
+      "name": "thick branch",
+      "drawing": "near",
+      "path": [[-24, 130], [60, 109], [112, 96]],
+      "rest": 15
+    },
+    {
+      "name": "middle rock",
+      "drawing": "near",
+      "path": [[676, 110], [420, 200], [220, 290], [138, 322]],
+      "rest": 30
+    },
+    {
+      "name": "sky over the lake",
+      "drawing": "flying",
+      "scale": 0.75,
+      "moves": "fly",
+      "speed": 26,
+      "beat": 20,
+      "flock": [1, 1],
+      "path": [[-32, 118], [200, 102], [420, 112], [672, 96]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [30, 33],
+      "poses": 8
+    },
+    {
+      "name": "perched",
+      "size": [15, 21],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "flying": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-7", "near-8", "near-7", "near-6", "near-5", "near-4", "near-3", "near-2"]
+    },
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-7", "near-8", "near-7", "near-6", "near-5", "near-4", "near-3", "near-2"],
+      "staying": ["perched-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.14, 0.26],
+          "rate": 1,
+          "frames": ["perched-2"]
+        },
+        {
+          "name": "look",
+          "often": 2,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["perched-4"]
+        },
+        {
+          "name": "watch",
+          "often": 1,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["perched-3"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "moose",
+  "translations": {
+    "en-US": {
+      "name": "Moose",
+      "about": "Walks slowly through the snow at dawn, at dusk or at night. Rare, and only in winter."
+    },
+    "es-ES": {
+      "name": "Alce",
+      "about": "Camina despacio por la nieve al amanecer, al atardecer o de noche. Raro, y solo en invierno."
+    },
+    "pt-BR": {
+      "name": "Alce",
+      "about": "Caminha devagar pela neve ao amanhecer, ao entardecer ou à noite. Raro, e só no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "winter": {
+      "sunrise": 5,
+      "sunset": 4,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "moves": "visit",
+  "speed": 26,
+  "stride": 5.33,
+  "flock": [1, 1],
+  "stay": [20, 50],
+  "places": [
+    {
+      "name": "cabin grass",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[668, 236], [610, 238], [572, 240]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [63, 46],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [63, 46],
+      "poses": 2
+    },
+    {
+      "name": "smelling",
+      "size": [63, 46],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "smell",
+          "often": 1,
+          "secs": [2, 5],
+          "rate": 3,
+          "frames": ["smelling-1", "smelling-2", "smelling-3", "smelling-3", "smelling-3", "smelling-2"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "cardinal",
+  "translations": {
+    "en-US": {
+      "name": "Cardinal",
+      "about": "Lands on the cabin, on the pier or on the bare tree, and sings. Only in winter."
+    },
+    "es-ES": {
+      "name": "Cardenal rojo",
+      "about": "Se posa en la cabaña, en el muelle o en el árbol sin hojas, y canta. Solo en invierno."
+    },
+    "pt-BR": {
+      "name": "Cardeal vermelho",
+      "about": "Pousa na cabana, no píer ou na árvore sem folhas, e canta. Só no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "winter": {
+      "sunrise": 18,
+      "morning": 25,
+      "afternoon": 22,
+      "sunset": 15
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "moves": "visit",
+  "speed": 40,
+  "hop": 0,
+  "stride": 1.6,
+  "flock": [1, 1],
+  "stay": [12, 32],
+  "places": [
+    {
+      "name": "cabin ridge",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[666, 96], [595, 115], [545, 150], [513, 175]],
+      "rest": 15
+    },
+    {
+      "name": "pier post",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[-20, 110], [180, 150], [330, 215], [367, 238]],
+      "rest": 15
+    },
+    {
+      "name": "thick branch",
+      "drawing": "near",
+      "path": [[-24, 128], [60, 108], [112, 96]],
+      "rest": 15
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [16, 18],
+      "poses": 6
+    },
+    {
+      "name": "perched",
+      "size": [13, 11],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-5", "near-4", "near-3", "near-2"],
+      "staying": ["perched-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.14, 0.26],
+          "rate": 1,
+          "frames": ["perched-2"]
+        },
+        {
+          "name": "peck",
+          "often": 1,
+          "secs": [0.8, 1.8],
+          "rate": 3,
+          "frames": ["perched-3", "perched-1"]
+        },
+        {
+          "name": "sing",
+          "often": 2,
+          "secs": [1, 2.4],
+          "rate": 5,
+          "frames": ["perched-4", "perched-1"]
+        }
+      ]
+    }
+  }
+}
