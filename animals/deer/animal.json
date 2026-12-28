@@ -1,0 +1,100 @@
+{
+  "id": "deer",
+  "translations": {
+    "en-US": {
+      "name": "Deer",
+      "about": "Walks on the grass by the cabin at dawn or dusk."
+    },
+    "es-ES": {
+      "name": "Ciervo",
+      "about": "Camina por la hierba junto a la cabaña al amanecer o al atardecer."
+    },
+    "pt-BR": {
+      "name": "Cervo",
+      "about": "Caminha pelo gramado da cabana ao amanhecer ou ao entardecer."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 6,
+      "sunset": 6
+    },
+    "summer": {
+      "sunrise": 5,
+      "sunset": 5
+    },
+    "autumn": {
+      "sunrise": 8,
+      "sunset": 8
+    },
+    "winter": {
+      "sunrise": 4,
+      "sunset": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow"],
+  "moves": "visit",
+  "speed": 17,
+  "stride": 3.0,
+  "flock": [1, 1],
+  "stay": [15, 40],
+  "places": [
+    {
+      "name": "cabin grass",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[664, 236], [610, 238], [570, 240]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [38, 25],
+      "poses": 12
+    },
+    {
+      "name": "resting",
+      "size": [38, 25],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["resting-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["resting-2"]
+        },
+        {
+          "name": "look",
+          "often": 1,
+          "secs": [1, 3],
+          "rate": 4,
+          "frames": ["resting-3", "resting-3", "resting-3", "resting-4"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "heron",
+  "translations": {
+    "en-US": {
+      "name": "Heron",
+      "about": "Crosses the lake in daylight."
+    },
+    "es-ES": {
+      "name": "Garza",
+      "about": "Cruza el lago de día."
+    },
+    "pt-BR": {
+      "name": "Garça",
+      "about": "Cruza o lago durante o dia."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 5,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 10,
+      "morning": 7,
+      "afternoon": 5,
+      "sunset": 9
+    },
+    "autumn": {
+      "sunrise": 7,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 6
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "fly",
+  "speed": 24,
+  "beat": 19,
+  "flock": [1, 1],
+  "places": [
+    {
+      "name": "sky over the lake",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[-32, 118], [200, 104], [420, 112], [672, 96]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [42, 29],
+      "poses": 8
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-7", "near-8", "near-7", "near-6", "near-5", "near-4", "near-3", "near-2"]
+    }
+  }
+}

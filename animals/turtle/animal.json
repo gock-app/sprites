@@ -1,0 +1,66 @@
+{
+  "id": "turtle",
+  "translations": {
+    "en-US": {
+      "name": "Turtle",
+      "about": "By day, in dry weather, puts its head out and swims for a while. In spring and summer."
+    },
+    "es-ES": {
+      "name": "Tortuga",
+      "about": "De día, con tiempo seco, asoma la cabeza y nada un rato. En primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Tartaruga",
+      "about": "De dia, com tempo seco, põe a cabeça para fora e nada um pouco. Na primavera e no verão."
+    }
+  },
+  "family": "reptiles",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 10,
+      "afternoon": 12,
+      "sunset": 5
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 15,
+      "afternoon": 15,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "dive",
+  "speed": 5,
+  "beat": 0.7,
+  "flock": [1, 1],
+  "stay": [60, 130],
+  "pauses": [4, 10],
+  "places": [
+    {
+      "name": "water of the turtle",
+      "drawing": "near",
+      "scale": 0.67
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [29, 8],
+      "poses": 3
+    },
+    {
+      "name": "near-rising",
+      "size": [29, 8],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"],
+      "rising": ["near-rising-1", "near-rising-2", "near-rising-3", "near-rising-4"],
+      "diving": ["near-rising-4", "near-rising-3", "near-rising-2", "near-rising-1"]
+    }
+  }
+}

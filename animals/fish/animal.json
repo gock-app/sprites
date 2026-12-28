@@ -1,0 +1,149 @@
+{
+  "id": "fish",
+  "translations": {
+    "en-US": {
+      "name": "Fish",
+      "about": "Rain or shine. Except in winter."
+    },
+    "es-ES": {
+      "name": "Peces",
+      "about": "Con o sin lluvia. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Peixes",
+      "about": "Com ou sem chuva. Exceto no inverno."
+    }
+  },
+  "family": "fish",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 30,
+      "morning": 25,
+      "afternoon": 20,
+      "sunset": 30,
+      "night": 15
+    },
+    "summer": {
+      "sunrise": 35,
+      "morning": 25,
+      "afternoon": 20,
+      "sunset": 35,
+      "night": 20
+    },
+    "autumn": 20
+  },
+  "moves": "jump",
+  "speed": 16,
+  "flock": [2, 4],
+  "stay": [45, 90],
+  "places": [
+    {
+      "name": "water of the fish",
+      "drawing": "near"
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [12, 11],
+      "poses": 3
+    },
+    {
+      "name": "koi-near-going",
+      "size": [14, 12],
+      "poses": 3
+    },
+    {
+      "name": "trout-near-going",
+      "size": [16, 13],
+      "poses": 3
+    },
+    {
+      "name": "perch-near-going",
+      "size": [13, 9],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2", "near-going-3"]
+    }
+  },
+  "kinds": [
+    {
+      "name": "silver",
+      "translations": {
+        "en-US": {
+          "name": "Silver fish"
+        },
+        "es-ES": {
+          "name": "Pez plateado"
+        },
+        "pt-BR": {
+          "name": "Peixe prateado"
+        }
+      }
+    },
+    {
+      "name": "koi",
+      "translations": {
+        "en-US": {
+          "name": "Koi"
+        },
+        "es-ES": {
+          "name": "Carpa koi"
+        },
+        "pt-BR": {
+          "name": "Carpa koi"
+        }
+      },
+      "chance": 25,
+      "drawings": {
+        "near": {
+          "going": ["koi-near-going-1", "koi-near-going-2", "koi-near-going-3"]
+        }
+      }
+    },
+    {
+      "name": "trout",
+      "translations": {
+        "en-US": {
+          "name": "Trout"
+        },
+        "es-ES": {
+          "name": "Trucha"
+        },
+        "pt-BR": {
+          "name": "Truta"
+        }
+      },
+      "chance": 25,
+      "drawings": {
+        "near": {
+          "going": ["trout-near-going-1", "trout-near-going-2", "trout-near-going-3"]
+        }
+      }
+    },
+    {
+      "name": "perch",
+      "translations": {
+        "en-US": {
+          "name": "Perch"
+        },
+        "es-ES": {
+          "name": "Perca"
+        },
+        "pt-BR": {
+          "name": "Perca"
+        }
+      },
+      "chance": 20,
+      "drawings": {
+        "near": {
+          "going": ["perch-near-going-1", "perch-near-going-2", "perch-near-going-3"]
+        }
+      }
+    }
+  ]
+}

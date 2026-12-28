@@ -1,0 +1,128 @@
+{
+  "fox": {
+    "gait": "trot",
+    "wide": {"hind": [4.2, 2.8, 2.5, 2.5], "front": [3.2, 2.6, 2.5, 2.5]},
+    "legs": {
+      "hind near": {"cut": [[14, 11, 14]], "hip": 12.5, "lean": -0.5},
+      "front near": {"cut": [[14, 27, 30]], "hip": 27, "lean": -0.8},
+      "hind far": {"cut": [[14, 15, 18]], "hip": 16.5, "lean": -0.5},
+      "front far": {"cut": [[14, 23, 26]], "hip": 24, "lean": -0.8}
+    },
+    "clear": [[14, 0, 99]],
+    "tail": {"root": 12, "from": 5, "sway": 0.8},
+    "tones": {
+      "near": {"#75111e": "#8b1921"},
+      "far": {"#8b1921": "#75111e"}
+    }
+  },
+  "jaguar": {
+    "gait": "walk",
+    "legs": {
+      "hind near": {"cut": [[19, 17, 33], [20, 17, 32], [21, 17, 30], [23, 17, 28]], "joint": 3, "hip": 27, "lean": -2},
+      "front near": {"cut": [[20, 44, 50], [23, 44, 49], [28, 44, 50]], "joint": 4, "hip": 47, "lean": -1},
+      "hind far": {"like": "hind near", "joint": 3, "hip": 30, "lean": -2},
+      "front far": {"like": "front near", "joint": 4, "hip": 50, "lean": -1}
+    },
+    "clear": [[19, 17, 36], [20, 44, 56]],
+    "tail": {"root": 13, "from": 9, "sway": 1.6, "slow": true},
+    "tones": {
+      "far": {
+        "#f69c1a": "#602016", "#febc28": "#602016", "#e6841a": "#602016", "#c6661e": "#602016",
+        "#923e18": "#602016", "#f6c896": "#602016", "#fee2ba": "#602016", "#602016": "#41120e"
+      }
+    }
+  },
+  "maned_wolf": {
+    "gait": "trot",
+    "wide": {"hind": [6, 4, 3, 2.8], "front": [4.4, 3.6, 3, 2.8]},
+    "legs": {
+      "hind near": {"cut": [[25, 12, 19], [26, 11, 17], [28, 9, 15]], "joint": 2.5, "hip": 16, "lean": -2},
+      "front near": {"cut": [[25, 29, 33], [36, 29, 34]], "joint": 3, "lean": -1},
+      "hind far": {"cut": [[25, 19, 24], [26, 17, 24], [29, 15, 24]], "joint": 2.5, "lean": -2},
+      "front far": {"cut": [[25, 33, 40], [36, 35, 40]], "joint": 3, "lean": -1}
+    },
+    "clear": [[25, 5, 54]],
+    "tail": {"root": 13, "from": 12, "sway": 1.2, "slow": true},
+    "tones": {
+      "near": {"#300418": "#401420"},
+      "far": {"#401420": "#300418"}
+    }
+  },
+  "capybara": {
+    "gait": "walk",
+    "legs": {
+      "hind near": {"cut": [[13, 1, 4], [15, 2, 5]], "hip": 2.5, "lean": 0.5},
+      "front near": {"cut": [[13, 13, 16]], "hip": 13.5},
+      "hind far": {"like": "hind near", "hip": 5, "lean": 0.5},
+      "front far": {"like": "front near", "hip": 16}
+    },
+    "clear": [[13, 0, 25]],
+    "tones": {
+      "far": {"#8b4226": "#753123", "#613424": "#291a22"}
+    }
+  },
+  "giant_anteater": {
+    "gait": "walk",
+    "legs": {
+      "hind near": {"cut": [[13, 14, 23]], "joint": 2.5, "hip": 18.5, "lean": -0.5},
+      "front near": {"cut": [[13, 23, 30]], "joint": 3, "hip": 27, "lean": -1},
+      "hind far": {"like": "hind near", "joint": 2.5, "hip": 21, "lean": -0.5},
+      "front far": {"cut": [[13, 30, 38]], "joint": 3, "hip": 30, "lean": -1}
+    },
+    "clear": [[13, 14, 51]],
+    "tail": {"root": 14, "from": 0, "sway": 1, "slow": true},
+    "tones": {
+      "far": {"#543a35": "#442325", "#3f2122": "#291a1c", "#442325": "#291a1c"}
+    }
+  },
+  "deer": {
+    "gait": "walk",
+    "wide": {"hind": [5, 3.2, 2.6, 2.6], "front": [3.6, 2.8, 2.6, 2.6]},
+    "foot": 0,
+    "legs": {
+      "hind near": {"cut": [[16, 5, 8]], "joint": 2, "hip": 6.5},
+      "front near": {"cut": [[16, 23, 25]], "joint": 2, "hip": 23, "lean": -0.5},
+      "hind far": {"cut": [[16, 10, 13]], "joint": 2, "hip": 9},
+      "front far": {"cut": [[16, 27, 29]], "joint": 2, "hip": 26.5, "lean": -0.5}
+    },
+    "clear": [[16, 0, 38]],
+    "tones": {
+      "far": {"#8e4727": "#6d3b2c", "#6d3b2c": "#5a3025"}
+    }
+  },
+  "raccoon": {
+    "gait": "walk",
+    "wide": {"hind": [3.6, 2.8, 2.4, 2.6], "front": [3, 2.6, 2.4, 2.6]},
+    "foot": 0,
+    "legs": {
+      "hind near": {"cut": [[10, 8, 11]], "hip": 10.5},
+      "front near": {"cut": [[10, 20, 22]], "hip": 20.5},
+      "hind far": {"cut": [[10, 12, 15]], "hip": 13.5},
+      "front far": {"cut": [[10, 23, 25]], "hip": 23}
+    },
+    "clear": [[10, 0, 32]],
+    "tones": {
+      "far": {"#574244": "#483234"}
+    }
+  },
+  "golden_lion_tamarin": {
+    "gait": "walk",
+    "wide": {"hind": [7, 5.4, 3, 3], "front": [5, 4.4, 3, 3]},
+    "foot": 1,
+    "legs": {
+      "hind near": {"cut": [[14, 18, 26], [15, 18, 25], [16, 16, 24], [17, 14, 23], [18, 13, 21], [19, 11, 16], [20, 8, 14]], "joint": 3, "hip": 22, "lean": -2},
+      "front near": {"cut": [[14, 33, 41], [16, 37, 42], [18, 37, 43], [19, 40, 44], [20, 41, 45], [22, 44, 49]], "joint": 3, "hip": 37.5, "lean": 0},
+      "hind far": {"like": "hind near", "joint": 3, "hip": 26, "lean": -2},
+      "front far": {"like": "front near", "joint": 3, "hip": 34.5, "lean": 0}
+    },
+    "clear": [[14, 18, 29], [15, 15, 99], [16, 0, 99]],
+    "tail": {"root": 18, "from": 8, "sway": 1.4, "slow": true},
+    "tones": {
+      "far": {
+        "#bd4109": "#791f16", "#c92616": "#791f16", "#e5380d": "#791f16", "#ea4808": "#91280e", "#ee5e08": "#91280e", "#f87808": "#91280e", "#f88808": "#91280e",
+        "#f88818": "#91280e", "#f89808": "#91280e", "#f8a808": "#91280e", "#f8b809": "#9a3b1a", "#f8c813": "#9a3b1a", "#f8d823": "#9a3b1a", "#f8dd42": "#9a3b1a",
+        "#f8e67e": "#9a3b1a", "#9a3b1a": "#5d0f16", "#91280e": "#5d0f16", "#791f16": "#5d0f16"
+      }
+    }
+  }
+}

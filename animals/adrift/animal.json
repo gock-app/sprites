@@ -1,0 +1,94 @@
+{
+  "id": "adrift",
+  "translations": {
+    "en-US": {
+      "name": "Bottle or paper boat",
+      "about": "One of them drifts by on the lake with the wind, once in a blue moon. Except in winter."
+    },
+    "es-ES": {
+      "name": "Botella o barquito de papel",
+      "about": "Uno de ellos pasa flotando por el lago con el viento, muy de vez en cuando. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Garrafa ou barquinho de papel",
+      "about": "Um deles passa boiando no lago com o vento, muito de vez em quando. Exceto no inverno."
+    }
+  },
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": 0.3,
+    "summer": 0.3,
+    "autumn": 0.3
+  },
+  "secret": true,
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle"],
+  "moves": "drift",
+  "speed": 8,
+  "flock": [1, 1],
+  "places": [
+    {
+      "name": "currents of the lake",
+      "drawing": "near",
+      "scale": 0.67
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [19, 10],
+      "poses": 2
+    },
+    {
+      "name": "boat-near-going",
+      "size": [20, 10],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"]
+    }
+  },
+  "kinds": [
+    {
+      "name": "bottle",
+      "translations": {
+        "en-US": {
+          "name": "Message in a bottle",
+          "about": "Somebody sent it across the lake."
+        },
+        "es-ES": {
+          "name": "Mensaje en una botella",
+          "about": "Alguien la mandó por el lago."
+        },
+        "pt-BR": {
+          "name": "Mensagem na garrafa",
+          "about": "Alguém mandou pelo lago."
+        }
+      }
+    },
+    {
+      "name": "paper boat",
+      "translations": {
+        "en-US": {
+          "name": "Paper boat",
+          "about": "It goes where the wind takes it."
+        },
+        "es-ES": {
+          "name": "Barquito de papel",
+          "about": "Va adonde lo lleva el viento."
+        },
+        "pt-BR": {
+          "name": "Barquinho de papel",
+          "about": "Vai para onde o vento leva."
+        }
+      },
+      "chance": 50,
+      "drawings": {
+        "near": {
+          "going": ["boat-near-going-1", "boat-near-going-2"]
+        }
+      }
+    }
+  ]
+}

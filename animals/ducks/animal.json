@@ -1,0 +1,217 @@
+{
+  "id": "ducks",
+  "translations": {
+    "en-US": {
+      "name": "Ducks",
+      "about": "By day, without heavy rain. Except in winter."
+    },
+    "es-ES": {
+      "name": "Patos",
+      "about": "De día, sin lluvia fuerte. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Patos",
+      "about": "De dia, sem chuva forte. Exceto no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 35,
+      "morning": 30,
+      "afternoon": 20,
+      "sunset": 30
+    },
+    "summer": {
+      "sunrise": 25,
+      "morning": 20,
+      "afternoon": 10,
+      "sunset": 25
+    },
+    "autumn": {
+      "morning": 15,
+      "afternoon": 15
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "swim",
+  "speed": 9,
+  "flock": [2, 4],
+  "stay": [8, 25],
+  "places": [
+    {
+      "name": "water of the ducks",
+      "drawing": "near",
+      "scale": 0.67
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-young",
+      "size": [11, 9],
+      "poses": 2
+    },
+    {
+      "name": "middle-young",
+      "size": [9, 7],
+      "poses": 2
+    },
+    {
+      "name": "near-going",
+      "size": [25, 16],
+      "poses": 2
+    },
+    {
+      "name": "middle-going",
+      "size": [20, 12],
+      "poses": 2
+    },
+    {
+      "name": "white-near-going",
+      "size": [25, 16],
+      "poses": 2
+    },
+    {
+      "name": "white-middle-going",
+      "size": [20, 12],
+      "poses": 2
+    },
+    {
+      "name": "sailor-near-going",
+      "size": [25, 19],
+      "poses": 2
+    },
+    {
+      "name": "sailor-middle-going",
+      "size": [20, 15],
+      "poses": 2
+    },
+    {
+      "name": "black-near-going",
+      "size": [25, 17],
+      "poses": 2
+    },
+    {
+      "name": "black-middle-going",
+      "size": [20, 13],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"]
+    }
+  },
+  "kinds": [
+    {
+      "name": "mallard",
+      "translations": {
+        "en-US": {
+          "name": "Mallard"
+        },
+        "es-ES": {
+          "name": "Ánade real"
+        },
+        "pt-BR": {
+          "name": "Pato-real"
+        }
+      }
+    },
+    {
+      "name": "white",
+      "translations": {
+        "en-US": {
+          "name": "White duck"
+        },
+        "es-ES": {
+          "name": "Pato blanco"
+        },
+        "pt-BR": {
+          "name": "Pato branco"
+        }
+      },
+      "chance": 40,
+      "drawings": {
+        "near": {
+          "going": ["white-near-going-1", "white-near-going-2"]
+        }
+      }
+    },
+    {
+      "name": "duckling",
+      "translations": {
+        "en-US": {
+          "name": "Ducklings"
+        },
+        "es-ES": {
+          "name": "Patitos"
+        },
+        "pt-BR": {
+          "name": "Filhotes de pato"
+        }
+      },
+      "chance": {
+        "spring": 50,
+        "summer": 25
+      },
+      "flock": [2, 5],
+      "needs": ["mallard", "white"],
+      "drawings": {
+        "near": {
+          "going": ["near-young-1", "near-young-2"]
+        }
+      }
+    },
+    {
+      "name": "sailor",
+      "translations": {
+        "en-US": {
+          "name": "Sailor duck",
+          "about": "A white duck with a sailor hat."
+        },
+        "es-ES": {
+          "name": "Pato marinero",
+          "about": "Un pato blanco con gorra de marinero."
+        },
+        "pt-BR": {
+          "name": "Pato marinheiro",
+          "about": "Um pato branco com chapéu de marinheiro."
+        }
+      },
+      "chance": 0.3,
+      "flock": [1, 1],
+      "rare": true,
+      "drawings": {
+        "near": {
+          "going": ["sailor-near-going-1", "sailor-near-going-2"]
+        }
+      }
+    },
+    {
+      "name": "black",
+      "translations": {
+        "en-US": {
+          "name": "Black duck",
+          "about": "The craziest one of the lake."
+        },
+        "es-ES": {
+          "name": "Pato negro",
+          "about": "El más loco del lago."
+        },
+        "pt-BR": {
+          "name": "Pato preto",
+          "about": "O mais maluco do lago."
+        }
+      },
+      "chance": 0.3,
+      "flock": [1, 1],
+      "rare": true,
+      "drawings": {
+        "near": {
+          "going": ["black-near-going-1", "black-near-going-2"]
+        }
+      }
+    }
+  ]
+}

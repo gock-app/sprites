@@ -1,0 +1,159 @@
+{
+  "id": "rabbit",
+  "translations": {
+    "en-US": {
+      "name": "Rabbit",
+      "about": "In the morning and at sunset, in dry weather. Except in winter."
+    },
+    "es-ES": {
+      "name": "Conejo",
+      "about": "Por la mañana y al atardecer, con tiempo seco. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Coelho",
+      "about": "De manhã e no pôr do sol, com tempo seco. Exceto no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "morning": 8,
+      "sunset": 10
+    },
+    "summer": {
+      "morning": 6,
+      "sunset": 8
+    },
+    "autumn": {
+      "morning": 5,
+      "sunset": 6
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 32,
+  "hop": 0.35,
+  "flock": [1, 1],
+  "stay": [25, 60],
+  "places": [
+    {
+      "name": "middle rock",
+      "drawing": "near",
+      "path": [[-14, 352], [60, 348], [108, 336], [136, 323]],
+      "rest": 30
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "far",
+      "scale": 0.75,
+      "path": [[650, 238], [600, 240], [556, 241]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [210, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [450, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [25, 15],
+      "poses": 2
+    },
+    {
+      "name": "near-staying",
+      "size": [20, 23],
+      "poses": 2
+    },
+    {
+      "name": "far-going",
+      "size": [16, 9],
+      "poses": 2
+    },
+    {
+      "name": "far-staying",
+      "size": [13, 15],
+      "poses": 2
+    },
+    {
+      "name": "white-near-going",
+      "size": [25, 15],
+      "poses": 2
+    },
+    {
+      "name": "white-near-staying",
+      "size": [20, 23],
+      "poses": 2
+    },
+    {
+      "name": "white-far-going",
+      "size": [16, 9],
+      "poses": 2
+    },
+    {
+      "name": "white-far-staying",
+      "size": [13, 15],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"],
+      "staying": ["near-staying-1", "near-staying-2"]
+    },
+    "far": {
+      "going": ["far-going-1", "far-going-2"],
+      "staying": ["far-staying-1", "far-staying-2"]
+    }
+  },
+  "kinds": [
+    {
+      "name": "gray",
+      "translations": {
+        "en-US": {
+          "name": "Gray rabbit"
+        },
+        "es-ES": {
+          "name": "Conejo gris"
+        },
+        "pt-BR": {
+          "name": "Coelho cinza"
+        }
+      }
+    },
+    {
+      "name": "white",
+      "translations": {
+        "en-US": {
+          "name": "White rabbit"
+        },
+        "es-ES": {
+          "name": "Conejo blanco"
+        },
+        "pt-BR": {
+          "name": "Coelho branco"
+        }
+      },
+      "chance": 50,
+      "drawings": {
+        "near": {
+          "going": ["white-near-going-1", "white-near-going-2"],
+          "staying": ["white-near-staying-1", "white-near-staying-2"]
+        },
+        "far": {
+          "going": ["white-far-going-1", "white-far-going-2"],
+          "staying": ["white-far-staying-1", "white-far-staying-2"]
+        }
+      }
+    }
+  ]
+}

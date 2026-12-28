@@ -1,0 +1,92 @@
+{
+  "id": "woodpecker",
+  "translations": {
+    "en-US": {
+      "name": "Woodpecker",
+      "about": "By day, in dry weather, comes out from behind the trunk and pecks at it."
+    },
+    "es-ES": {
+      "name": "Pájaro carpintero",
+      "about": "De día, con tiempo seco, sale de detrás del tronco y lo picotea."
+    },
+    "pt-BR": {
+      "name": "Pica-pau",
+      "about": "De dia, com tempo seco, sai de trás do tronco e bica a madeira."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 10,
+      "morning": 15,
+      "afternoon": 10,
+      "sunset": 6
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 6
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 12,
+      "afternoon": 10,
+      "sunset": 5
+    },
+    "winter": {
+      "sunrise": 4,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 3
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 9,
+  "hop": 0.08,
+  "stride": 5,
+  "flock": [1, 1],
+  "stay": [25, 60],
+  "pauses": [0.1, 0.5],
+  "places": [
+    {
+      "name": "trunk",
+      "drawing": "near",
+      "path": [[28, 222], [41, 222], [43, 200]],
+      "faces": "left",
+      "behind": [[0, 160], [45, 160], [44, 170], [42.75, 178], [41.25, 187.5], [40.4, 196], [39, 203], [39, 232.5], [40.6, 241], [0, 241]],
+      "rest": 20
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [17, 21],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-4"],
+      "staying": ["near-1"],
+      "acts": [
+        {
+          "name": "peck",
+          "often": 4,
+          "secs": [0.7, 1.5],
+          "rate": 20,
+          "frames": ["near-1", "near-3", "near-2", "near-3"]
+        },
+        {
+          "name": "lean",
+          "often": 1,
+          "secs": [0.8, 1.6],
+          "rate": 1,
+          "frames": ["near-4"]
+        }
+      ]
+    }
+  }
+}

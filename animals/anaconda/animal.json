@@ -1,0 +1,103 @@
+{
+  "id": "anaconda",
+  "translations": {
+    "en-US": {
+      "name": "Anaconda",
+      "about": "Crawls over the front grass and lies there for a while, by day."
+    },
+    "es-ES": {
+      "name": "Anaconda",
+      "about": "Repta por la hierba de delante y se queda allí un rato, de día."
+    },
+    "pt-BR": {
+      "name": "Sucuri",
+      "about": "Rasteja pela grama da frente e fica ali um tempo, de dia."
+    }
+  },
+  "family": "reptiles",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 1,
+      "morning": 2,
+      "afternoon": 3,
+      "sunset": 2
+    },
+    "summer": {
+      "sunrise": 1,
+      "morning": 2,
+      "afternoon": 3,
+      "sunset": 2
+    },
+    "autumn": {
+      "sunrise": 1,
+      "morning": 1,
+      "afternoon": 2,
+      "sunset": 1
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "visit",
+  "speed": 9,
+  "stride": 2,
+  "flock": [1, 1],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "ashore",
+      "scale": 1.25,
+      "path": [[-95, 357], [242, 354]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "ashore",
+      "scale": 1.25,
+      "path": [[735, 357], [398, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "swimming",
+      "size": [40, 7],
+      "poses": 4
+    },
+    {
+      "name": "diving",
+      "size": [40, 7],
+      "poses": 4
+    },
+    {
+      "name": "slithering",
+      "size": [42, 8],
+      "poses": 18
+    },
+    {
+      "name": "tasting",
+      "size": [42, 8],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "ashore": {
+      "going": ["slithering-1", "slithering-2", "slithering-3", "slithering-4", "slithering-5", "slithering-6", "slithering-7", "slithering-8", "slithering-9", "slithering-10", "slithering-11", "slithering-12", "slithering-13", "slithering-14", "slithering-15", "slithering-16", "slithering-17", "slithering-18"],
+      "staying": ["tasting-1"],
+      "acts": [
+        {
+          "name": "taste the air",
+          "often": 1,
+          "secs": [1, 2],
+          "rate": 5,
+          "frames": ["tasting-2", "tasting-3", "tasting-2", "tasting-3", "tasting-1"]
+        }
+      ]
+    },
+    "near": {
+      "going": ["swimming-1", "swimming-2", "swimming-3", "swimming-4"],
+      "rising": ["diving-4", "diving-3", "diving-2", "diving-1"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4"]
+    }
+  }
+}

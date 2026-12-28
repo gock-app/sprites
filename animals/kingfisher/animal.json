@@ -1,0 +1,66 @@
+{
+  "id": "kingfisher",
+  "translations": {
+    "en-US": {
+      "name": "Kingfisher",
+      "about": "By day, dives into the lake and sometimes leaves with a fish. Except in winter."
+    },
+    "es-ES": {
+      "name": "Martín pescador",
+      "about": "De día, se zambulle en el lago y a veces sale con un pez. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Martim-pescador",
+      "about": "De dia, mergulha no lago e às vezes sai com um peixe. Exceto no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 15,
+      "morning": 15,
+      "afternoon": 10,
+      "sunset": 10
+    },
+    "summer": {
+      "sunrise": 15,
+      "morning": 12,
+      "afternoon": 8,
+      "sunset": 12
+    },
+    "autumn": {
+      "sunrise": 10,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "plunge",
+  "speed": 62,
+  "beat": 9,
+  "flock": [1, 1],
+  "pauses": [0.8, 2.2],
+  "places": [
+    {
+      "name": "water of the kingfisher",
+      "drawing": "near",
+      "scale": 0.95
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [19, 16],
+      "poses": 5
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2"],
+      "diving": ["near-3"],
+      "leaving": ["near-4", "near-5"]
+    }
+  }
+}

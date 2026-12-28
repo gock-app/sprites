@@ -1,0 +1,130 @@
+{
+  "id": "jaguar",
+  "translations": {
+    "en-US": {
+      "name": "Jaguar",
+      "about": "Comes to the shore at dusk, at night and at dawn, very rarely."
+    },
+    "es-ES": {
+      "name": "Jaguar",
+      "about": "Se acerca a la orilla al atardecer, de noche y al amanecer, muy de vez en cuando."
+    },
+    "pt-BR": {
+      "name": "Onça-pintada",
+      "about": "Vem até a margem ao entardecer, à noite e ao amanhecer, muito de vez em quando."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 2,
+      "sunset": 2,
+      "night": 3
+    },
+    "summer": {
+      "sunrise": 2,
+      "sunset": 2,
+      "night": 3
+    },
+    "autumn": {
+      "sunrise": 1,
+      "sunset": 1,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 22,
+  "stride": 4.0,
+  "flock": [1, 1],
+  "stay": [20, 50],
+  "places": [
+    {
+      "name": "right bank",
+      "drawing": "near",
+      "path": [[674, 351], [600, 350], [545, 349]],
+      "rest": 30
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "far",
+      "speed": 16.5,
+      "stride": 3.0,
+      "path": [[664, 238], [600, 240], [556, 241]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [230, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [66, 31],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [66, 31],
+      "poses": 2
+    },
+    {
+      "name": "drinking",
+      "size": [66, 31],
+      "poses": 1
+    },
+    {
+      "name": "far-walking",
+      "size": [46, 22],
+      "poses": 12
+    },
+    {
+      "name": "far-standing",
+      "size": [46, 22],
+      "poses": 2
+    },
+    {
+      "name": "far-drinking",
+      "size": [46, 22],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1", "standing-1", "standing-1", "standing-2"],
+      "acts": [
+        {
+          "name": "drink",
+          "often": 1,
+          "secs": [3, 6],
+          "rate": 1,
+          "frames": ["drinking-1"]
+        }
+      ]
+    },
+    "far": {
+      "going": ["far-walking-1", "far-walking-2", "far-walking-3", "far-walking-4", "far-walking-5", "far-walking-6", "far-walking-7", "far-walking-8", "far-walking-9", "far-walking-10", "far-walking-11", "far-walking-12"],
+      "staying": ["far-standing-1", "far-standing-1", "far-standing-1", "far-standing-2"],
+      "acts": [
+        {
+          "name": "drink",
+          "often": 1,
+          "secs": [3, 6],
+          "rate": 1,
+          "frames": ["far-drinking-1"]
+        }
+      ]
+    }
+  }
+}

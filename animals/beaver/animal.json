@@ -1,0 +1,63 @@
+{
+  "id": "beaver",
+  "translations": {
+    "en-US": {
+      "name": "Beaver",
+      "about": "Swims near the shore from spring to autumn."
+    },
+    "es-ES": {
+      "name": "Castor",
+      "about": "Nada cerca de la orilla de primavera a otoño."
+    },
+    "pt-BR": {
+      "name": "Castor",
+      "about": "Nada perto da margem da primavera ao outono."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 10,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 12
+    },
+    "summer": {
+      "sunrise": 10,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 12
+    },
+    "autumn": {
+      "sunrise": 12,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 14
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "swim",
+  "speed": 10,
+  "flock": [1, 1],
+  "stay": [8, 25],
+  "places": [
+    {
+      "name": "water of the beaver",
+      "drawing": "near",
+      "scale": 0.8
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [26, 11],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-1", "near-3", "near-4", "near-3"]
+    }
+  }
+}

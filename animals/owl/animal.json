@@ -1,0 +1,89 @@
+{
+  "id": "owl",
+  "translations": {
+    "en-US": {
+      "name": "Owl",
+      "about": "Perches on a high branch at dusk and at night."
+    },
+    "es-ES": {
+      "name": "Búho",
+      "about": "Se posa en una rama alta al atardecer y de noche."
+    },
+    "pt-BR": {
+      "name": "Coruja",
+      "about": "Pousa num galho alto ao entardecer e à noite."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunset": 5,
+      "night": 7
+    },
+    "summer": {
+      "sunset": 5,
+      "night": 8
+    },
+    "autumn": {
+      "sunset": 6,
+      "night": 9
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 31,
+  "flock": [1, 1],
+  "places": [
+    {
+      "name": "thick branch",
+      "drawing": "near",
+      "path": [[-24, 130], [60, 112], [112, 99]],
+      "rest": 15
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [28, 23],
+      "poses": 8
+    },
+    {
+      "name": "perched",
+      "size": [14, 22],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-7", "near-8", "near-7", "near-6", "near-5", "near-4", "near-3", "near-2"],
+      "staying": ["perched-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.14, 0.26],
+          "rate": 1,
+          "frames": ["perched-2"]
+        },
+        {
+          "name": "look",
+          "often": 1,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["perched-3"]
+        },
+        {
+          "name": "doze",
+          "often": 1,
+          "secs": [2, 5],
+          "rate": 1,
+          "frames": ["perched-4"]
+        }
+      ]
+    }
+  },
+  "hop": 0,
+  "stride": 2.57,
+  "stay": [12, 32]
+}

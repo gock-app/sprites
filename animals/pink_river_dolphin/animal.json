@@ -1,0 +1,89 @@
+{
+  "id": "pink_river_dolphin",
+  "translations": {
+    "en-US": {
+      "name": "Pink river dolphin",
+      "about": "Comes up to breathe or leaps out of the lake, alone or with another."
+    },
+    "es-ES": {
+      "name": "Delfín rosado",
+      "about": "Sale a respirar o salta fuera del lago, solo o con otro."
+    },
+    "pt-BR": {
+      "name": "Boto-cor-de-rosa",
+      "about": "Sobe para respirar ou salta para fora do lago, sozinho ou com outro."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 4
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 4
+    },
+    "autumn": {
+      "sunrise": 2,
+      "morning": 2,
+      "afternoon": 2,
+      "sunset": 3
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "dive",
+  "speed": 9,
+  "beat": 1.4,
+  "pauses": [3, 8],
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "water of the dolphins",
+      "drawing": "near",
+      "scale": 1.25
+    },
+    {
+      "name": "water of the dolphins",
+      "drawing": "jumping",
+      "scale": 1.25,
+      "moves": "jump",
+      "speed": 22,
+      "hop": 0.45,
+      "stay": [30, 60]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "surfacing",
+      "size": [38, 9],
+      "poses": 4
+    },
+    {
+      "name": "diving",
+      "size": [38, 9],
+      "poses": 4
+    },
+    {
+      "name": "jumping",
+      "size": [38, 25],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "jumping": {
+      "going": ["jumping-1", "jumping-2", "jumping-3", "jumping-4"]
+    },
+    "near": {
+      "going": ["surfacing-1", "surfacing-2", "surfacing-3", "surfacing-4"],
+      "rising": ["surfacing-1", "surfacing-2", "surfacing-3"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4"]
+    }
+  }
+}

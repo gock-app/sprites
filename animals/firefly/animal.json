@@ -1,0 +1,57 @@
+{
+  "id": "firefly",
+  "translations": {
+    "en-US": {
+      "name": "Fireflies up close",
+      "about": "On clear nights, near the grass. In spring and summer."
+    },
+    "es-ES": {
+      "name": "Luciérnagas de cerca",
+      "about": "En las noches despejadas, junto a la hierba. En primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Vaga-lumes de perto",
+      "about": "Em noites de céu aberto, perto do gramado. Na primavera e no verão."
+    }
+  },
+  "family": "insects",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "night": 15
+    },
+    "summer": {
+      "night": 35
+    }
+  },
+  "weathers": ["none", "partlyCloudy"],
+  "moves": "flit",
+  "speed": 16,
+  "beat": 5,
+  "hop": 0.6,
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "pauses": [0.8, 3],
+  "places": [
+    {
+      "name": "air over the grass",
+      "drawing": "near",
+      "scale": 0.75,
+      "shape": [[60, 262], [180, 290], [330, 310], [480, 310], [620, 285], [620, 322], [400, 332], [200, 328], [60, 298]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [7, 7],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4"]
+    }
+  },
+  "lights": ["#faffb0"],
+  "glow": "#cee23a"
+}

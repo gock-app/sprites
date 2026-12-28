@@ -1,0 +1,57 @@
+{
+  "id": "hummingbird",
+  "translations": {
+    "en-US": {
+      "name": "Hummingbird",
+      "about": "Visits the flowers on spring and summer days."
+    },
+    "es-ES": {
+      "name": "Colibrí",
+      "about": "Visita las flores de día en primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Beija-flor",
+      "about": "Visita as flores de dia na primavera e no verão."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "morning": 15,
+      "afternoon": 12
+    },
+    "summer": {
+      "morning": 18,
+      "afternoon": 15
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "flit",
+  "speed": 65,
+  "beat": 37,
+  "hop": 0.2,
+  "flock": [1, 1],
+  "stay": [50, 110],
+  "pauses": [0.4, 2],
+  "places": [
+    {
+      "name": "flowers",
+      "drawing": "near",
+      "scale": 0.75,
+      "shape": [[12, 262], [150, 284], [330, 312], [470, 312], [560, 285], [630, 275], [630, 310], [480, 334], [240, 334], [60, 304], [12, 300]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [16, 11],
+      "poses": 6
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-5", "near-6", "near-5", "near-4", "near-3", "near-2"]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "caiman",
+  "translations": {
+    "en-US": {
+      "name": "Caiman",
+      "about": "Floats in the lake with its back out, and goes under."
+    },
+    "es-ES": {
+      "name": "Caimán",
+      "about": "Flota en el lago con el lomo fuera, y se sumerge."
+    },
+    "pt-BR": {
+      "name": "Jacaré",
+      "about": "Boia no lago com as costas de fora, e mergulha."
+    }
+  },
+  "family": "reptiles",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 2,
+      "morning": 3,
+      "afternoon": 4,
+      "sunset": 3,
+      "night": 2
+    },
+    "summer": {
+      "sunrise": 2,
+      "morning": 3,
+      "afternoon": 4,
+      "sunset": 3,
+      "night": 2
+    },
+    "autumn": {
+      "sunrise": 1,
+      "morning": 2,
+      "afternoon": 3,
+      "sunset": 2,
+      "night": 1
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "dive",
+  "speed": 6,
+  "beat": 1.5,
+  "pauses": [3, 8],
+  "flock": [1, 1],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "water of the caiman",
+      "drawing": "near",
+      "scale": 1.25
+    }
+  ],
+  "sheet": [
+    {
+      "name": "swimming",
+      "size": [41, 7],
+      "poses": 4
+    },
+    {
+      "name": "diving",
+      "size": [41, 7],
+      "poses": 4
+    },
+    {
+      "name": "basking",
+      "size": [41, 12],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "ashore": {
+      "going": ["basking-1"],
+      "staying": ["basking-1"],
+      "acts": [
+        {
+          "name": "gape",
+          "often": 2,
+          "secs": [6, 6],
+          "rate": 1,
+          "frames": ["basking-2", "basking-3", "basking-3", "basking-3", "basking-3", "basking-2"]
+        },
+        {
+          "name": "snap",
+          "often": 1,
+          "secs": [1, 1],
+          "rate": 4,
+          "frames": ["basking-2", "basking-3", "basking-2", "basking-1"]
+        }
+      ]
+    },
+    "near": {
+      "going": ["swimming-1", "swimming-2", "swimming-3", "swimming-4"],
+      "rising": ["diving-4", "diving-3", "diving-2", "diving-1"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4"]
+    }
+  }
+}

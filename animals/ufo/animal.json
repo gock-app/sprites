@@ -1,0 +1,59 @@
+{
+  "id": "ufo",
+  "translations": {
+    "en-US": {
+      "name": "UFO",
+      "about": "Crosses the clear sky at night, once in a blue moon."
+    },
+    "es-ES": {
+      "name": "Ovni",
+      "about": "Cruza el cielo despejado de noche, muy de vez en cuando."
+    },
+    "pt-BR": {
+      "name": "OVNI",
+      "about": "Cruza o céu limpo à noite, muito de vez em quando."
+    }
+  },
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "night": 0.5
+    },
+    "summer": {
+      "night": 0.5
+    },
+    "autumn": {
+      "night": 0.5
+    },
+    "winter": {
+      "night": 0.5
+    }
+  },
+  "secret": true,
+  "weathers": ["none", "partlyCloudy"],
+  "moves": "fly",
+  "speed": 36,
+  "flock": [1, 1],
+  "stay": [3, 7],
+  "places": [
+    {
+      "name": "high sky",
+      "drawing": "far",
+      "scale": 1.5,
+      "path": [[-16, 96], [220, 78], [440, 66], [656, 86]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "far-going",
+      "size": [20, 8],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "far": {
+      "going": ["far-going-1", "far-going-2", "far-going-3", "far-going-2"]
+    }
+  },
+  "lights": ["#ff5a4a", "#ffd75a", "#6dff9a", "#1e6067", "#267f85", "#2e8a90", "#60a2a6", "#8dafb3"]
+}

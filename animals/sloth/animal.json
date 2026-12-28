@@ -1,0 +1,82 @@
+{
+  "id": "sloth",
+  "translations": {
+    "en-US": {
+      "name": "Sloth",
+      "about": "Comes out from the leaves, hanging from a branch, very slowly."
+    },
+    "es-ES": {
+      "name": "Perezoso",
+      "about": "Sale de entre las hojas, colgado de una rama, muy despacio."
+    },
+    "pt-BR": {
+      "name": "Bicho-preguiça",
+      "about": "Sai do meio das folhas, pendurado num galho, bem devagar."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 2,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 2
+    },
+    "summer": {
+      "sunrise": 2,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 2
+    },
+    "autumn": {
+      "sunrise": 1,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 1
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle"],
+  "moves": "visit",
+  "speed": 2,
+  "hop": 0,
+  "stride": 6,
+  "flock": [1, 1],
+  "stay": [60, 150],
+  "places": [
+    {
+      "name": "high branch",
+      "drawing": "near",
+      "path": [[118, 72], [142, 70], [164, 59], [184, 60]],
+      "behind": [[60, 20], [128, 20], [132, 44], [138, 56], [150, 62], [152, 90], [60, 90]],
+      "rest": 20
+    }
+  ],
+  "sheet": [
+    {
+      "name": "climbing",
+      "size": [25, 17],
+      "poses": 4
+    },
+    {
+      "name": "sleeping",
+      "size": [25, 17],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["climbing-1", "climbing-2", "climbing-3", "climbing-4"],
+      "staying": ["sleeping-1"],
+      "acts": [
+        {
+          "name": "doze",
+          "often": 1,
+          "secs": [5, 5],
+          "rate": 1,
+          "frames": ["sleeping-2", "sleeping-3", "sleeping-3", "sleeping-3", "sleeping-4"]
+        }
+      ]
+    }
+  }
+}

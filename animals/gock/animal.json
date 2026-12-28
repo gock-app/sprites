@@ -1,0 +1,84 @@
+{
+  "id": "gock",
+  "translations": {
+    "en-US": {
+      "name": "Gock, the mole",
+      "about": "Comes to the rock, sits for a while and waves, once in a blue moon."
+    },
+    "es-ES": {
+      "name": "Gock, el topo",
+      "about": "Llega a la roca, se sienta un rato y saluda, muy de vez en cuando."
+    },
+    "pt-BR": {
+      "name": "Gock, a toupeira",
+      "about": "Chega na pedra, senta um pouco e acena, muito de vez em quando."
+    }
+  },
+  "scenes": ["whispering-lake"],
+  "chance": 0.3,
+  "secret": true,
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow"],
+  "moves": "visit",
+  "speed": 22,
+  "hop": 0.04,
+  "flock": [1, 1],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "left rock",
+      "drawing": "near",
+      "path": [[-14, 304], [34, 301], [58, 294], [78, 291]],
+      "rest": 30
+    },
+    {
+      "name": "middle rock",
+      "drawing": "near",
+      "path": [[-14, 352], [60, 348], [108, 336], [136, 323]],
+      "rest": 30
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [25, 25],
+      "poses": 2
+    },
+    {
+      "name": "near-staying",
+      "size": [25, 24],
+      "poses": 1
+    },
+    {
+      "name": "near-blink",
+      "size": [25, 24],
+      "poses": 1
+    },
+    {
+      "name": "near-wave",
+      "size": [25, 24],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"],
+      "staying": ["near-staying-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 2,
+          "secs": [0.2, 0.4],
+          "rate": 1,
+          "frames": ["near-blink-1"]
+        },
+        {
+          "name": "wave",
+          "often": 1,
+          "secs": [2, 3],
+          "rate": 3,
+          "frames": ["near-wave-1", "near-wave-2"]
+        }
+      ]
+    }
+  }
+}

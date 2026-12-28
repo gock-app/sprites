@@ -1,0 +1,131 @@
+{
+  "id": "hyacinth_macaw",
+  "translations": {
+    "en-US": {
+      "name": "Hyacinth macaw",
+      "about": "Lands on the branches of the big tree by day, alone or with its mate."
+    },
+    "es-ES": {
+      "name": "Guacamayo jacinto",
+      "about": "Se posa en las ramas del árbol grande de día, solo o con su pareja."
+    },
+    "pt-BR": {
+      "name": "Arara-azul",
+      "about": "Pousa nos galhos da árvore grande de dia, sozinha ou com o par."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 3
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 3
+    },
+    "autumn": {
+      "sunrise": 2,
+      "morning": 2,
+      "afternoon": 2,
+      "sunset": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 34,
+  "hop": 0,
+  "stride": 2.44,
+  "flock": [1, 2],
+  "stay": [20, 50],
+  "places": [
+    {
+      "name": "thick branch",
+      "drawing": "near",
+      "path": [[-36, 134], [52, 121], [80, 111], [112, 107]],
+      "rest": 15
+    },
+    {
+      "name": "high branch",
+      "drawing": "near",
+      "path": [[676, 72], [430, 52], [230, 34], [204, 52], [172, 51]],
+      "rest": 15
+    },
+    {
+      "name": "sky over the lake",
+      "drawing": "flying",
+      "scale": 0.75,
+      "moves": "fly",
+      "speed": 28,
+      "beat": 28,
+      "flock": [2, 3],
+      "path": [[-32, 100], [200, 84], [420, 94], [672, 82]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "flying",
+      "size": [30, 25],
+      "poses": 8
+    },
+    {
+      "name": "perched",
+      "size": [22, 26],
+      "poses": 4
+    },
+    {
+      "name": "preening",
+      "size": [22, 26],
+      "poses": 4
+    },
+    {
+      "name": "calling",
+      "size": [22, 26],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "flying": {
+      "going": ["flying-1", "flying-2", "flying-3", "flying-4", "flying-5", "flying-6", "flying-7", "flying-8", "flying-7", "flying-6", "flying-5", "flying-4", "flying-3", "flying-2"]
+    },
+    "near": {
+      "going": ["flying-1", "flying-2", "flying-3", "flying-4", "flying-5", "flying-6", "flying-7", "flying-8", "flying-7", "flying-6", "flying-5", "flying-4", "flying-3", "flying-2"],
+      "staying": ["perched-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.14, 0.26],
+          "rate": 1,
+          "frames": ["perched-2"]
+        },
+        {
+          "name": "look",
+          "often": 2,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["perched-3"]
+        },
+        {
+          "name": "call",
+          "often": 2,
+          "secs": [1, 2],
+          "rate": 4,
+          "frames": ["calling-1", "calling-2", "calling-3", "calling-4"]
+        },
+        {
+          "name": "preen",
+          "often": 2,
+          "secs": [2, 5],
+          "rate": 3,
+          "frames": ["preening-2", "preening-3", "preening-4", "preening-3"]
+        }
+      ]
+    }
+  }
+}

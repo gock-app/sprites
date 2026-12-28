@@ -1,0 +1,71 @@
+{
+  "id": "loon",
+  "translations": {
+    "en-US": {
+      "name": "Loon",
+      "about": "Dives and resurfaces in open water."
+    },
+    "es-ES": {
+      "name": "Colimbo",
+      "about": "Se sumerge y reaparece en aguas abiertas."
+    },
+    "pt-BR": {
+      "name": "Mergulhão",
+      "about": "Mergulha e volta à superfície em águas abertas."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 10,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 10
+    },
+    "summer": {
+      "sunrise": 12,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 12
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 6,
+      "afternoon": 6,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "dive",
+  "speed": 11,
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "water of the loons",
+      "drawing": "near",
+      "scale": 0.8
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [27, 17],
+      "poses": 4
+    },
+    {
+      "name": "diving",
+      "size": [27, 17],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-1", "near-3", "near-4", "near-3"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4"]
+    }
+  },
+  "beat": 0.6,
+  "pauses": [3, 8]
+}

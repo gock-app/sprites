@@ -1,0 +1,153 @@
+{
+  "id": "fox",
+  "translations": {
+    "en-US": {
+      "name": "Fox",
+      "about": "At sunrise, at sunset and at night, without rain. In any season."
+    },
+    "es-ES": {
+      "name": "Zorro",
+      "about": "Al amanecer, al atardecer y de noche, sin lluvia. En cualquier estación."
+    },
+    "pt-BR": {
+      "name": "Raposa",
+      "about": "Ao amanhecer, no pôr do sol e à noite, sem chuva. Em qualquer estação."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 5,
+      "sunset": 6,
+      "night": 6
+    },
+    "summer": {
+      "sunrise": 5,
+      "sunset": 6,
+      "night": 6
+    },
+    "autumn": {
+      "sunrise": 6,
+      "sunset": 7,
+      "night": 7
+    },
+    "winter": {
+      "sunrise": 7,
+      "sunset": 7,
+      "night": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow"],
+  "moves": "visit",
+  "speed": 23,
+  "stride": 3.17,
+  "flock": [1, 1],
+  "stay": [15, 40],
+  "places": [
+    {
+      "name": "right bank",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[664, 351], [600, 350], [545, 349]],
+      "rest": 30
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "far",
+      "scale": 0.67,
+      "speed": 17,
+      "stride": 2.33,
+      "path": [[652, 238], [600, 240], [552, 241]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[-44, 357], [120, 357], [270, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[684, 357], [500, 356], [410, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [40, 21],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [40, 21],
+      "poses": 2
+    },
+    {
+      "name": "sniffing",
+      "size": [40, 21],
+      "poses": 1
+    },
+    {
+      "name": "far-walking",
+      "size": [31, 16],
+      "poses": 12
+    },
+    {
+      "name": "far-standing",
+      "size": [31, 16],
+      "poses": 2
+    },
+    {
+      "name": "far-sniffing",
+      "size": [31, 16],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "sniff",
+          "often": 1,
+          "secs": [2, 4.5],
+          "rate": 1,
+          "frames": ["sniffing-1"]
+        }
+      ]
+    },
+    "far": {
+      "going": ["far-walking-1", "far-walking-2", "far-walking-3", "far-walking-4", "far-walking-5", "far-walking-6", "far-walking-7", "far-walking-8", "far-walking-9", "far-walking-10", "far-walking-11", "far-walking-12"],
+      "staying": ["far-standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["far-standing-2"]
+        },
+        {
+          "name": "sniff",
+          "often": 1,
+          "secs": [2, 4.5],
+          "rate": 1,
+          "frames": ["far-sniffing-1"]
+        }
+      ]
+    }
+  }
+}

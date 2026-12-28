@@ -1,0 +1,126 @@
+{
+  "id": "toco_toucan",
+  "translations": {
+    "en-US": {
+      "name": "Toucan",
+      "about": "Lands on the big tree by day and eats a berry."
+    },
+    "es-ES": {
+      "name": "Tucán",
+      "about": "Se posa en el árbol grande de día y come una baya."
+    },
+    "pt-BR": {
+      "name": "Tucano",
+      "about": "Pousa na árvore grande de dia e come uma frutinha."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 4
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 4
+    },
+    "autumn": {
+      "sunrise": 2,
+      "morning": 4,
+      "afternoon": 3,
+      "sunset": 3
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 30,
+  "hop": 0,
+  "stride": 2.14,
+  "flock": [1, 1],
+  "stay": [20, 45],
+  "places": [
+    {
+      "name": "high branch",
+      "drawing": "near",
+      "path": [[676, 72], [430, 52], [230, 34], [204, 45], [172, 44]],
+      "rest": 15
+    },
+    {
+      "name": "thick branch",
+      "drawing": "near",
+      "path": [[-36, 127], [52, 114], [80, 104], [112, 100]],
+      "rest": 15
+    },
+    {
+      "name": "sky over the lake",
+      "drawing": "flying",
+      "scale": 0.75,
+      "moves": "fly",
+      "speed": 26,
+      "beat": 28,
+      "flock": [1, 2],
+      "path": [[-32, 114], [200, 98], [420, 108], [672, 96]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "flying",
+      "size": [31, 25],
+      "poses": 8
+    },
+    {
+      "name": "perched",
+      "size": [26, 18],
+      "poses": 4
+    },
+    {
+      "name": "feeding",
+      "size": [26, 18],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "flying": {
+      "going": ["flying-1", "flying-2", "flying-3", "flying-4", "flying-5", "flying-6", "flying-7", "flying-8", "flying-7", "flying-6", "flying-5", "flying-4", "flying-3", "flying-2"]
+    },
+    "near": {
+      "going": ["flying-1", "flying-2", "flying-3", "flying-4", "flying-5", "flying-6", "flying-7", "flying-8", "flying-7", "flying-6", "flying-5", "flying-4", "flying-3", "flying-2"],
+      "staying": ["perched-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.14, 0.26],
+          "rate": 1,
+          "frames": ["perched-2"]
+        },
+        {
+          "name": "look",
+          "often": 2,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["perched-3"]
+        },
+        {
+          "name": "call",
+          "often": 1,
+          "secs": [0.6, 1.4],
+          "rate": 4,
+          "frames": ["perched-4", "perched-1"]
+        },
+        {
+          "name": "eat",
+          "often": 2,
+          "secs": [1.3, 1.3],
+          "rate": 3,
+          "frames": ["feeding-1", "feeding-2", "feeding-3", "feeding-4"]
+        }
+      ]
+    }
+  }
+}

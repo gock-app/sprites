@@ -1,0 +1,57 @@
+{
+  "id": "birds",
+  "translations": {
+    "en-US": {
+      "name": "Birds",
+      "about": "At sunrise and at sunset, when it is not raining. Except in winter."
+    },
+    "es-ES": {
+      "name": "Pájaros",
+      "about": "Al amanecer y al atardecer, sin lluvia. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Pássaros",
+      "about": "Ao amanhecer e no pôr do sol, sem chuva. Exceto no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 45,
+      "sunset": 40
+    },
+    "summer": {
+      "sunrise": 40,
+      "sunset": 40
+    },
+    "autumn": {
+      "sunrise": 30,
+      "sunset": 45
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "fly",
+  "speed": 24,
+  "beat": 9,
+  "flock": [3, 7],
+  "places": [
+    {
+      "name": "sky",
+      "drawing": "far",
+      "path": [[-16, 104], [220, 84], [440, 70], [656, 92]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "far-going",
+      "size": [7, 5],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "far": {
+      "going": ["far-going-1", "far-going-2", "far-going-3", "far-going-2"]
+    }
+  }
+}

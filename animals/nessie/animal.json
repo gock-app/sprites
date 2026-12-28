@@ -1,0 +1,54 @@
+{
+  "id": "nessie",
+  "translations": {
+    "en-US": {
+      "name": "Nessie",
+      "about": "The monster of the loch, for who has the luck to see it."
+    },
+    "es-ES": {
+      "name": "Nessie",
+      "about": "El monstruo del lago, para quien tenga la suerte de verlo."
+    },
+    "pt-BR": {
+      "name": "Nessie",
+      "about": "O monstro do lago, para quem tiver a sorte de ver."
+    }
+  },
+  "scenes": ["loch-ness"],
+  "chance": 5,
+  "moves": "dive",
+  "speed": 6,
+  "flock": [1, 1],
+  "stay": [1, 2],
+  "pauses": [1, 2],
+  "places": [
+    {
+      "name": "open loch",
+      "drawing": "near",
+      "shape": [[110, 262], [340, 262], [345, 290], [560, 290], [480, 325], [240, 325], [190, 305]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [33, 21],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1"],
+      "staying": ["near-1"],
+      "diving": ["near-4", "near-1"],
+      "acts": [
+        {
+          "name": "look",
+          "often": 1,
+          "secs": [5, 5],
+          "rate": 2,
+          "frames": ["near-2", "near-3", "near-3", "near-3", "near-3", "near-3", "near-3", "near-3", "near-2", "near-4"]
+        }
+      ]
+    }
+  }
+}

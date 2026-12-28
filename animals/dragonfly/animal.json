@@ -1,0 +1,59 @@
+{
+  "id": "dragonfly",
+  "translations": {
+    "en-US": {
+      "name": "Dragonfly",
+      "about": "By day and at sunset, in clear weather, over the edge of the lake. In spring and summer."
+    },
+    "es-ES": {
+      "name": "Libélula",
+      "about": "De día y al atardecer, con tiempo despejado, a la orilla del lago. En primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Libélula",
+      "about": "De dia e no pôr do sol, com tempo aberto, na beira do lago. Na primavera e no verão."
+    }
+  },
+  "family": "insects",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "morning": 10,
+      "afternoon": 20,
+      "sunset": 10
+    },
+    "summer": {
+      "morning": 25,
+      "afternoon": 35,
+      "sunset": 20
+    }
+  },
+  "weathers": ["none", "partlyCloudy"],
+  "moves": "flit",
+  "speed": 70,
+  "beat": 16,
+  "hop": 0.15,
+  "flock": [1, 2],
+  "stay": [40, 90],
+  "pauses": [0.6, 3.5],
+  "places": [
+    {
+      "name": "air over the shore",
+      "drawing": "near",
+      "scale": 0.75,
+      "shape": [[205, 285], [330, 272], [470, 285], [545, 292], [480, 322], [330, 326], [235, 315]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [17, 14],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-4", "near-3", "near-2"]
+    }
+  }
+}

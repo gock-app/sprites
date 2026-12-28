@@ -1,0 +1,144 @@
+{
+  "id": "capybara",
+  "translations": {
+    "en-US": {
+      "name": "Capybaras",
+      "about": "Walk along the shore and lie down for a while, or swim in the lake."
+    },
+    "es-ES": {
+      "name": "Capibaras",
+      "about": "Caminan por la orilla y se echan un rato, o nadan en el lago."
+    },
+    "pt-BR": {
+      "name": "Capivaras",
+      "about": "Caminham pela margem e deitam um pouco, ou nadam no lago."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 5,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 6,
+      "night": 2
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 6,
+      "night": 2
+    },
+    "autumn": {
+      "sunrise": 4,
+      "morning": 2,
+      "afternoon": 2,
+      "sunset": 4,
+      "night": 1
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "lightFog"],
+  "moves": "visit",
+  "speed": 9,
+  "stride": 1.5,
+  "flock": [1, 3],
+  "stay": [25, 60],
+  "places": [
+    {
+      "name": "right bank",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[674, 351], [600, 350], [545, 349]],
+      "rest": 30
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[664, 238], [600, 240], [556, 241]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[-44, 357], [120, 357], [250, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[684, 357], [500, 356], [420, 355]],
+      "rest": 10
+    },
+    {
+      "name": "water of the capybaras",
+      "drawing": "swimming",
+      "moves": "dive",
+      "speed": 7,
+      "beat": 1.5,
+      "flock": [1, 2],
+      "stay": [50, 110],
+      "pauses": [3, 8]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [25, 17],
+      "poses": 12
+    },
+    {
+      "name": "resting",
+      "size": [25, 17],
+      "poses": 4
+    },
+    {
+      "name": "swimming",
+      "size": [25, 8],
+      "poses": 4
+    },
+    {
+      "name": "diving",
+      "size": [25, 8],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "swimming": {
+      "going": ["swimming-1", "swimming-2", "swimming-3", "swimming-4"],
+      "rising": ["diving-4", "diving-3", "diving-2", "diving-1"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4"]
+    },
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["resting-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["resting-2"]
+        },
+        {
+          "name": "look",
+          "often": 1,
+          "secs": [1, 3],
+          "rate": 1,
+          "frames": ["resting-3"]
+        },
+        {
+          "name": "doze",
+          "often": 1,
+          "secs": [3, 7],
+          "rate": 1,
+          "frames": ["resting-4"]
+        }
+      ]
+    }
+  }
+}

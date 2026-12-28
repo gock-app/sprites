@@ -1,0 +1,63 @@
+{
+  "id": "swan",
+  "translations": {
+    "en-US": {
+      "name": "Swan",
+      "about": "Swims near the shore from spring to autumn."
+    },
+    "es-ES": {
+      "name": "Cisne",
+      "about": "Nada cerca de la orilla de primavera a otoño."
+    },
+    "pt-BR": {
+      "name": "Cisne",
+      "about": "Nada perto da margem da primavera ao outono."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 7
+    },
+    "summer": {
+      "sunrise": 7,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 7
+    },
+    "autumn": {
+      "sunrise": 5,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "swim",
+  "speed": 7,
+  "flock": [1, 2],
+  "stay": [8, 25],
+  "places": [
+    {
+      "name": "water of the swans",
+      "drawing": "near",
+      "scale": 0.8
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [36, 30],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-1", "near-3", "near-4", "near-3"]
+    }
+  }
+}

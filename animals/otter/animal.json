@@ -1,0 +1,66 @@
+{
+  "id": "otter",
+  "translations": {
+    "en-US": {
+      "name": "Otter",
+      "about": "By day, swims, dives and comes up somewhere else. Except in winter."
+    },
+    "es-ES": {
+      "name": "Nutria",
+      "about": "De día, nada, se sumerge y sale en otro lugar. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Lontra",
+      "about": "De dia, nada, mergulha e aparece em outro lugar. Exceto no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 10,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 10
+    },
+    "summer": {
+      "sunrise": 10,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 10
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog"],
+  "moves": "dive",
+  "speed": 11,
+  "beat": 0.6,
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "pauses": [3, 8],
+  "places": [
+    {
+      "name": "water of the otters",
+      "drawing": "near",
+      "scale": 0.8
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [37, 12],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2"],
+      "diving": ["near-3", "near-4"]
+    }
+  }
+}

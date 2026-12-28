@@ -1,0 +1,59 @@
+{
+  "id": "butterfly",
+  "translations": {
+    "en-US": {
+      "name": "Butterflies",
+      "about": "By day, in dry weather, from flower to flower. In spring and summer."
+    },
+    "es-ES": {
+      "name": "Mariposas",
+      "about": "De día, con tiempo seco, de flor en flor. En primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Borboletas",
+      "about": "De dia, com tempo seco, de flor em flor. Na primavera e no verão."
+    }
+  },
+  "family": "insects",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "morning": 30,
+      "afternoon": 35
+    },
+    "summer": {
+      "morning": 35,
+      "afternoon": 30
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "flit",
+  "speed": 26,
+  "beat": 9,
+  "hop": 1,
+  "flock": [1, 3],
+  "stay": [50, 110],
+  "pauses": [3, 9],
+  "places": [
+    {
+      "name": "flowers",
+      "drawing": "near",
+      "shape": [[12, 262], [150, 284], [330, 312], [470, 312], [560, 285], [630, 275], [630, 310], [480, 334], [240, 334], [60, 304], [12, 300]],
+      "perches": [[28, 292], [43, 300], [222, 317], [561, 314], [578, 318], [590, 300], [606, 309]],
+      "scale": 0.67
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near",
+      "size": [12, 9],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-1", "near-2", "near-3", "near-2"],
+      "staying": ["near-1", "near-1", "near-4"]
+    }
+  }
+}

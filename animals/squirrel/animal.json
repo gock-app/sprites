@@ -1,0 +1,89 @@
+{
+  "id": "squirrel",
+  "translations": {
+    "en-US": {
+      "name": "Squirrel",
+      "about": "By day, in dry weather. Except in winter."
+    },
+    "es-ES": {
+      "name": "Ardilla",
+      "about": "De día, con tiempo seco. Excepto en invierno."
+    },
+    "pt-BR": {
+      "name": "Esquilo",
+      "about": "De dia, com tempo seco. Exceto no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 6,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 6
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 6,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 10,
+      "morning": 15,
+      "afternoon": 15,
+      "sunset": 10
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 30,
+  "hop": 0.35,
+  "flock": [1, 1],
+  "stay": [20, 45],
+  "places": [
+    {
+      "name": "foot of the tree",
+      "drawing": "near",
+      "path": [[-12, 296], [20, 290], [44, 287]],
+      "rest": 30
+    },
+    {
+      "name": "left rock",
+      "drawing": "near",
+      "path": [[-12, 302], [34, 299], [58, 293], [78, 291]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [190, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [520, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "near-going",
+      "size": [16, 8],
+      "poses": 2
+    },
+    {
+      "name": "near-staying",
+      "size": [15, 11],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["near-going-1", "near-going-2"],
+      "staying": ["near-staying-1", "near-staying-2"]
+    }
+  }
+}

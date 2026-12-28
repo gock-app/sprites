@@ -1,0 +1,122 @@
+{
+  "id": "giant_anteater",
+  "translations": {
+    "en-US": {
+      "name": "Giant anteater",
+      "about": "Walks by at dusk, at night and at dawn, looking for ants."
+    },
+    "es-ES": {
+      "name": "Oso hormiguero gigante",
+      "about": "Pasea al atardecer, de noche y al amanecer, buscando hormigas."
+    },
+    "pt-BR": {
+      "name": "Tamanduá-bandeira",
+      "about": "Passeia ao entardecer, à noite e ao amanhecer, procurando formigas."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 1,
+      "afternoon": 1,
+      "sunset": 4,
+      "night": 3
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 1,
+      "afternoon": 1,
+      "sunset": 4,
+      "night": 3
+    },
+    "autumn": {
+      "sunrise": 2,
+      "morning": 1,
+      "afternoon": 1,
+      "sunset": 3,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 11,
+  "stride": 2.5,
+  "flock": [1, 1],
+  "stay": [20, 50],
+  "places": [
+    {
+      "name": "right bank",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[674, 351], [600, 350], [545, 349]],
+      "rest": 30
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "near",
+      "scale": 0.75,
+      "path": [[664, 238], [600, 240], [556, 241]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[-44, 357], [120, 357], [280, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "scale": 1.25,
+      "path": [[684, 357], [500, 356], [390, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [51, 19],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [51, 19],
+      "poses": 1
+    },
+    {
+      "name": "foraging",
+      "size": [51, 19],
+      "poses": 3
+    },
+    {
+      "name": "licking",
+      "size": [51, 19],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "forage",
+          "often": 2,
+          "secs": [3, 6],
+          "rate": 2,
+          "frames": ["foraging-1", "foraging-2", "foraging-3", "foraging-2"]
+        },
+        {
+          "name": "lick",
+          "often": 2,
+          "secs": [2, 4],
+          "rate": 5,
+          "frames": ["foraging-3", "licking-1", "licking-2", "licking-1"]
+        }
+      ]
+    }
+  }
+}
