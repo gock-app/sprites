@@ -1,0 +1,125 @@
+{
+  "id": "wild_boar",
+  "translations": {
+    "en-US": {
+      "name": "Wild boar",
+      "about": "Comes out of the woods to root about in the grass, more at dusk and at night."
+    },
+    "es-ES": {
+      "name": "Jabalí",
+      "about": "Sale del bosque a hozar en la hierba, más al anochecer y de noche."
+    },
+    "pt-BR": {
+      "name": "Javali",
+      "about": "Sai do mato para fuçar a grama, mais ao entardecer e à noite."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 6,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 8,
+      "night": 8
+    },
+    "summer": {
+      "sunrise": 5,
+      "sunset": 8,
+      "night": 8
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 8,
+      "night": 8
+    },
+    "winter": {
+      "sunrise": 4,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle", "lightSnow"],
+  "moves": "visit",
+  "speed": 18,
+  "stride": 3.0,
+  "flock": [1, 3],
+  "stay": [30, 80],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [42, 26],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [42, 26],
+      "poses": 3
+    },
+    {
+      "name": "rooting",
+      "size": [42, 26],
+      "poses": 2
+    },
+    {
+      "name": "resting",
+      "size": [42, 26],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "root",
+          "often": 4,
+          "secs": [6, 15],
+          "rate": 3,
+          "frames": ["rooting-1", "rooting-2", "rooting-1", "rooting-1", "rooting-2"]
+        },
+        {
+          "name": "listen",
+          "often": 2,
+          "secs": [2, 5],
+          "rate": 1,
+          "frames": ["standing-3"]
+        },
+        {
+          "name": "rest",
+          "often": 1,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

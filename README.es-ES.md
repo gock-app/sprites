@@ -91,6 +91,30 @@ conversor junta varios en uno.
 | `dog` | `dog` | 16 | 2×2 | entero; camina, parpadea y respira por código |
 | `cat` | `cat` | 24 | 2×2 | entero; camina y respira por código, y el naranja es el gris con otros colores |
 | `penguin` | `penguin`, `penguin-sliding` | 16 | 2×2 | entero; los pies y el parpadeo son por código |
+| `horse` | `horse` | 8 | 2×2 | entero; camina, parpadea y baja el cuello por código, y el negro y el blanco son el marrón con otros colores |
+| `cow` | `cow` | 8 | 2×2 | entero; camina, parpadea y baja el cuello por código |
+| `sheep` | `sheep` | 16 | 2×2 | entero; camina y parpadea por código |
+| `pig` | `pig` | 16 | 2×2 | entero; camina y parpadea por código |
+| `wild_boar` | `wild-boar` | 16 | 2×2 | entero; camina y parpadea por código |
+| `chickens` | `hen`, `rooster-and-chicks` | 24, 20 | 2×2 | entero; la gallina, el gallo y el pollito caminan por código, y la gallina parpadea |
+| `tiger` | `tiger` | 8 | 2×2 | entero; camina y parpadea por código, y el blanco es el naranja en otros colores |
+| `lion` | `lion` | 8 | 2×2 | entero; camina y parpadea por código |
+| `lioness` | `lioness` | 8 | 2×2 | entero; camina y parpadea por código |
+| `elephant` | `elephant` | 8 | 2×2 | entero; camina y parpadea por código |
+| `rhinoceros` | `rhinoceros` | 8 | 2×2 | entero; camina, parpadea y dobla el cuello por código |
+| `hippopotamus` | `hippopotamus` | 8 | 2×2 | entero; camina, parpadea y dobla el cuello por código |
+| `giraffe` | `giraffe` | 8 | 3×1 | entero; camina, parpadea y dobla el cuello por código |
+| `zebra` | `zebra` | 8 | 2×2 | entero; camina, parpadea y dobla el cuello por código |
+| `ostrich` | `ostrich` | 8 | 2×2 | entero; camina, parpadea y dobla el cuello por código |
+| `flamingo` | `flamingo` | 12 | 2×2 | entero; camina, parpadea y dobla el cuello por código |
+| `capuchin_monkey` | `capuchin-monkey` | 16 | 2×2 | entero; camina y parpadea por código |
+| `chimpanzee` | `chimpanzee` | 8 | 2×2 | entero; camina y parpadea por código |
+| `gorilla` | `gorilla` | 8 | 2×2 | entero; camina y parpadea por código |
+| `orangutan` | `orangutan` | 8 | 2×2 | entero; camina y parpadea por código |
+| `meerkat` | `meerkat` | 20 | 2×2 | entero; camina y parpadea por código |
+| `kangaroo` | `kangaroo` | 8 | 2×2 | entero; salta y parpadea por código |
+| `koala` | `koala` | 20 | 2×2 | entero; camina y parpadea por código |
+| `panda` | `panda` | 12 | 2×2 | entero; camina como los osos, por código |
 
 ## La imagen de un animal
 
@@ -129,7 +153,7 @@ Lo que necesita saber de un dibujo está en `walks.json`, en cuadrados desde la 
 
 | Campo | Qué dice |
 |---|---|
-| `gait` | `walk` (paso) para los lentos, `trot` (trote) para los ligeros |
+| `gait` | `walk` (paso) para los lentos, `trot` (trote) para los ligeros, `pace` para quien mueve casi juntas las dos patas del mismo lado. Para dos patas, mira abajo |
 | `legs` | Las cuatro patas. `near` son las de delante del cuerpo, `far` las de detrás |
 | `cut` | Dónde está la pata: `[fila, desde, hasta]`, de esa fila hacia abajo hasta la siguiente |
 | `like` | Una pata copiada de otra, para cuando el dibujo la esconde; `tones` la hace más oscura |
@@ -138,9 +162,11 @@ Lo que necesita saber de un dibujo está en `walks.json`, en cuadrados desde la 
 | `foot` | Cuántos cuadrados más ancho que la pata es el pie: 1, si no lo dice |
 | `clear` | Lo que se borra debajo del cuerpo, para quitar las patas del dibujo: `[fila, desde, hasta]` |
 | `tail` | Dónde empieza (`root`, y la fila en `from`), y cuánto se balancea |
+| `poses` | Cuántas hay en un ciclo: 12, si no lo dice. |
+| `reach`, `folds` | El largo del paso y cuánto se dobla la pata en el aire, frente a los de su andar: 0.7 y 0.5 para el koala |
 
-`convert.py` muestra el `stride` para `animal.json`, para que los pies no resbalen. Una `speed` cercana a 6 veces el `stride` da más o menos
-un ciclo por segundo.
+`convert.py` muestra el `stride` para `animal.json`, para que los pies no resbalen. Con 12 poses, una `speed` cercana a 6 veces el
+`stride` da más o menos un ciclo por segundo.
 
 El dibujo sirve cuando las cuatro patas están separadas y rectas, y la cola no las toca. Para pedir uno:
 
@@ -149,21 +175,87 @@ Abre [RUTA COMPLETA DE UNA HOJA APROBADA, como C:\...\drawings\jaguar\jaguar.png
 
 PATAS: las cuatro en el suelo, rectas y separadas entre sí, con el fondo visible entre ellas. Muslos fuertes, y canillas de al menos 3 cuadrados de ancho. Las dos de detrás del cuerpo son más oscuras.
 COLA: levantada, sin tocar las patas ni el suelo.
-TAMAÑO: cerca de [ANCHO]×[ALTO] cuadrados. Como máximo 14 colores.
-ESTILO: pixel art de 16 bits. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos en la misma cuadrícula, cada uno de un solo color. Sin contorno, degradado, borde suavizado, brillo ni transparencia.
+TAMAÑO: cerca de [ANCHO]×[ALTO] cuadrados. Como máximo 48 colores.
+ESTILO: pixel art de 32 bits, con hasta seis tonos para cada parte del cuerpo, en manchas redondeadas de tres o más cuadrados. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos en la misma cuadrícula, cada uno de un solo color. Sin contorno, degradado, borde suavizado, brillo ni transparencia.
 IMAGEN: 1536×1024, horizontal, con el fondo liso en magenta puro, #FF00FF. Sin suelo, hierba, sombra ni texto.
 
 Guárdala en [RUTA COMPLETA, como C:\...\new\puma.png].
 ```
 
+### Animales grandes y monos
+
+Una pata grande que se inclina queda con el pie largo y el tobillo fino. Por eso `puppet.py` hace el andar del tigre, del león, de la leona,
+del elefante, del rinoceronte, del hipopótamo, de la jirafa, de los monos y del panda: corta cada pata del dibujo en huesos, y cada hueso
+gira entero alrededor de su articulación. La pata es tan gruesa en el aire como en el suelo, con las marcas del dibujo. `cycle`, en
+`walks.json`, es lo que elige este andar:
+
+| Campo | Qué dice |
+|---|---|
+| `cycle`, `go` | Cuántos cuadrados avanza en un ciclo y cuántos en cada pose: 1, si no lo dice, y entonces hay una pose por cuadrado |
+| `joints` | De cada pata: `[columna, fila]` de la cadera, la rodilla, el corvejón o la muñeca y el tobillo. La pata trasera de un mono no tiene corvejón |
+| `thick` | De cada pata: cuánto va hacia cada lado en cada articulación |
+| `cut`, `within` | De cada pata: `[fila, desde, hasta]`, dónde está debajo del cuerpo, y lo máximo que puede tomar dentro de él |
+| `hold`, `rump` | De una pata de cerca: el cuerpo queda como está hasta la fila `hold`, y lo que está detrás de la columna `rump` va con la pata |
+| `far`, `side` | Cuánto más adelante están las caderas de las patas de lejos que las de cerca; `side` vale para una sola pata |
+| `down` | Qué parte del ciclo pasa el pie en el suelo |
+| `moves` | De las patas traseras y de las delanteras: `lift`, la altura del pie; `rolls`, cuánto sube el talón antes de dejar el suelo, y desde cuándo; `hangs`, cuánto se dobla el pie en el aire |
+| `broad`, `dim` | Patas más anchas que en el dibujo, y las de lejos más oscuras que en él |
+| `hangs` | `true` cuando la cola cuelga junto a la pata trasera |
+| `soft` | Desde qué fila, hacia abajo, desaparece el cuadrado suelto o que sobresale del borde de una pata |
+
+`clear` y `tail` son los mismos de arriba.
+
 ### Osos y pingüino
 
-`prowl.py` hace las 32 poses del andar de los dos osos. Las patas tienen articulaciones y se pintan en cada pose, con los colores que da la
-receta; el resto es el dibujo. Los tiempos son los de un oso pardo real, en video: la pata delantera pisa justo después de la trasera del mismo
-lado, y la cadera, los hombros y la cabeza bajan cada uno a su tiempo. El cuerpo avanza un cuadrado por pose, así que `stride` es 2, y un
-`speed` de 21 es el paso del oso real.
+Los dos osos también andan con `puppet.py`, con `"gait": "prowl"`. Los tiempos son los de un oso pardo real, en video: la pata delantera pisa
+justo después de la trasera del mismo lado. El cuerpo avanza un cuadrado en cada una de las 32 poses, así que `stride` es 2, y un `speed` de 21
+es el paso del oso real.
 
 El pingüino tiene dos patas. Su receta usa el cuerpo de los tres dibujos de la hoja y hace los pies por código.
+
+### Animales con pezuñas
+
+`hoof.py` hace lo mismo para el caballo, la vaca y otros parecidos, con `"gait": "hoof"` en `walks.json`. Las articulaciones salen de las fotos
+de un caballo y de un buey caminando, de Muybridge, de 1887.
+
+| Campo | Qué dice |
+|---|---|
+| `like` | de quién son los pasos: `horse` o `cow` |
+| `rump`, `elbow`, `under` | las columnas de la grupa y del codo, y la fila donde termina la barriga |
+| `hip`, `stifle`, `shoulder` | dónde empieza el muslo, a qué distancia queda la rodilla y dónde entra la pata delantera en el cuerpo |
+| `wide` | el ancho de cada pata, de arriba hasta la pezuña |
+| `straight` | 1 para una pata trasera recta como una columna, como la de la vaca; sin él, se nota el corvejón |
+| `clear`, `paint` | las patas del dibujo que se quitan y la barriga que se pinta en su lugar |
+| `inks`, `shades` | los colores de las patas y sus tonos, de atrás hacia delante de cada pata |
+| `toe` | el largo de la pezuña en el aire: 2, si no lo dice |
+| `bands` | las rayas oscuras de la cebra: una cada tantas filas (`every`), con los tonos de las patas de cerca (`near`) y de las de lejos (`far`) |
+
+### Aves que caminan, y canguros
+
+También basta un dibujo, parado en las dos patas. Las patas tienen articulaciones y se pintan en cada pose, y el resto es el dibujo. La receta
+es el mismo `walking(...)`, y `walks.json` tiene estos campos, en cuadrados:
+
+| Campo | Qué dice |
+|---|---|
+| `gait` | `strut` para un ave, `bound` para un canguro |
+| `hip` | De dónde salen las patas del cuerpo: `[columna, fila]` |
+| `clear` | Lo que se borra debajo del cuerpo, para quitar las patas del dibujo: `[fila, desde, hasta]` |
+| `inks` | Los colores. El ave tiene `leg`, `far` y, si son otros, `thigh`, `foot`, `far thigh` y `far foot`. El canguro tiene `fur`, `edge`, `light`, `foot`, `far` y, para el pie en el suelo, `foot top` |
+| `shades` | Los tonos de la pata de cerca (`near`) y de la de lejos (`far`), de atrás hacia delante |
+| `wide`, `toes`, `neck` | Del ave: el ancho de la pata arriba, en el tobillo y en el pie; los dedos hacia delante y hacia atrás; y `from`, `base`, `head` y `nods`, para que la cabeza quede atrás y luego alcance al cuerpo |
+| `bobs` | De un ave: 0 para la de patas cortas, para que el cuerpo no baje en cada paso |
+| `bends`, `sole` | De un ave: cuánto se doblan las patas, 1.03 si no lo dice y 1.01 para las largas; y cuántas filas tiene el pie |
+| `tail`, `foot`, `round`, `high` | Del canguro: la columna donde acaba la cola y empieza el cuerpo, el largo del pie, el grosor de la pata y la altura del salto |
+| `rise`, `land`, `ahead` | Del canguro: cuántos cuadrados más alta queda la cadera al dejar el suelo y al caer, para que la pata se estire, y cuánto más adelante que la cadera queda el pie |
+| `over` | Del canguro: por encima de esta fila la pata no cubre las marcas del dibujo |
+| `poses` | Cuántas hay en un ciclo: 12 para un ave y 16 para un canguro, si no lo dice. 6 bastan para un pollito |
+
+El `stride` del canguro es un salto entero. Dale `pauses` en `animal.json`, como `[0.05, 0.4]`, para que solo pare en el suelo.
+
+### Un dibujo en otros colores
+
+`dyed(poses, {'#7a4a2b': '#2b272c'})` da las mismas poses con algunos colores cambiados, como el gato naranja a partir del gris. Pide una hoja en
+la que cada parte, como el pelaje y la crin, tenga colores propios.
 
 ## Aleteos hechos por código
 
@@ -192,8 +284,8 @@ Abre [RUTA COMPLETA DE UNA HOJA APROBADA, como C:\...\drawings\toco_toucan\toco-
 - Derecha: las dos alas abajo.
 Solo cambian las alas. La cabeza, el cuerpo y la cola son idénticos en las dos, cuadrito por cuadrito, y están en el mismo lugar de cada mitad.
 ALAS: unidas al mismo punto de la espalda, abiertas hacia atrás, con la de detrás del cuerpo más oscura y asomando por delante de la otra.
-TAMAÑO: cerca de [ANCHO]×[ALTO] cuadritos en cada pose. Como máximo 12 colores.
-ESTILO: pixel art de 16 bits. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos en la misma cuadrícula, cada uno de un solo color. Sin contorno, degradado, borde suavizado, brillo ni transparencia.
+TAMAÑO: cerca de [ANCHO]×[ALTO] cuadritos en cada pose. Como máximo 48 colores.
+ESTILO: pixel art de 32 bits, con hasta seis tonos para cada parte del cuerpo, en manchas redondeadas de tres o más cuadrados. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos en la misma cuadrícula, cada uno de un solo color. Sin contorno, degradado, borde suavizado, brillo ni transparencia.
 IMAGEN: 1536×1024, horizontal, con todo el fondo liso en magenta puro, #FF00FF. Sin cielo, nubes, sombra ni texto.
 
 Guárdala en [RUTA COMPLETA, como C:\...\new\halcon.png].
@@ -239,7 +331,7 @@ Todos los animales deben parecer dibujados por la misma persona. Las hojas aprob
 |---|---|
 | Hoja | 1536×1024, fondo liso `#FF00FF`, y nada de magenta en el animal |
 | Cuadrados | Todos del mismo tamaño y en la misma cuadrícula, cada uno de un solo color |
-| Colores | De 5 a 16 por animal: dos o tres tonos para cada parte del cuerpo |
+| Colores | 32 bits: hasta 48 por animal y hasta seis tonos para cada parte del cuerpo, en manchas redondeadas de tres o más cuadrados. Los animales antiguos tienen de 5 a 16 |
 | Luz | Suave, desde arriba, con los tonos oscuros bajo el cuerpo |
 | Bordes | Sin contorno negro, degradado, suavizado, brillo ni transparencia |
 | Dirección | De lado, mirando a la derecha; Gock lo refleja cuando va a la izquierda |
@@ -268,6 +360,8 @@ Después elige el lado del cuadrado, para una hoja con 2×2 poses:
 | 28×18 cuadrados | 24 |
 | 34×23 cuadrados | 20 |
 | 42×28 cuadrados | 16 |
+| 60×38 cuadrados | 12 |
+| 92×60 cuadrados | 8 |
 
 ### Prompt
 
@@ -285,9 +379,9 @@ Solo cambian las partes que se mueven. El resto del cuerpo es idéntico, cuadrad
 
 TAMAÑO: unos [ANCHO]×[ALTO] cuadrados en cada pose.
 
-COLORES: [COLORES, por ejemplo: pelaje rojo #ed3f26, sombra #bc171d, pecho #fddfbc, patas oscuras #75111e]. Como máximo 12 colores en total.
+COLORES: [COLORES, por ejemplo: pelaje rojo #ed3f26, sombra #bc171d, pecho #fddfbc, patas oscuras #75111e]. Como máximo 48 colores en total.
 
-ESTILO: pixel art de 16 bits. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos del mismo tamaño y en la misma cuadrícula, cada uno de un solo color. Luz suave desde arriba, más oscuro bajo el cuerpo. Sin contorno negro, degradado, bordes suavizados, brillo ni transparencia.
+ESTILO: pixel art de 32 bits, con hasta seis tonos para cada parte del cuerpo, en manchas redondeadas de tres o más cuadrados. Cuadrados grandes y nítidos de exactamente [LADO]×[LADO] px, todos del mismo tamaño y en la misma cuadrícula, cada uno de un solo color. Luz suave desde arriba, más oscuro bajo el cuerpo. Sin contorno negro, degradado, bordes suavizados, brillo ni transparencia.
 
 IMAGEN: 1536×1024, horizontal. Fondo todo liso en magenta puro, #FF00FF, y nada de magenta en el animal. Cada pose entera y separada de las otras.
 
@@ -299,6 +393,9 @@ NO INCLUIR: suelo, hierba, agua, sombra en el suelo, texto, marco, líneas de cu
 - Los cuadrados son exactos. Si no lo son, el conversor toma colores equivocados.
 - El cuerpo es el mismo en todas las poses. Si no lo es, el animal tiembla al moverse.
 - El tamaño es correcto al lado de los otros en la escena.
+
+Una parte la comprueba un programa, que dice `OK` o qué está mal: `python check.py ../new/horse.png 8 2x2 64x48`, con el lado de los cuadrados,
+las columnas y filas de poses, y el máximo de cuadrados de una pose.
 
 Si algo de esto falla, pide la hoja otra vez, diciendo qué está mal, en lugar de arreglarlo en la receta.
 
@@ -324,7 +421,7 @@ Un animal rehecho solo aprovecha la receta actual si el lado del cuadrado y las 
 En Preferencias → Fondos de pantalla → Dinámicos, **Actualizar animales** lee `animals` en la rama `main` de este repositorio. Descarga solo
 los animales que cambiaron desde la última vez, y deja la escena como está si alguno tiene un error.
 
-`scenes`, en `animal.json`, tiene las carpetas de las escenas que reciben el animal, como `"scenes": ["whispering-lake"]`.
+`scenes`, en `animal.json`, tiene las carpetas de las escenas que reciben el animal, como `"scenes": ["whispering-lake"]`. Un animal con la lista vacía está listo y espera su escena: no va a ninguna.
 
 Para probar los animales antes de publicarlos, pon en `GOCK_SPRITES_DIR` la ruta completa de tu clon y vuelve a abrir Gock. Entonces lee
 de ahí.
@@ -350,7 +447,7 @@ también `weathers` y `chance`.
 ```
 
 `kinds` tiene las variaciones de un animal, como el pato blanco: cada una tiene su `chance` y sus poses, `flock` para cuántos a la vez,
-y `needs` para quien solo viene con otro, como los patitos con un pato. Una de ellas no lleva `chance`, y toma lo que sobra.
+y `needs` para quien solo viene con otro, como los patitos con un pato: van en fila detrás, en el agua o en tierra. Una de ellas no lleva `chance`, y toma lo que sobra.
 
 El mismo animal puede moverse de más de una forma. `moves` es cómo va en todos sus lugares, y un lugar puede tener el suyo, con las
 imágenes que le corresponden. Este camina por la orilla y nada en el lago:

@@ -1,0 +1,138 @@
+{
+  "id": "hippopotamus",
+  "translations": {
+    "en-US": {
+      "name": "Hippopotamus",
+      "about": "Grazes ashore and opens its mouth wide, or stays in the water with only its back out."
+    },
+    "es-ES": {
+      "name": "Hipopótamo",
+      "about": "Pasta en la orilla y abre mucho la boca, o se queda en el agua con solo el lomo fuera."
+    },
+    "pt-BR": {
+      "name": "Hipopótamo",
+      "about": "Pasta na margem e abre bem a boca, ou fica na água só com as costas de fora."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 4,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 4,
+      "night": 4
+    },
+    "summer": {
+      "sunrise": 4,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 4,
+      "night": 4
+    },
+    "autumn": {
+      "sunrise": 4,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 4,
+      "night": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle"],
+  "moves": "visit",
+  "speed": 16,
+  "stride": 2,
+  "flock": [1, 2],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    },
+    {
+      "name": "water of the hippopotamuses",
+      "drawing": "swimming",
+      "moves": "dive",
+      "speed": 5,
+      "beat": 0.8,
+      "flock": [1, 2],
+      "stay": [50, 110],
+      "pauses": [3, 8]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [77, 43],
+      "poses": 26
+    },
+    {
+      "name": "standing",
+      "size": [77, 43],
+      "poses": 2
+    },
+    {
+      "name": "yawning",
+      "size": [77, 43],
+      "poses": 1
+    },
+    {
+      "name": "grazing",
+      "size": [77, 43],
+      "poses": 3
+    },
+    {
+      "name": "swimming",
+      "size": [56, 9],
+      "poses": 2
+    },
+    {
+      "name": "diving",
+      "size": [56, 9],
+      "poses": 7
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "graze",
+          "often": 3,
+          "secs": [9.67, 9.67],
+          "rate": 3,
+          "frames": ["grazing-1", "grazing-2", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-3", "grazing-2", "grazing-1"]
+        },
+        {
+          "name": "yawn",
+          "often": 2,
+          "secs": [2, 4],
+          "rate": 1,
+          "frames": ["yawning-1"]
+        }
+      ]
+    },
+    "swimming": {
+      "going": ["swimming-1", "swimming-2"],
+      "rising": ["diving-7", "diving-6", "diving-5", "diving-4", "diving-3", "diving-2", "diving-1"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4", "diving-5", "diving-6", "diving-7"]
+    }
+  }
+}

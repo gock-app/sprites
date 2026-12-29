@@ -1,0 +1,110 @@
+{
+  "id": "meerkat",
+  "translations": {
+    "en-US": {
+      "name": "Meerkat",
+      "about": "Comes with others. It stands up to keep watch, and digs in the ground."
+    },
+    "es-ES": {
+      "name": "Suricata",
+      "about": "Viene con otras. Se pone de pie para vigilar, y escarba en el suelo."
+    },
+    "pt-BR": {
+      "name": "Suricato",
+      "about": "Vem com outros. Fica em pé para vigiar, e cava o chão."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 17,
+  "stride": 1.8,
+  "flock": [2, 5],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [26, 20],
+      "poses": 10
+    },
+    {
+      "name": "standing",
+      "size": [26, 20],
+      "poses": 2
+    },
+    {
+      "name": "watching",
+      "size": [26, 20],
+      "poses": 2
+    },
+    {
+      "name": "digging",
+      "size": [26, 20],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "watch",
+          "often": 6,
+          "secs": [6, 16],
+          "rate": 0.6,
+          "frames": ["watching-1", "watching-1", "watching-2", "watching-1"]
+        },
+        {
+          "name": "dig",
+          "often": 3,
+          "secs": [2, 5],
+          "rate": 6,
+          "frames": ["digging-1", "digging-2"]
+        }
+      ]
+    }
+  }
+}

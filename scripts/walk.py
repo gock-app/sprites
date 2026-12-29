@@ -5,6 +5,7 @@ WALKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 GAITS = {   # when each foot lands, in parts of a cycle; for how much of it a foot is down; how high it goes and how far back, for the leg
     'walk': dict(land={'hind near': 0, 'front near': .25, 'hind far': .5, 'front far': .75}, down=.62, lift=.2, far=1.0),
     'trot': dict(land={'hind near': 0, 'front far': .06, 'hind far': .5, 'front near': .56}, down=.5, lift=.3, far=1.1),
+    'pace': dict(land={'hind near': 0, 'front near': .1, 'hind far': .5, 'front far': .6}, down=.62, lift=.2, far=1.0),   # both legs of a side go almost together, as in a giraffe or a camel
 }
 POSES, SIDE = 12, 6                          # of a cycle; and the empty columns it adds on each side, for the feet and the tail
 def rgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
@@ -79,7 +80,7 @@ class Walk:
             l['wide'] = along(spec['wide'][name.split()[0]]) if 'wide' in spec else None
         self.tone = {k: {rgb(a): rgb(b) for a, b in v.items()} for k, v in spec.get('tones', {}).items()}
         self.long = max(self.H - l['top'] + l['joint'] for l in self.legs.values())
-        self.cycle = round(self.long * self.gait['far'] / self.gait['down'])                                     # squares it goes in one
+        self.cycle = round(self.long * self.gait['far'] * spec.get('reach', 1) / self.gait['down'])                                     # squares it goes in one
     def cut(self, g, boxes):                 # [row, from, to]: from that row down, until the next one
         rows = []
         for y in range(boxes[0][0], len(g)):
@@ -87,7 +88,7 @@ class Walk:
             if on: rows.append((x0 + on[0] + (on[-1] - on[0])/2, r[on[0]:on[-1]+1]))
         a, b, n = rows[0][0], rows[-2][0], len(rows) - 1          # how far each row is from a straight leg: that is the bend of the drawing
         return dict(top=boxes[0][0], hip=a, rows=[(c - (a + (b - a)*i/max(1, n - 1)), r) for i, (c, r) in enumerate(rows)])
-    def poses(self, n=POSES): return [self.pose(i/n) for i in range(n)]
+    def poses(self): n = self.spec.get('poses', POSES); return [self.pose(i/n) for i in range(n)]
     def pose(self, t):
         G, H, W = self.gait, self.H, self.W + 2*SIDE; step = self.cycle; p = [[None]*W for _ in range(H)]
         low = round(.5 + .5*math.cos(4*math.pi*(t - .03)))        # it is lowest as its legs are apart
@@ -99,7 +100,7 @@ class Walk:
             if k < G['down']: fx = reach - step*k                 # on the ground it goes back as much as the body goes ahead
             else:
                 s = (k - G['down'])/(1 - G['down']); fx = -reach + 2*reach*(s*s*(3 - 2*s)); toes = s > .25
-                up = max(1, G['lift']*self.long)*math.sin(math.pi*s); fold = math.sin(math.pi*min(1, s*1.1))
+                folds = self.spec.get('folds', 1); up = max(1, G['lift']*self.long*folds)*math.sin(math.pi*s); fold = folds*math.sin(math.pi*min(1, s*1.1))
             foot, hip, first = H - 1 - round(up), l['top'] - l['joint'] + low, l['top'] + low; rows = foot - first + 1; last = None; size = self.long/8.5; line, drawn = [], []
             for j in range(rows):
                 q = (first + j - hip)/(foot - hip); down = max(0, (q - .4)/.6)
@@ -145,4 +146,21 @@ def nod(g, neck, tip, down):                 # the head goes down from the neck:
         for x, c in enumerate(r):
             v = y + (round(down*min(1, (x - neck)/(tip - neck))) if x > neck else 0)
             if c and 0 <= v < H: out[v][x] = c
+    return out
+def turned(g, top, chest, angle, eye):       # all that is ahead of the line from the top of the neck to the chest, as (column, row), turns down around the top; eye: (row, column) of its first square, to stay two by two
+    (tx, ty), (px, py) = top, chest; H, W = len(g), len(g[0]); co, si = math.cos(math.radians(angle)), math.sin(math.radians(angle)); N = 6
+    def ahead(x, y): return y < py and (px - tx)*(y - ty) - (py - ty)*(x - tx) < 0
+    y, x = eye; black, skin = g[y][x], g[y][x-1]; g = [r[:] for r in g]
+    for j in (0, 1): g[y+j][x:x+2] = [skin]*2   # it goes without its eye, that is put back after
+    out = [[None if c is None or ahead(x + .5, y + .5) else c for x, c in enumerate(r)] for y, r in enumerate(g)]
+    for y in range(H):
+        for x in range(W):
+            seen = {}                        # each square takes the color that covers most of it
+            for i in range(N):
+                for j in range(N):
+                    dx, dy = x + (i + .5)/N - tx, y + (j + .5)/N - ty; u, v = tx + dx*co + dy*si, ty - dx*si + dy*co; c = g[int(v)][int(u)] if 0 <= v < H and 0 <= u < W and ahead(u, v) else None
+                    seen[c] = seen.get(c, 0) + 1
+            if seen.pop(None, 0) < N*N*.55: out[y][x] = max(seen, key=seen.get)
+    dx, dy = eye[1] + 1 - tx, eye[0] + 1 - ty; x, y = round(tx + dx*co - dy*si - 1), round(ty + dx*si + dy*co - 1)
+    for j in (0, 1): out[y+j][x:x+2] = [black]*2
     return out

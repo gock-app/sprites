@@ -1,0 +1,118 @@
+{
+  "id": "flamingo",
+  "translations": {
+    "en-US": {
+      "name": "Flamingo",
+      "about": "Comes in a flock. It feeds with its head down, and sleeps on one leg."
+    },
+    "es-ES": {
+      "name": "Flamenco",
+      "about": "Viene en bandada. Come con la cabeza abajo, y duerme sobre una pata."
+    },
+    "pt-BR": {
+      "name": "Flamingo",
+      "about": "Vem em bando. Come de cabeça para baixo, e dorme em uma perna só."
+    }
+  },
+  "family": "birds",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8,
+      "night": 2
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 11,
+  "stride": 2,
+  "flock": [2, 5],
+  "stay": [50, 120],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [38, 37],
+      "poses": 16
+    },
+    {
+      "name": "standing",
+      "size": [38, 37],
+      "poses": 3
+    },
+    {
+      "name": "feeding",
+      "size": [38, 37],
+      "poses": 4
+    },
+    {
+      "name": "sleeping",
+      "size": [38, 37],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "feed",
+          "often": 4,
+          "secs": [8, 8],
+          "rate": 4,
+          "frames": ["feeding-1", "feeding-2", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-3", "feeding-4", "feeding-3", "feeding-3", "feeding-2", "feeding-1"]
+        },
+        {
+          "name": "one leg",
+          "often": 3,
+          "secs": [8, 20],
+          "rate": 1,
+          "frames": ["standing-3"]
+        },
+        {
+          "name": "sleep",
+          "often": 2,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["sleeping-1"]
+        }
+      ]
+    }
+  }
+}

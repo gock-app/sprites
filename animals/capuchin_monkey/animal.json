@@ -1,0 +1,156 @@
+{
+  "id": "capuchin_monkey",
+  "translations": {
+    "en-US": {
+      "name": "Capuchin monkey",
+      "about": "Comes with others over the grass, or alone along a branch. It eats a fruit and scratches its head."
+    },
+    "es-ES": {
+      "name": "Mono capuchino",
+      "about": "Viene con otros por la hierba, o solo por una rama. Come una fruta y se rasca la cabeza."
+    },
+    "pt-BR": {
+      "name": "Macaco-prego",
+      "about": "Vem com outros pela grama, ou sozinho por um galho. Come uma fruta e coça a cabeça."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 24,
+  "stride": 2,
+  "flock": [2, 4],
+  "stay": [30, 70],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    },
+    {
+      "name": "thick branch",
+      "drawing": "leaping",
+      "moves": "visit",
+      "speed": 70,
+      "hop": 0.35,
+      "stride": 40,
+      "pauses": [0.2, 0.9],
+      "flock": [1, 1],
+      "stay": [15, 40],
+      "scale": 0.75,
+      "path": [[-40, 131], [20, 126], [37, 121], [60, 112], [84, 104], [104, 98], [116, 97]],
+      "rest": 15
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [35, 25],
+      "poses": 18
+    },
+    {
+      "name": "standing",
+      "size": [35, 25],
+      "poses": 2
+    },
+    {
+      "name": "eating",
+      "size": [35, 25],
+      "poses": 2
+    },
+    {
+      "name": "scratching",
+      "size": [35, 25],
+      "poses": 2
+    },
+    {
+      "name": "leaping",
+      "size": [42, 20],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "eat",
+          "often": 4,
+          "secs": [4, 9],
+          "rate": 3,
+          "frames": ["eating-1", "eating-1", "eating-2"]
+        },
+        {
+          "name": "scratch",
+          "often": 2,
+          "secs": [1.5, 3],
+          "rate": 6,
+          "frames": ["scratching-1", "scratching-2"]
+        }
+      ]
+    },
+    "leaping": {
+      "going": ["standing-1", "leaping-1"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "eat",
+          "often": 4,
+          "secs": [4, 9],
+          "rate": 3,
+          "frames": ["eating-1", "eating-1", "eating-2"]
+        },
+        {
+          "name": "scratch",
+          "often": 2,
+          "secs": [1.5, 3],
+          "rate": 6,
+          "frames": ["scratching-1", "scratching-2"]
+        }
+      ]
+    }
+  }
+}

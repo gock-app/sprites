@@ -91,6 +91,30 @@ squares into one.
 | `dog` | `dog` | 16 | 2×2 | full; it walks, blinks and breathes by code |
 | `cat` | `cat` | 24 | 2×2 | full; it walks and breathes by code, and the orange one is the gray one in other colors |
 | `penguin` | `penguin`, `penguin-sliding` | 16 | 2×2 | full; its feet and its blink are made by code |
+| `horse` | `horse` | 8 | 2×2 | full; it walks, blinks and bends its neck by code, and the black and the white are the brown one in other colors |
+| `cow` | `cow` | 8 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `sheep` | `sheep` | 16 | 2×2 | full; it walks and blinks by code |
+| `pig` | `pig` | 16 | 2×2 | full; it walks and blinks by code |
+| `wild_boar` | `wild-boar` | 16 | 2×2 | full; it walks and blinks by code |
+| `chickens` | `hen`, `rooster-and-chicks` | 24, 20 | 2×2 | full; the hen, the rooster and the chick walk by code, and the hen blinks |
+| `tiger` | `tiger` | 8 | 2×2 | full; it walks and blinks by code, and the white one is the orange one in other colors |
+| `lion` | `lion` | 8 | 2×2 | full; it walks and blinks by code |
+| `lioness` | `lioness` | 8 | 2×2 | full; it walks and blinks by code |
+| `elephant` | `elephant` | 8 | 2×2 | full; it walks and blinks by code |
+| `rhinoceros` | `rhinoceros` | 8 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `hippopotamus` | `hippopotamus` | 8 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `giraffe` | `giraffe` | 8 | 3×1 | full; it walks, blinks and bends its neck by code |
+| `zebra` | `zebra` | 8 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `ostrich` | `ostrich` | 8 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `flamingo` | `flamingo` | 12 | 2×2 | full; it walks, blinks and bends its neck by code |
+| `capuchin_monkey` | `capuchin-monkey` | 16 | 2×2 | full; it walks and blinks by code |
+| `chimpanzee` | `chimpanzee` | 8 | 2×2 | full; it walks and blinks by code |
+| `gorilla` | `gorilla` | 8 | 2×2 | full; it walks and blinks by code |
+| `orangutan` | `orangutan` | 8 | 2×2 | full; it walks and blinks by code |
+| `meerkat` | `meerkat` | 20 | 2×2 | full; it walks and blinks by code |
+| `kangaroo` | `kangaroo` | 8 | 2×2 | full; it hops and blinks by code |
+| `koala` | `koala` | 20 | 2×2 | full; it walks and blinks by code |
+| `panda` | `panda` | 12 | 2×2 | full; it walks as the bears, by code |
 
 ## The picture of an animal
 
@@ -129,7 +153,7 @@ What it needs to know about a drawing is in `walks.json`, in squares from the to
 
 | Field | What it says |
 |---|---|
-| `gait` | `walk` for the slow ones, `trot` for the light ones |
+| `gait` | `walk` for the slow ones, `trot` for the light ones, `pace` for those that move both legs of a side almost together. For two legs, see below |
 | `legs` | The four legs. `near` are the ones in front of the body, `far` the ones behind it |
 | `cut` | Where a leg is: `[row, from, to]`, from that row down until the next one |
 | `like` | A leg that is a copy of another, for when the drawing hides it; `tones` makes it darker |
@@ -138,8 +162,10 @@ What it needs to know about a drawing is in `walks.json`, in squares from the to
 | `foot` | How many squares wider than the leg its foot is: 1, if it does not say |
 | `clear` | What is erased under the body, for the legs of the drawing to go: `[row, from, to]` |
 | `tail` | Where it starts (`root`, and `from` which row), and how much it sways |
+| `poses` | How many there are in a cycle: 12, if it does not say. |
+| `reach`, `folds` | How long its step is and how much a leg folds in the air, against those of its gait: 0.7 and 0.5 for a koala |
 
-`convert.py` prints the `stride` for `animal.json`, for the feet not to slide. A `speed` near 6 times the `stride` is about one cycle a second.
+`convert.py` prints the `stride` for `animal.json`, for the feet not to slide. With 12 poses, a `speed` near 6 times the `stride` is about one cycle a second.
 
 A drawing works when its four legs are apart from each other, straight, and the tail does not touch them. To ask for one:
 
@@ -148,21 +174,86 @@ Open [FULL PATH OF AN APPROVED SHEET, such as C:\...\drawings\jaguar\jaguar.png]
 
 LEGS: all four on the ground, straight and apart from each other, with the background showing between them. Strong thighs, and shins at least 3 squares wide. The two behind the body are darker.
 TAIL: raised, touching neither the legs nor the ground.
-SIZE: about [WIDTH]×[HEIGHT] squares. At most 14 colors.
-STYLE: 16-bit pixel art. Big sharp squares of exactly [SIDE]×[SIDE] px, all on the same grid, each of a single color. No outline, gradient, soft edge, glow or transparency.
+SIZE: about [WIDTH]×[HEIGHT] squares. At most 48 colors.
+STYLE: 32-bit pixel art, with up to six shades for each part of the body, in rounded clumps of three or more squares. Big sharp squares of exactly [SIDE]×[SIDE] px, all on the same grid, each of a single color. No outline, gradient, soft edge, glow or transparency.
 IMAGE: 1536×1024, landscape, with a flat pure magenta background, #FF00FF. No ground, grass, shadow or text.
 
 Save it as [FULL PATH, such as C:\...\new\puma.png].
 ```
 
+### Large animals and apes
+
+A large leg that leans gets a long foot and a thin ankle. So `puppet.py` makes the walk of the tiger, the lion, the lioness, the elephant,
+the rhinoceros, the hippopotamus, the giraffe, the monkeys and the panda: it cuts each leg of the drawing into bones, and each bone turns
+whole around its joint. A leg is as thick in the air as on the ground, with the marks of the drawing. `cycle` in `walks.json` chooses it:
+
+| Field | What it says |
+|---|---|
+| `cycle`, `go` | How many squares it goes in a cycle, and how many in a pose: 1, if it does not say, so the poses are as many as the squares |
+| `joints` | Of each leg: `[column, row]` of the hip, the knee, the hock or the wrist, and the ankle. An ape's hind leg has no hock |
+| `thick` | Of each leg: how far it goes to each side at each joint |
+| `cut`, `within` | Of each leg: `[row, from, to]`, where it is under the body, and the most it may take inside the body |
+| `hold`, `rump` | Of a near leg: the body stays as it is down to the row `hold`, and what is behind the column `rump` goes with the leg |
+| `far`, `side` | How far ahead of the near hips the far ones are; `side` is for one leg |
+| `down` | For how much of a cycle a foot is on the ground |
+| `moves` | Of the hind and of the front legs: `lift`, how high the foot goes; `rolls`, how much the heel goes up before it leaves the ground, and from when; `hangs`, how much the foot folds in the air |
+| `broad`, `dim` | Legs wider than in the drawing, and far ones darker than in it |
+| `hangs` | `true` when the tail hangs beside the hind leg |
+| `soft` | From which row down a loose square, or one that sticks out of a leg, goes away |
+
+`clear` and `tail` are the same as above.
+
 ### Bears and penguins
 
-`prowl.py` makes the 32 poses of the walk of the two bears. Their legs have joints, and are painted in each pose with the colors that the recipe
-gives; the rest is the drawing. The times are of a real brown bear on video: a front foot lands just after the hind one of the same side, and
-the hips, the shoulders and the head go down each in its time. The body goes one square ahead in each pose, so `stride` is 2, and a `speed`
-of 21 is the pace of the real one.
+The two bears walk with `puppet.py` too, with `"gait": "prowl"`. The times are of a real brown bear on video: a front foot lands just after the
+hind one of the same side. The body goes one square ahead in each of the 32 poses, so `stride` is 2, and a `speed` of 21 is the pace of the
+real one.
 
 The penguin has two legs. Its recipe takes the body from the three drawings of its sheet, and makes the feet by code.
+
+### Animals with hooves
+
+`hoof.py` does the same for a horse, a cow and others like them, with `"gait": "hoof"` in `walks.json`. The joints come from the photographs of a
+walking horse and a walking ox by Muybridge, from 1887.
+
+| Field | What it says |
+|---|---|
+| `like` | whose steps it takes: `horse`, or `cow` |
+| `rump`, `elbow`, `under` | the columns of the rump and of the elbow, and the row where the belly ends |
+| `hip`, `stifle`, `shoulder` | where the thigh starts, how far the stifle is from it, and where the front leg goes into the body |
+| `wide` | how wide each leg is, from its top to the hoof |
+| `straight` | 1 for a hind leg like a column, as a cow has; without it, the hock shows |
+| `clear`, `paint` | the legs of the drawing to take away, and the belly to paint in their place |
+| `inks`, `shades` | the colors of the legs, and their shades from the back to the front of each leg |
+| `toe` | how long the hoof is in the air: 2, if it does not say |
+| `bands` | the dark stripes of a zebra: one in `every` so many rows, with the shades of the `near` legs and of the `far` ones |
+
+### Birds that walk, and kangaroos
+
+These need one drawing too, where they stand on both legs. The legs have joints and are painted in each pose, and the rest is the drawing. The
+recipe is the same `walking(...)`, and `walks.json` has these fields, in squares:
+
+| Field | What it says |
+|---|---|
+| `gait` | `strut` for a bird, `bound` for a kangaroo |
+| `hip` | Where the legs come out of the body: `[column, row]` |
+| `clear` | What is erased under the body, for the legs of the drawing to go: `[row, from, to]` |
+| `inks` | The colors. A bird has `leg`, `far` and, if they are others, `thigh`, `foot`, `far thigh` and `far foot`. A kangaroo has `fur`, `edge`, `light`, `foot`, `far` and, for its foot on the ground, `foot top` |
+| `shades` | The shades of the `near` leg and of the `far` one, from the back to the front |
+| `wide`, `toes`, `neck` | Of a bird: how wide the leg is at the top, the ankle and the foot; the toes ahead and behind; and `from`, `base`, `head` and `nods`, for the head to stay behind and catch up |
+| `bobs` | Of a bird: 0 for one with short legs, for its body to stay level |
+| `bends`, `sole` | Of a bird: how bent its legs are, 1.03 if it does not say and 1.01 for long ones; and how many rows its foot has |
+| `tail`, `foot`, `round`, `high` | Of a kangaroo: the column where the tail ends and the body starts, how long the foot is, how thick the leg is, and how high it hops |
+| `rise`, `land`, `ahead` | Of a kangaroo: how many squares higher its hip is when it leaves the ground and when it lands, for the leg to stretch, and how far ahead of the hip its foot stands |
+| `over` | Of a kangaroo: over this row the leg does not cover the marks of the drawing |
+| `poses` | How many there are in a cycle: 12 for a bird and 16 for a kangaroo, if it does not say. 6 are enough for a chick |
+
+The stride of a kangaroo is a whole hop. Give it `pauses` in `animal.json`, as `[0.05, 0.4]`, for it to stop only on the ground.
+
+### One drawing in other colors
+
+`dyed(poses, {'#7a4a2b': '#2b272c'})` gives the same poses with some colors changed, as the orange cat out of the gray one. Ask for a sheet
+where each part, as the fur and the mane, has colors of its own.
 
 ## Flaps made by code
 
@@ -193,8 +284,8 @@ Open [FULL PATH OF AN APPROVED SHEET, such as C:\...\drawings\toco_toucan\toco-t
 - Right: both wings down.
 Only the wings change. The head, the body and the tail are identical in both, square by square, and are at the same place of each half.
 WINGS: joined to the same point of the back, swept backward, the one behind the body darker and showing ahead of the other.
-SIZE: about [WIDTH]×[HEIGHT] squares in each pose. At most 12 colors.
-STYLE: 16-bit pixel art. Large, crisp squares of exactly [SIDE]×[SIDE] px, all on the same grid, each of a single color. No outline, gradient, soft edge, glow or transparency.
+SIZE: about [WIDTH]×[HEIGHT] squares in each pose. At most 48 colors.
+STYLE: 32-bit pixel art, with up to six shades for each part of the body, in rounded clumps of three or more squares. Large, crisp squares of exactly [SIDE]×[SIDE] px, all on the same grid, each of a single color. No outline, gradient, soft edge, glow or transparency.
 IMAGE: 1536×1024, landscape, with the whole background in plain pure magenta, #FF00FF. No sky, cloud, shadow or text.
 
 Save it at [FULL PATH, such as C:\...\new\hawk.png].
@@ -240,7 +331,7 @@ Every animal must look as if the same person drew it. The approved sheets share 
 |---|---|
 | Sheet | 1536×1024, plain `#FF00FF` background, and no magenta in the animal |
 | Squares | All of the same size and on the same grid, each in one flat color |
-| Colors | 5 to 16 for each animal: two or three shades for each part of the body |
+| Colors | 32-bit: up to 48 for each animal and up to six shades for each part of the body, in rounded clumps of three or more squares. The older animals have 5 to 16 |
 | Light | Soft, from above, with the darker shades under the body |
 | Edges | No black outline, gradient, blur, glow or transparency |
 | Direction | Side view, facing right; Gock mirrors it when it goes left |
@@ -268,6 +359,8 @@ Then choose the side of the square, for a sheet with 2×2 poses:
 | 28×18 squares | 24 |
 | 34×23 squares | 20 |
 | 42×28 squares | 16 |
+| 60×38 squares | 12 |
+| 92×60 squares | 8 |
 
 ### Prompt
 
@@ -285,9 +378,9 @@ Only the parts that move change. The rest of the body is identical, square by sq
 
 SIZE: about [WIDTH]×[HEIGHT] squares in each pose.
 
-COLORS: [COLORS, such as: red coat #ed3f26, shade #bc171d, chest #fddfbc, dark legs #75111e]. At most 12 colors in all.
+COLORS: [COLORS, such as: red coat #ed3f26, shade #bc171d, chest #fddfbc, dark legs #75111e]. At most 48 colors in all.
 
-STYLE: 16-bit pixel art. Large, sharp squares of exactly [SIDE]×[SIDE] px, all of the same size and on the same grid, each in one flat color. Soft light from above, darker under the body. No black outline, gradient, smooth edges, glow or transparency.
+STYLE: 32-bit pixel art, with up to six shades for each part of the body, in rounded clumps of three or more squares. Large, sharp squares of exactly [SIDE]×[SIDE] px, all of the same size and on the same grid, each in one flat color. Soft light from above, darker under the body. No black outline, gradient, smooth edges, glow or transparency.
 
 IMAGE: 1536×1024, landscape. Plain pure magenta background, #FF00FF, and no magenta in the animal. Each pose whole and apart from the others.
 
@@ -299,6 +392,9 @@ DO NOT INCLUDE: ground, grass, water, shadow on the ground, text, frame, grid li
 - The squares are exact. If they are not, the converter picks wrong colors.
 - The body is the same in all the poses. If it is not, the animal shakes as it moves.
 - It has the right size beside the others in the scene.
+
+Part of this can be checked by a program, that says `OK` or what is wrong: `python check.py ../new/horse.png 8 2x2 64x48`, with the side of the
+squares, the columns and rows of poses, and the most squares a pose may have.
 
 If one of these fails, ask for the sheet again, saying what is wrong, instead of fixing it in the recipe.
 
@@ -324,7 +420,7 @@ A redrawn animal keeps its recipe only if the side of the squares and the poses 
 In Preferences → Wallpapers → Dynamic, **Update animals** reads `animals` from the `main` branch of this repository. It downloads
 only the animals that changed since the last time, and leaves the scene as it is if any of them is wrong.
 
-`scenes`, in `animal.json`, has the folders of the scenes that take the animal, such as `"scenes": ["whispering-lake"]`.
+`scenes`, in `animal.json`, has the folders of the scenes that take the animal, such as `"scenes": ["whispering-lake"]`. An animal with an empty list is ready, and waits for its scene: it goes nowhere.
 
 To try the animals before publishing them, set `GOCK_SPRITES_DIR` to the full path of your clone and open Gock again. It then reads
 from there.
@@ -350,7 +446,7 @@ Then, in that `animals.json`, redo `places`: the paths and areas were drawn for 
 ```
 
 `kinds` has the varieties of an animal, such as the white duck: each one has its own `chance` and poses, `flock` for how many at once,
-and `needs` for one that only comes with another, such as the ducklings with a duck. One of them has no `chance`, and takes what is left.
+and `needs` for one that only comes with another, such as the ducklings with a duck: they go in a line after it, on the water or ashore. One of them has no `chance`, and takes what is left.
 
 The same animal can move in more than one way. `moves` is how it goes in all of its places, and a place may have its own, with the
 pictures that match it. This one walks ashore and swims in the lake:

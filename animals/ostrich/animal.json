@@ -1,0 +1,122 @@
+{
+  "id": "ostrich",
+  "translations": {
+    "en-US": {
+      "name": "Ostrich",
+      "about": "Walks with long steps, pecks at the ground, opens its wings, and sits."
+    },
+    "es-ES": {
+      "name": "Avestruz",
+      "about": "Camina a pasos largos, picotea el suelo, abre las alas, y se sienta."
+    },
+    "pt-BR": {
+      "name": "Avestruz",
+      "about": "Anda a passos largos, bica o chão, abre as asas, e senta."
+    }
+  },
+  "family": "birds",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 5,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 5
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 5
+    },
+    "autumn": {
+      "sunrise": 5,
+      "morning": 6,
+      "afternoon": 5,
+      "sunset": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 24,
+  "stride": 4,
+  "flock": [1, 2],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [53, 58],
+      "poses": 14
+    },
+    {
+      "name": "standing",
+      "size": [53, 58],
+      "poses": 2
+    },
+    {
+      "name": "pecking",
+      "size": [53, 58],
+      "poses": 4
+    },
+    {
+      "name": "spreading",
+      "size": [53, 58],
+      "poses": 1
+    },
+    {
+      "name": "sitting",
+      "size": [53, 58],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "peck",
+          "often": 4,
+          "secs": [5.6, 5.6],
+          "rate": 5,
+          "frames": ["pecking-1", "pecking-2", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-3", "pecking-4", "pecking-2", "pecking-1"]
+        },
+        {
+          "name": "spread",
+          "often": 2,
+          "secs": [1.5, 3.5],
+          "rate": 1,
+          "frames": ["spreading-1"]
+        },
+        {
+          "name": "sit",
+          "often": 1,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["sitting-1"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "giraffe",
+  "translations": {
+    "en-US": {
+      "name": "Giraffe",
+      "about": "Taller than all the others. It sticks its tongue out to eat, and spreads its front legs to drink."
+    },
+    "es-ES": {
+      "name": "Jirafa",
+      "about": "Más alta que todos los demás. Saca la lengua para comer, y abre las patas delanteras para beber."
+    },
+    "pt-BR": {
+      "name": "Girafa",
+      "about": "Mais alta que todos os outros. Põe a língua para fora para comer, e abre as pernas da frente para beber."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 4,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 4
+    },
+    "summer": {
+      "sunrise": 4,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 4
+    },
+    "autumn": {
+      "sunrise": 4,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle"],
+  "moves": "visit",
+  "speed": 25,
+  "stride": 4,
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [79, 98],
+      "poses": 28
+    },
+    {
+      "name": "standing",
+      "size": [79, 98],
+      "poses": 2
+    },
+    {
+      "name": "browsing",
+      "size": [79, 98],
+      "poses": 1
+    },
+    {
+      "name": "drinking",
+      "size": [79, 98],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "browse",
+          "often": 3,
+          "secs": [4, 9],
+          "rate": 1.2,
+          "frames": ["browsing-1", "standing-1"]
+        },
+        {
+          "name": "drink",
+          "often": 1,
+          "secs": [9.67, 9.67],
+          "rate": 3,
+          "frames": ["drinking-1", "drinking-2", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-3", "drinking-2", "drinking-1"]
+        }
+      ]
+    }
+  }
+}

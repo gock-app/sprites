@@ -3,25 +3,33 @@
 #   python convert.py --new [animal...]    those with a drawing in ../new, into ../new/preview
 #   python convert.py --to FOLDER [animal...]
 import inspect, os, re, shutil, sys
+import bound, hoof, puppet, strut
 from sheet import save
 from tools import *
 from leap import leaning
 from monster import monster
-from prowl import POSES as PACES, SIDE, prowling
 from slither import slithering
 from wing import flapping
-from walk import WALKS, POSES, Walk, nod, rgb, sides, smaller, thicker
+from walk import SIDE, WALKS, POSES, Walk, nod, rgb, sides, smaller, thicker, turned
 
 def white(c, lo, hi, a, b, warm=(1, .985, .95)):   # the same shade, in white
     k = a + (b - a) * min(1, max(0, (lum(c) - lo) / (hi - lo))); return tuple(round(255*k*w) for w in warm)
+def dyed(ps, colors):                       # the same poses in other colors, {from: to}; those that are not there stay
+    to = {rgb(a): rgb(b) for a, b in colors.items()}; return [[[to.get(c, c) for c in r] for r in g] for g in ps]
 def small(f, w, h): return [shrink(g, w, h) for g in f]
 
 STRIDES = {}                                # of each walk, for the stride of animal.json
 def walking(animal, stands, *others, legs=None, k=1, seated=()):   # the poses of its walk, from the drawing where it stands, and the others on the same canvas; the seated have their legs as they are drawn. legs is another drawing, to take only them from
+    if WALKS[animal]['gait'] in ('strut', 'bound', 'hoof'): return jointed(animal, stands, *others, *seated)
     if k != 1: stands, *others = scaled([stands, *others], k); legs = legs and scaled([legs], k)[0]
     spec = smaller(WALKS[animal], k); w = Walk(stands, spec, legs); STRIDES[f'{animal} at {k}' if k != 1 else animal] = round(2*w.cycle/POSES, 2)
     f = w.poses() + [sides(thicker(g, spec)) for g in (stands, *others)] + [sides(g) for g in seated]; H = max(map(len, f))
     f = tight([[[None]*len(g[0])]*(H - len(g)) + g for g in f]); return f[:POSES], *([g] for g in f[POSES:])
+def jointed(animal, stands, *others):       # as walking, for those whose legs are painted: a bird that struts, a kangaroo that bounds, and a horse or others with hooves
+    spec = WALKS[animal]; gait = spec['gait']; side, go = {'strut': (strut.SIDE, strut.strutting), 'bound': (bound.SIDE, bound.bounding), 'hoof': (hoof.SIDE, hoof.stepping)}[gait]
+    f, go = go(stands, spec); n = len(f); STRIDES[animal] = (n - 1)*go if gait == 'bound' else 2*go   # a hop is whole, and its first pose is that of the pauses, which its animal.json has
+    f += [[[None]*side + r + [None]*side for r in g] for g in (stands, *others)]; H = max(map(len, f))
+    f = tight([[[None]*len(g[0])]*(H - len(g)) + g for g in f]); return f[:n], *([g] for g in f[n:])
 
 # Each recipe gives {name: [poses]}. A picture is <animal>/<name>-<number>.png, and poses that are the same are one.
 
@@ -263,29 +271,12 @@ def wolf():
     p = poses('wolf', 2, 2); shut = lids(p[0], {(6, 46): p[0][6][47], (7, 45): p[0][7][46]})
     walk, a, b, *f = walking('wolf', p[0], shut, seated=placed(p[0], 18, p[1], p[3], p[2]))
     return {'walking': walk, 'standing': a + b, 'sitting': f[0], 'howling': f[1] + f[2]}
-def painted(g, *boxes):                    # the same drawing, with (row, to, column, to, color) of each box
-    g = [r[:] for r in g]
-    for y0, y1, x0, x1, c in boxes:
-        for y in range(y0, y1): g[y][x0:x1] = [rgb(c) if isinstance(c, str) else c]*(x1 - x0)
-    return g
-def with_others(walk, *others):             # on the canvas of a walk with joints
-    f = walk + [[[None]*SIDE + r + [None]*SIDE for r in g] for g in others]; H = max(map(len, f)); f = tight([[[None]*len(g[0])]*(H - len(g)) + g for g in f]); return f[:PACES], *f[PACES:]
-def bear():                                 # the body goes without its legs, and with fur where they were
+def bear():
     p = [[r + [None]*(58 - len(r)) for r in g] for g in poses('bear', 2, 2)]; shut = lids(p[0], {(9, 47): p[0][9][46], (9, 48): p[0][9][46]})
-    fur, edge, dark = '#6b4326', '#54321d', '#452a18'
-    body = painted(p[0], (15, 23, 13, 14, fur), (17, 23, 15, 16, fur), (17, 23, 24, 25, fur), (18, 23, 25, 30, fur), (23, 36, 0, 58, None),
-        (23, 24, 5, 40, fur), (24, 25, 6, 38, dark), (24, 25, 6, 7, edge), (25, 26, 8, 36, dark), (26, 27, 14, 31, dark), (23, 24, 5, 6, edge))
-    walk, a, b, *f = with_others(prowling(body, (10.5, 33), (21, 37), dict(fur=fur, edge=edge, light='#80502c', foot='#331f13', far=dark) | {'far foot': '#331f13'}), p[0], shut, *p[1:])
-    return {'walking': walk, 'standing': [a, b], 'fishing': f}
-def polar_bear():                           # as the bear
+    walk, f = afoot('bear', p[0], [p[0], shut, *p[1:]]); return {'walking': walk, 'standing': f[:2], 'fishing': f[2:]}
+def polar_bear():
     p = poses('polar-bear', 2, 2); fur = p[0][9][48]; shut = lids(p[0], {(10, 50): fur, (10, 51): fur})
-    fur, pale, edge = '#f6ead2', '#ecdfbf', '#d2bd9c'; W = len(p[0][0])
-    body = painted(p[0], (15, 19, 12, 14, fur), (19, 23, 12, 13, fur), (19, 23, 13, 14, pale), (12, 20, 25, 34, fur), (20, 21, 25, 34, pale),
-        (21, 23, 25, 28, pale), (21, 22, 28, 39, fur), (22, 23, 28, 39, pale), (21, 23, 41, W, None), (23, 36, 0, W, None),
-        (23, 24, 4, 41, pale), (23, 24, 4, 6, edge), (23, 24, 38, 41, edge), (24, 25, 5, 40, edge), (25, 26, 7, 38, edge), (26, 27, 10, 34, edge))
-    ink = dict(fur=fur, edge=edge, light='#fff3df', foot=edge, far='#8a7763') | {'far foot': '#695949', 'front shin': fur, 'hind shin': pale}
-    walk, a, b, *f = with_others(prowling(body, (10.5, 34), (21, 40), ink), p[0], shut, *placed(p[0], 0, p[1]), *placed(p[0], 12, *p[2:]))
-    return {'walking': walk, 'standing': [a, b], 'sniffing': f[:1], 'sitting': f[1:]}
+    walk, f = afoot('polar_bear', p[0], [p[0], shut, *placed(p[0], 0, p[1]), *placed(p[0], 12, *p[2:])]); return {'walking': walk, 'standing': f[:2], 'sniffing': f[2:3], 'sitting': f[3:]}
 def dog():                                  # the far front leg goes up to under its chest
     p = poses('dog', 2, 2); legs = lids(p[0], {(15, x): p[0][17][28] for x in range(27, 31)})
     walk, a, b, *f = walking('dog', p[0], lids(p[0], {(4, 28): p[0][4][27], (4, 29): p[0][4][27]}),
@@ -294,8 +285,121 @@ def dog():                                  # the far front leg goes up to under
 def cat():                                  # the orange one is the gray one in other colors
     p = poses('cat', 2, 2); walk, a, *f = walking('cat', p[0], seated=placed(p[0], 7, *p[1:3]) + placed(p[0], 3, p[3], breath(p[3])))
     all = {'walking': walk, 'standing': a, 'sitting': f[0] + f[1], 'sleeping': f[2] + f[3]}
-    dyed = {rgb(k): rgb(v) for k, v in {'#7f858f': '#e8923a', '#454a55': '#b5601f', '#a9afb8': '#f7b765', '#3a3e48': '#93451e', '#f4ece0': '#fbe9d0', '#c4bcb0': '#dcba90'}.items()}
-    return {**all, **{'orange-' + n: [[[dyed.get(c, c) for c in r] for r in g] for g in ps] for n, ps in all.items()}}
+    orange = {'#7f858f': '#e8923a', '#454a55': '#b5601f', '#a9afb8': '#f7b765', '#3a3e48': '#93451e', '#f4ece0': '#fbe9d0', '#c4bcb0': '#dcba90'}
+    return {**all, **{'orange-' + n: dyed(ps, orange) for n, ps in all.items()}}
+
+# Those of the farm. Their walk and their other poses are over the same feet.
+def left(g): return next(x for x in range(len(g[0])) if any(r[x] for r in g))
+def afoot(name, stand, still):              # the walk by code of the one that stands, and its other poses, all from the same cells
+    spec, g = WALKS[name], tight([stand])[0]; gait = spec['gait']; side = {'strut': strut.SIDE, 'bound': bound.SIDE}.get(gait, SIDE)
+    if 'cycle' in spec: walk, side = puppet.walking(g, spec), puppet.SIDE; STRIDES[name] = 2*spec.get('go', 1)   # its legs have joints
+    elif gait in ('walk', 'trot', 'pace'): w = Walk(g, spec); walk = w.poses(); STRIDES[name] = round(2*w.cycle/len(walk), 2)
+    else: walk, go = {'strut': strut.strutting, 'bound': bound.bounding, 'hoof': hoof.stepping}[gait](g, spec); STRIDES[name] = (len(walk) - 1)*go if gait == 'bound' else 2*go
+    return over(walk, side, stand, still)
+def over(walk, side, stand, still):         # the poses of a walk, that has so many empty columns on each side, and the others, on one canvas
+    n, H, dx = len(walk), len(stand), side - left(stand); right = lambda g: max(x for r in g for x, c in enumerate(r) if c) + 1
+    more = max(0, *(-dx - left(g) for g in still)); W = max(len(walk[0][0]), *(right(g) + dx for g in still)) + more
+    f = tight([pad(g, W, H, more, H - len(g)) for g in walk] + [pad(g, W, H, dx + more) for g in still]); return f[:n], f[n:]
+def farm(sheet, line, front, neck=None):   # line: the color of a shut eye; front: the first column ahead of its legs; neck: (top, chest, angles) of how it turns on its way to the ground
+    p = grounded(cells(sheet)); x0, up = left(p[0]), len(p[0]) - len(tight(p[:1])[0]); y, x = next((y, x) for y, r in enumerate(p[0]) for x, c in enumerate(r) if c == rgb('#141012')); skin = p[0][y][x-1]
+    still = [p[0], lids(p[0], {(y, x): skin, (y, x+1): skin, (y+1, x): rgb(line), (y+1, x+1): rgb(line)})]; at = lambda c: (c[0] + x0, c[1] + up)
+    if neck: still += [turned(p[0], at(neck[0]), at(neck[1]), a, (y, x)) for a in neck[2]]
+    walk, f = afoot(sheet.replace('-', '_'), p[0], still + [p[1], nod(p[1], front + x0 - 1, front + x0, -1), p[2], p[3]]); return walk, f[:2], f[2:-2], f[-2:]
+def horse():                                # the black one and the white one are the brown one in other colors
+    walk, stand, graze, (swish, rest) = farm('horse', '#5a3420', 48, ((34, 14), (47, 27), (18, 32))); all = {'walking': walk, 'standing': stand + [swish], 'grazing': graze, 'resting': [rest]}
+    brown = '#41251a #5a3420 #7a4a2b #94613a #a2744e #af8662 #321c13 #452818 #553a29 #1f1513 #2b1d18 #3f2a22 #48332a #503c32 #604d42 #37241e #4c3226 #5c4436 #6d5647 #aca3ad #cec4c2 #efe6d8 #f3ead9 #38302c #544c45'.split()
+    black = '#1b181e #26222a #34303a #45414d #54505d #666270 #121015 #1c191f #28242c #0d0b0f #131116 #1c1920 #242029 #2c2832 #393440 #17141a #221e26 #2e2a33 #3c3742 #aca3ad #cec4c2 #efe6d8 #f3ead9 #37343b #524f58'.split()
+    white = '#8f8794 #b2aab2 #d3ccca #e8e3da #f1ede3 #f9f6ee #7b7482 #988f98 #b3aaae #7d736f #978b84 #b3a79c #c2b7aa #cfc5b7 #ddd4c6 #6d5e62 #8a797a #a39190 #b8a6a2 #d3ccca #e8e3da #f1ede3 #f9f6ee #4a4446 #6b6466'.split()
+    return {**all, **{f'{kind}-{n}': dyed(ps, dict(zip(brown, colors))) for kind, colors in (('black', black), ('white', white)) for n, ps in all.items()}}
+def cow():
+    walk, stand, graze, (call, rest) = farm('cow', '#2a262b', 46, ((37, 10), (46, 24), (14, 26))); return {'walking': walk, 'standing': stand, 'grazing': graze, 'calling': [call], 'resting': [rest]}
+def sheep():
+    walk, stand, graze, (call, rest) = farm('sheep', '#251f27', 29); return {'walking': walk, 'standing': stand, 'grazing': graze, 'calling': [call], 'resting': [rest]}
+def pig():                                  # it roots about with its snout on the ground
+    walk, stand, root, (sit, sleep) = farm('pig', '#7a3f40', 32); return {'walking': walk, 'standing': stand, 'rooting': root, 'sitting': [sit], 'sleeping': [sleep]}
+def wild_boar():
+    walk, stand, root, (alert, rest) = farm('wild-boar', '#251c22', 29); return {'walking': walk, 'standing': stand + [alert], 'rooting': root, 'resting': [rest]}
+def chickens():                             # a hen, a rooster and a chick; the hen and the chick peck at the ground
+    hen, others = grounded(cells('hen')), grounded(cells('rooster-and-chicks')); y, x = next((y, x) for y, r in enumerate(hen[0]) for x, c in enumerate(r) if c == rgb('#141012')); x0 = left(hen[0]) + 16
+    walk, f = afoot('hen', hen[0], [hen[0], lids(hen[0], {(y, x): hen[0][y][x-1]}), hen[1], nod(hen[1], x0 - 1, x0, -1), hen[2], hen[3]])
+    struts, g = afoot('rooster', others[0], others[:2]); runs, h = afoot('chick', others[2], others[2:]); STRIDES['chickens'] = STRIDES['hen']
+    return {'walking': walk, 'standing': f[:2], 'pecking': f[2:4], 'ruffling': [f[4]], 'brooding': [f[5]], 'rooster-walking': struts, 'rooster-standing': [g[0]], 'rooster-crowing': [g[1]],
+            'chick-walking': runs, 'chick-standing': [h[0]], 'chick-pecking': [h[1]]}
+
+# Those of the savanna, of the woods and of the outback. The rows and columns are those of each pose without its empty edges.
+def corner(g): return next(y for y, r in enumerate(g) if any(r)), left(g)
+def shut(g, lids_):                         # the same pose, with its eye shut: {(row, column): color}
+    y0, x0 = corner(g); return lids(g, {(y + y0, x + x0): rgb(c) for (y, x), c in lids_.items()})
+def dips(g, row, col=99, n=1):              # what is over a row, and before a column, goes down a little: it chews, or scratches
+    (y0, x0), out = corner(g), [r[:] for r in g]
+    for y in range(y0, y0 + row):
+        for x in range(min(len(g[0]), x0 + col)): out[y][x] = g[y - n][x]
+    return out
+def bent(g, top, chest, angles, eye, col=0):   # its neck on the way to the ground, as in turned; what is before a column does not turn
+    (y0, x0), H = corner(g), len(g); g = pad(g, len(g[0]) + 30, H, 0); hind = [[c if x < col + x0 else None for x, c in enumerate(r)] for r in g]; out = []
+    for a in angles:
+        t = turned([[None if h else c for h, c in zip(*q)] for q in zip(hind, g)], (top[0] + x0, top[1] + y0), (chest[0] + x0, chest[1] + y0), a, (eye[0] + y0, eye[1] + x0)); t = [[c or h for h, c in zip(*q)] for q in zip(hind, t)]
+        for y in range(1, H - 1):              # no hole stays where it bends
+            for x in range(1, len(t[0]) - 1):
+                if not t[y][x] and sum(map(bool, (t[y][x-1], t[y][x+1], t[y-1][x], t[y+1][x]))) > 2: t[y][x] = t[y][x-1] or t[y][x+1]
+        out.append(t)
+    return out
+def wild(sheet, eye, still=lambda p: p[1:], cols=2, rows=2):   # the walk, where it stands and its blink, and its other poses
+    p = grounded(poses(sheet, cols, rows, fixed=True)); walk, f = afoot(sheet.replace('-', '_'), p[0], [p[0], shut(p[0], eye), *still(p)]); return walk, f[:2], f[2:]
+def tiger():                                # the white one is the orange one in other colors, with blue eyes
+    walk, stand, (*sniff, sit, rest) = wild('tiger', {(5, 61): '#e07b26', (5, 62): '#e07b26', (5, 63): '#e07b26', (6, 61): '#241a1c', (6, 62): '#241a1c', (6, 63): '#241a1c'}, lambda p: [*bent(p[0], (47, 14), (56, 28), (12,), (6, 62)), *p[1:]])
+    all = {'walking': walk, 'standing': stand, 'sniffing': sniff, 'sitting': [sit], 'resting': [rest]}
+    snow = {'#5a2912': '#5d5553', '#7d3a16': '#7b7270', '#823d16': '#807674', '#8a4d2a': '#8f8582', '#b5561b': '#b5aba6', '#ca6820': '#cdc4bd', '#e07b26': '#e3dbd2', '#f39a3c': '#f3ede4', '#f6b469': '#fbf7f0', '#e8b23c': '#7fbfe6',
+            '#d8c8b0': '#dcd6cd', '#e6dac6': '#ebe6de', '#f5ecdc': '#fbf8f2', '#241a1c': '#26212a', '#1a1216': '#1b171e'}
+    return {**all, **{'white-' + n: dyed(ps, snow) for n, ps in all.items()}}
+def lion():
+    walk, stand, (roar, sit, rest) = wild('lion', {(7, 55): '#d09a4e', (7, 56): '#d09a4e', (7, 57): '#d09a4e', (8, 55): '#57301a', (8, 56): '#57301a', (8, 57): '#57301a'})
+    return {'walking': walk, 'standing': stand, 'roaring': [roar], 'sitting': [sit], 'resting': [rest]}
+def lioness():
+    walk, stand, (stalk, sit, rest) = wild('lioness', {(4, 56): '#d09a4e', (4, 57): '#d09a4e', (4, 58): '#d09a4e', (5, 56): '#593c1d', (5, 57): '#593c1d', (5, 58): '#593c1d'})
+    return {'walking': walk, 'standing': stand, 'stalking': [stalk], 'sitting': [sit], 'resting': [rest]}
+def elephant():
+    walk, stand, (trumpet, eat, flap) = wild('elephant', {(12, 67): '#8b8387', (12, 68): '#8b8387', (13, 68): '#343340'}); return {'walking': walk, 'standing': stand, 'trumpeting': [trumpet], 'eating': [eat], 'flapping': [flap]}
+def rhinoceros():
+    walk, stand, (*graze, alert, rest) = wild('rhinoceros', {(13, 62): '#8f877b', (14, 62): '#2e2a2f', (14, 63): '#2e2a2f'}, lambda p: [*bent(p[0], (56, 11), (60, 32), (8, 16), (14, 62)), *p[1:]]); return {'walking': walk, 'standing': stand + [alert], 'grazing': graze, 'resting': [rest]}
+def hippopotamus():                         # in the water it goes up and down, and sinks behind the line where its drawing ends
+    walk, stand, (*graze, yawn, wet) = wild('hippopotamus', {(7, 58): '#855f6c', (7, 59): '#855f6c', (8, 58): '#46303f', (8, 59): '#46303f'}, lambda p: [*bent(p[0], (46, 8), (50, 30), (8, 16), (8, 58)), p[2], p[1], p[3]]); wet = tight([wet])[0]; W, H = len(wet[0]), len(wet)
+    return {'walking': walk, 'standing': stand, 'yawning': [yawn], 'grazing': graze, 'swimming': [wet, pad(wet, W, H, 0, 1)], 'diving': [pad(wet, W, H, 0, n) for n in range(2, H, 1)]}
+def giraffe():
+    walk, stand, (*drink, browse) = wild('giraffe', {(8, 43): '#ecd9a8', (8, 44): '#ecd9a8', (8, 45): '#ecd9a8', (9, 43): '#4b2617'}, lambda p: [*bent(p[0], (20, 43), (38, 50), (22, 48), (9, 44)), p[2], p[1]], cols=3, rows=1)
+    return {'walking': walk, 'standing': stand, 'browsing': [browse], 'drinking': drink}
+def zebra():
+    walk, stand, (*graze, alert, rest) = wild('zebra', {(8, 49): '#aea6a4', (8, 50): '#aea6a4'}, lambda p: [*bent(p[0], (32, 12), (43, 22), (18, 34), (8, 50)), p[1], nod(p[1], left(p[1]) + 48, left(p[1]) + 49, -1), *p[2:]])
+    return {'walking': walk, 'standing': stand + [alert], 'grazing': graze, 'resting': [rest]}
+def ostrich():                              # it pecks, and its neck goes up by a square
+    walk, stand, (*peck, wings, sit) = wild('ostrich', {(2, 34): '#dcbcac', (2, 35): '#dcbcac'}, lambda p: [*bent(p[0], (30.5, 22), (38, 22.5), (35, 75), (2, 35), 30), p[1], nod(p[1], left(p[1]) + 31, left(p[1]) + 32, -1), *p[2:]])
+    return {'walking': walk, 'standing': stand, 'pecking': peck, 'spreading': [wings], 'sitting': [sit]}
+def flamingo():
+    walk, stand, (leg, *feed, sleep) = wild('flamingo', {(2, 28): '#f08a9b', (3, 28): '#ab4059'}, lambda p: [p[1], *bent(p[0], (24, 13), (32, 14), (30, 60), (3, 28), 23), p[2], nod(p[2], left(p[2]) + 27, left(p[2]) + 28, -1), p[3]])
+    return {'walking': walk, 'standing': stand + [leg], 'feeding': feed, 'sleeping': [sleep]}
+def capuchin_monkey():                      # it leaps too, as the golden lion tamarin
+    walk, stand, (eat, chew, scratch, again) = wild('capuchin-monkey', {(9, 29): '#7a5534'}, lambda p: [p[1], dips(p[1], 7, 23), p[2], dips(p[2], 9)])
+    leap = tight(cells('capuchin-monkey')[3:]); return {'walking': walk, 'standing': stand, 'eating': [eat, chew], 'scratching': [scratch, again], 'leaping': leap}
+def chimpanzee():
+    walk, stand, (eat, chew, scratch, again, call) = wild('chimpanzee', {(5, 35): '#5b4440'}, lambda p: [p[1], dips(p[1], 13, 25), p[2], dips(p[2], 14), p[3]])
+    return {'walking': walk, 'standing': stand, 'eating': [eat, chew], 'scratching': [scratch, again], 'calling': [call]}
+def gorilla():                              # it beats its chest with one hand and then the other
+    walk, stand, (eat, chew, one, other) = wild('gorilla', {(7, 47): '#232024'}, lambda p: [p[1], dips(p[1], 15, 28), *p[2:]]); return {'walking': walk, 'standing': stand, 'eating': [eat, chew], 'beating': [one, other]}
+def orangutan():                            # it hangs from the first row, for a scene with a branch
+    walk, stand, (eat, chew, think) = wild('orangutan', {(5, 39): '#87605a', (5, 40): '#87605a', (6, 39): '#4a322e'}, lambda p: [p[1], dips(p[1], 11), p[2]])
+    return {'walking': walk, 'standing': stand, 'eating': [eat, chew], 'thinking': [think], 'hanging': tight(cells('orangutan')[3:])}
+def meerkat():
+    walk, stand, (watch, turn, dig, down) = wild('meerkat', {(1, 21): '#6f5230'}, lambda p: [p[1], p[2], p[3], nod(p[3], left(p[3]) + 15, left(p[3]) + 16, -1)]); return {'walking': walk, 'standing': stand, 'watching': [watch, turn], 'digging': [dig, down]}
+def kangaroo():                             # it hops from its first pose, and stays in the second
+    hop, _, (stand, blink, graze, up, joey) = wild('kangaroo', {}, lambda p: [p[1], shut(p[1], {(9, 37): '#cd965f', (9, 38): '#cd965f', (10, 38): '#583822'}), p[2], nod(p[2], left(p[2]) + 53, left(p[2]) + 54, -1), p[3]])
+    return {'hopping': hop, 'standing': [stand, blink], 'grazing': [graze, up], 'joey': [joey]}
+def koala():
+    walk, stand, (eat, chew, *sleep, hug) = wild('koala', {(4, 20): '#575253'}, lambda p: [p[1], dips(p[1], 8), p[2], breath_of(p[2]), p[3]]); return {'walking': walk, 'standing': stand, 'eating': [eat, chew], 'sleeping': sleep, 'hugging': [hug]}
+def breath_of(g):                           # as breath, for one that has empty rows over it
+    y, _ = corner(g); return g[:y] + breath(g[y:])
+def panda():
+    p = grounded(cells('panda')); walk, (stand, sniff, eat, chew, rest) = afoot('panda', p[0], [p[0], p[1], p[2], dips(p[2], 12, 25), p[3]])
+    return {'walking': walk, 'standing': [stand], 'sniffing': [sniff], 'eating': [eat, chew], 'resting': [rest]}
 
 def penguin():                              # it has two legs: the bodies of its drawing go over feet made by code, that stay where they are on the ground
     stand, near, far, call = cells('penguin'); H, W = 32, 48; wide, dark, light = 12, (24, 28, 37), (58, 63, 78); f = []
@@ -324,7 +428,10 @@ RECIPES = [birds, fish, ducks, squirrel, rabbit, ufo, adrift, gock, butterfly, d
            owl, raccoon, deer, beaver, heron, hummingbird, bat, bee, crow, goose, loon, swan,
            amazon_parrot, blue_and_yellow_macaw, hyacinth_macaw, scarlet_macaw, toco_toucan, capybara, giant_anteater, jaguar, maned_wolf,
            golden_lion_tamarin, sloth, anaconda, caiman, pink_river_dolphin, blue_morpho,
-           snowshoe_hare, ermine, cardinal, snowy_owl, moose, wolf, bear, polar_bear, dog, cat, penguin]
+           snowshoe_hare, ermine, cardinal, snowy_owl, moose, wolf, bear, polar_bear, dog, cat, penguin,
+           horse, cow, sheep, pig, wild_boar, chickens,
+           tiger, lion, lioness, elephant, rhinoceros, hippopotamus, giraffe, zebra, ostrich, flamingo,
+           capuchin_monkey, chimpanzee, gorilla, orangutan, meerkat, kangaroo, koala, panda]
 
 def write(folder, animal, drawn):
     n = save(folder, animal, drawn); print(animal, n, 'poses' + ''.join(f'; stride {v}{k[len(animal):]}' for k, v in STRIDES.items() if k.split(' at ')[0] == animal))

@@ -1,0 +1,126 @@
+{
+  "id": "sheep",
+  "translations": {
+    "en-US": {
+      "name": "Sheep",
+      "about": "Comes with others. It grazes, bleats and lies on the grass."
+    },
+    "es-ES": {
+      "name": "Oveja",
+      "about": "Viene con otras. Pasta, bala y se echa en la hierba."
+    },
+    "pt-BR": {
+      "name": "Ovelha",
+      "about": "Vem com outras. Pasta, bale e deita na grama."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "winter": {
+      "morning": 6,
+      "afternoon": 6
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 14,
+  "stride": 2.17,
+  "flock": [2, 4],
+  "stay": [50, 120],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [39, 27],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [39, 27],
+      "poses": 2
+    },
+    {
+      "name": "grazing",
+      "size": [39, 27],
+      "poses": 2
+    },
+    {
+      "name": "calling",
+      "size": [39, 27],
+      "poses": 1
+    },
+    {
+      "name": "resting",
+      "size": [39, 27],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "graze",
+          "often": 4,
+          "secs": [8, 20],
+          "rate": 2.5,
+          "frames": ["grazing-1", "grazing-1", "grazing-2", "grazing-1", "grazing-2"]
+        },
+        {
+          "name": "bleat",
+          "often": 1,
+          "secs": [0.6, 1.2],
+          "rate": 1,
+          "frames": ["calling-1"]
+        },
+        {
+          "name": "rest",
+          "often": 1,
+          "secs": [20, 50],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

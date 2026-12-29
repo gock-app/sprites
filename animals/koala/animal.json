@@ -1,0 +1,118 @@
+{
+  "id": "koala",
+  "translations": {
+    "en-US": {
+      "name": "Koala",
+      "about": "Walks slowly, eats leaves, and sleeps most of the time."
+    },
+    "es-ES": {
+      "name": "Koala",
+      "about": "Camina despacio, come hojas, y duerme casi todo el tiempo."
+    },
+    "pt-BR": {
+      "name": "Coala",
+      "about": "Anda devagar, come folhas, e dorme quase o tempo todo."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 5,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 4
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 4
+    },
+    "autumn": {
+      "sunrise": 5,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle"],
+  "moves": "visit",
+  "speed": 9,
+  "stride": 1.4,
+  "flock": [1, 1],
+  "stay": [60, 140],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [26, 20],
+      "poses": 10
+    },
+    {
+      "name": "standing",
+      "size": [26, 20],
+      "poses": 2
+    },
+    {
+      "name": "eating",
+      "size": [26, 20],
+      "poses": 2
+    },
+    {
+      "name": "sleeping",
+      "size": [26, 20],
+      "poses": 2
+    },
+    {
+      "name": "hugging",
+      "size": [26, 20],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "eat",
+          "often": 3,
+          "secs": [6, 15],
+          "rate": 2.5,
+          "frames": ["eating-1", "eating-1", "eating-2"]
+        },
+        {
+          "name": "sleep",
+          "often": 4,
+          "secs": [20, 45],
+          "rate": 0.7,
+          "frames": ["sleeping-1", "sleeping-2"]
+        }
+      ]
+    }
+  }
+}

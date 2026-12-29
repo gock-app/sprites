@@ -1,0 +1,229 @@
+{
+  "id": "tiger",
+  "translations": {
+    "en-US": {
+      "name": "Tiger",
+      "about": "Walks by, sniffs the ground, and sits or lies down. One in many is white."
+    },
+    "es-ES": {
+      "name": "Tigre",
+      "about": "Pasa, olfatea el suelo, y se sienta o se echa. Uno entre muchos es blanco."
+    },
+    "pt-BR": {
+      "name": "Tigre",
+      "about": "Passa, fareja o chão, e senta ou deita. Um entre muitos é branco."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 2,
+      "afternoon": 2,
+      "sunset": 3,
+      "night": 3
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 1,
+      "afternoon": 1,
+      "sunset": 3,
+      "night": 3
+    },
+    "autumn": {
+      "sunrise": 3,
+      "morning": 2,
+      "afternoon": 2,
+      "sunset": 3,
+      "night": 3
+    },
+    "winter": {
+      "sunrise": 2,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 2,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle", "lightSnow"],
+  "moves": "visit",
+  "speed": 23,
+  "stride": 2,
+  "flock": [1, 1],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [72, 42],
+      "poses": 32
+    },
+    {
+      "name": "standing",
+      "size": [72, 42],
+      "poses": 2
+    },
+    {
+      "name": "sniffing",
+      "size": [72, 42],
+      "poses": 2
+    },
+    {
+      "name": "sitting",
+      "size": [72, 42],
+      "poses": 1
+    },
+    {
+      "name": "resting",
+      "size": [72, 42],
+      "poses": 1
+    },
+    {
+      "name": "white-walking",
+      "size": [72, 42],
+      "poses": 32
+    },
+    {
+      "name": "white-standing",
+      "size": [72, 42],
+      "poses": 2
+    },
+    {
+      "name": "white-sniffing",
+      "size": [72, 42],
+      "poses": 2
+    },
+    {
+      "name": "white-sitting",
+      "size": [72, 42],
+      "poses": 1
+    },
+    {
+      "name": "white-resting",
+      "size": [72, 42],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30", "walking-31", "walking-32"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "sniff",
+          "often": 3,
+          "secs": [3.33, 3.33],
+          "rate": 3,
+          "frames": ["sniffing-1", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-2", "sniffing-1"]
+        },
+        {
+          "name": "sit",
+          "often": 2,
+          "secs": [8, 20],
+          "rate": 1,
+          "frames": ["sitting-1"]
+        },
+        {
+          "name": "rest",
+          "often": 2,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  },
+  "kinds": [
+    {
+      "name": "orange",
+      "translations": {
+        "en-US": {
+          "name": "Tiger"
+        },
+        "es-ES": {
+          "name": "Tigre"
+        },
+        "pt-BR": {
+          "name": "Tigre"
+        }
+      }
+    },
+    {
+      "name": "white",
+      "translations": {
+        "en-US": {
+          "name": "White tiger"
+        },
+        "es-ES": {
+          "name": "Tigre blanco"
+        },
+        "pt-BR": {
+          "name": "Tigre-branco"
+        }
+      },
+      "chance": {
+        "spring": 10,
+        "summer": 10,
+        "autumn": 10,
+        "winter": 25
+      },
+      "drawings": {
+        "near": {
+          "going": ["white-walking-1", "white-walking-2", "white-walking-3", "white-walking-4", "white-walking-5", "white-walking-6", "white-walking-7", "white-walking-8", "white-walking-9", "white-walking-10", "white-walking-11", "white-walking-12", "white-walking-13", "white-walking-14", "white-walking-15", "white-walking-16", "white-walking-17", "white-walking-18", "white-walking-19", "white-walking-20", "white-walking-21", "white-walking-22", "white-walking-23", "white-walking-24", "white-walking-25", "white-walking-26", "white-walking-27", "white-walking-28", "white-walking-29", "white-walking-30", "white-walking-31", "white-walking-32"],
+          "staying": ["white-standing-1"],
+          "acts": [
+            {
+              "name": "blink",
+              "often": 3,
+              "secs": [0.15, 0.25],
+              "rate": 1,
+              "frames": ["white-standing-2"]
+            },
+            {
+              "name": "sniff",
+              "often": 3,
+              "secs": [3.33, 3.33],
+              "rate": 3,
+              "frames": ["white-sniffing-1", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-2", "white-sniffing-1"]
+            },
+            {
+              "name": "sit",
+              "often": 2,
+              "secs": [8, 20],
+              "rate": 1,
+              "frames": ["white-sitting-1"]
+            },
+            {
+              "name": "rest",
+              "often": 2,
+              "secs": [15, 40],
+              "rate": 1,
+              "frames": ["white-resting-1"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

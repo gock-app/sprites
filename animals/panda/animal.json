@@ -1,0 +1,121 @@
+{
+  "id": "panda",
+  "translations": {
+    "en-US": {
+      "name": "Panda",
+      "about": "Walks slowly, sniffs the ground, and sits to eat bamboo."
+    },
+    "es-ES": {
+      "name": "Panda",
+      "about": "Camina despacio, olfatea el suelo, y se sienta a comer bambú."
+    },
+    "pt-BR": {
+      "name": "Panda",
+      "about": "Anda devagar, fareja o chão, e senta para comer bambu."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 3
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 3
+    },
+    "autumn": {
+      "sunrise": 3,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 3
+    },
+    "winter": {
+      "sunrise": 2,
+      "morning": 3,
+      "afternoon": 3,
+      "sunset": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "drizzle", "lightSnow"],
+  "moves": "visit",
+  "speed": 19,
+  "stride": 2,
+  "flock": [1, 1],
+  "stay": [60, 130],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [64, 37],
+      "poses": 26
+    },
+    {
+      "name": "standing",
+      "size": [64, 37],
+      "poses": 1
+    },
+    {
+      "name": "sniffing",
+      "size": [64, 37],
+      "poses": 1
+    },
+    {
+      "name": "eating",
+      "size": [64, 37],
+      "poses": 2
+    },
+    {
+      "name": "resting",
+      "size": [64, 37],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "eat",
+          "often": 5,
+          "secs": [12, 30],
+          "rate": 2.5,
+          "frames": ["eating-1", "eating-1", "eating-2"]
+        },
+        {
+          "name": "sniff",
+          "often": 2,
+          "secs": [2, 5],
+          "rate": 1,
+          "frames": ["sniffing-1"]
+        },
+        {
+          "name": "rest",
+          "often": 2,
+          "secs": [20, 45],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

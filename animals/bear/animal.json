@@ -53,17 +53,17 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [60, 36],
+      "size": [61, 36],
       "poses": 32
     },
     {
       "name": "standing",
-      "size": [60, 36],
+      "size": [61, 36],
       "poses": 2
     },
     {
       "name": "fishing",
-      "size": [60, 36],
+      "size": [61, 36],
       "poses": 3
     }
   ],

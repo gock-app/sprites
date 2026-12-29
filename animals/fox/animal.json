@@ -79,32 +79,32 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [40, 21],
+      "size": [37, 21],
       "poses": 12
     },
     {
       "name": "standing",
-      "size": [40, 21],
+      "size": [37, 21],
       "poses": 2
     },
     {
       "name": "sniffing",
-      "size": [40, 21],
+      "size": [37, 21],
       "poses": 1
     },
     {
       "name": "far-walking",
-      "size": [31, 16],
+      "size": [28, 16],
       "poses": 12
     },
     {
       "name": "far-standing",
-      "size": [31, 16],
+      "size": [28, 16],
       "poses": 2
     },
     {
       "name": "far-sniffing",
-      "size": [31, 16],
+      "size": [28, 16],
       "poses": 1
     }
   ],

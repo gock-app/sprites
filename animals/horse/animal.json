@@ -1,0 +1,279 @@
+{
+  "id": "horse",
+  "translations": {
+    "en-US": {
+      "name": "Horse",
+      "about": "Walks and grazes, or lies on the grass. It may be brown, black or white."
+    },
+    "es-ES": {
+      "name": "Caballo",
+      "about": "Camina y pasta, o se echa en la hierba. Puede ser marrón, negro o blanco."
+    },
+    "pt-BR": {
+      "name": "Cavalo",
+      "about": "Anda e pasta, ou deita na grama. Pode ser marrom, preto ou branco."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 6,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 6
+    },
+    "winter": {
+      "morning": 5,
+      "afternoon": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 20,
+  "stride": 2,
+  "flock": [1, 2],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [64, 47],
+      "poses": 18
+    },
+    {
+      "name": "standing",
+      "size": [64, 47],
+      "poses": 3
+    },
+    {
+      "name": "grazing",
+      "size": [64, 47],
+      "poses": 4
+    },
+    {
+      "name": "resting",
+      "size": [64, 47],
+      "poses": 1
+    },
+    {
+      "name": "black-walking",
+      "size": [64, 47],
+      "poses": 18
+    },
+    {
+      "name": "black-standing",
+      "size": [64, 47],
+      "poses": 3
+    },
+    {
+      "name": "black-grazing",
+      "size": [64, 47],
+      "poses": 4
+    },
+    {
+      "name": "black-resting",
+      "size": [64, 47],
+      "poses": 1
+    },
+    {
+      "name": "white-walking",
+      "size": [64, 47],
+      "poses": 18
+    },
+    {
+      "name": "white-standing",
+      "size": [64, 47],
+      "poses": 3
+    },
+    {
+      "name": "white-grazing",
+      "size": [64, 47],
+      "poses": 4
+    },
+    {
+      "name": "white-resting",
+      "size": [64, 47],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "tail",
+          "often": 2,
+          "secs": [0.8, 1.6],
+          "rate": 2.5,
+          "frames": ["standing-3", "standing-1"]
+        },
+        {
+          "name": "graze",
+          "often": 4,
+          "secs": [12, 12],
+          "rate": 3,
+          "frames": ["grazing-1", "grazing-2", "grazing-3", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-3", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-3", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-3", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-4", "grazing-3", "grazing-2", "grazing-1"]
+        },
+        {
+          "name": "rest",
+          "often": 1,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  },
+  "kinds": [
+    {
+      "name": "brown",
+      "translations": {
+        "en-US": {
+          "name": "Brown horse"
+        },
+        "es-ES": {
+          "name": "Caballo marrón"
+        },
+        "pt-BR": {
+          "name": "Cavalo marrom"
+        }
+      }
+    },
+    {
+      "name": "black",
+      "translations": {
+        "en-US": {
+          "name": "Black horse"
+        },
+        "es-ES": {
+          "name": "Caballo negro"
+        },
+        "pt-BR": {
+          "name": "Cavalo preto"
+        }
+      },
+      "chance": 50,
+      "drawings": {
+        "near": {
+          "going": ["black-walking-1", "black-walking-2", "black-walking-3", "black-walking-4", "black-walking-5", "black-walking-6", "black-walking-7", "black-walking-8", "black-walking-9", "black-walking-10", "black-walking-11", "black-walking-12", "black-walking-13", "black-walking-14", "black-walking-15", "black-walking-16", "black-walking-17", "black-walking-18"],
+          "staying": ["black-standing-1"],
+          "acts": [
+            {
+              "name": "blink",
+              "often": 3,
+              "secs": [0.15, 0.25],
+              "rate": 1,
+              "frames": ["black-standing-2"]
+            },
+            {
+              "name": "tail",
+              "often": 2,
+              "secs": [0.8, 1.6],
+              "rate": 2.5,
+              "frames": ["black-standing-3", "black-standing-1"]
+            },
+            {
+              "name": "graze",
+              "often": 4,
+              "secs": [12, 12],
+              "rate": 3,
+              "frames": ["black-grazing-1", "black-grazing-2", "black-grazing-3", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-3", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-3", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-3", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-4", "black-grazing-3", "black-grazing-2", "black-grazing-1"]
+            },
+            {
+              "name": "rest",
+              "often": 1,
+              "secs": [15, 40],
+              "rate": 1,
+              "frames": ["black-resting-1"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "white",
+      "translations": {
+        "en-US": {
+          "name": "White horse"
+        },
+        "es-ES": {
+          "name": "Caballo blanco"
+        },
+        "pt-BR": {
+          "name": "Cavalo branco"
+        }
+      },
+      "chance": 50,
+      "drawings": {
+        "near": {
+          "going": ["white-walking-1", "white-walking-2", "white-walking-3", "white-walking-4", "white-walking-5", "white-walking-6", "white-walking-7", "white-walking-8", "white-walking-9", "white-walking-10", "white-walking-11", "white-walking-12", "white-walking-13", "white-walking-14", "white-walking-15", "white-walking-16", "white-walking-17", "white-walking-18"],
+          "staying": ["white-standing-1"],
+          "acts": [
+            {
+              "name": "blink",
+              "often": 3,
+              "secs": [0.15, 0.25],
+              "rate": 1,
+              "frames": ["white-standing-2"]
+            },
+            {
+              "name": "tail",
+              "often": 2,
+              "secs": [0.8, 1.6],
+              "rate": 2.5,
+              "frames": ["white-standing-3", "white-standing-1"]
+            },
+            {
+              "name": "graze",
+              "often": 4,
+              "secs": [12, 12],
+              "rate": 3,
+              "frames": ["white-grazing-1", "white-grazing-2", "white-grazing-3", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-3", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-3", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-3", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-4", "white-grazing-3", "white-grazing-2", "white-grazing-1"]
+            },
+            {
+              "name": "rest",
+              "often": 1,
+              "secs": [15, 40],
+              "rate": 1,
+              "frames": ["white-resting-1"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

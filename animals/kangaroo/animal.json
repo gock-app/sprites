@@ -1,0 +1,161 @@
+{
+  "id": "kangaroo",
+  "translations": {
+    "en-US": {
+      "name": "Kangaroo",
+      "about": "Goes in long hops, stands up to look, and grazes. A joey may be in the pouch."
+    },
+    "es-ES": {
+      "name": "Canguro",
+      "about": "Va a grandes saltos, se yergue para mirar, y pasta. Puede llevar una cría en la bolsa."
+    },
+    "pt-BR": {
+      "name": "Canguru",
+      "about": "Vai em saltos longos, fica em pé para olhar, e pasta. Pode ter um filhote na bolsa."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 5,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 2
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 2
+    },
+    "autumn": {
+      "sunrise": 5,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 6,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 95,
+  "stride": 68,
+  "pauses": [0.05, 0.4],
+  "flock": [1, 3],
+  "stay": [40, 90],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "hopping",
+      "size": [70, 52],
+      "poses": 18
+    },
+    {
+      "name": "standing",
+      "size": [70, 52],
+      "poses": 2
+    },
+    {
+      "name": "grazing",
+      "size": [70, 52],
+      "poses": 2
+    },
+    {
+      "name": "joey",
+      "size": [70, 52],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["hopping-1", "hopping-2", "hopping-3", "hopping-4", "hopping-5", "hopping-6", "hopping-7", "hopping-8", "hopping-9", "hopping-10", "hopping-11", "hopping-12", "hopping-13", "hopping-14", "hopping-15", "hopping-16", "hopping-17", "hopping-18"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "graze",
+          "often": 4,
+          "secs": [6, 15],
+          "rate": 2.5,
+          "frames": ["grazing-1", "grazing-1", "grazing-2"]
+        }
+      ]
+    }
+  },
+  "kinds": [
+    {
+      "name": "kangaroo",
+      "translations": {
+        "en-US": {
+          "name": "Kangaroo"
+        },
+        "es-ES": {
+          "name": "Canguro"
+        },
+        "pt-BR": {
+          "name": "Canguru"
+        }
+      }
+    },
+    {
+      "name": "mother",
+      "translations": {
+        "en-US": {
+          "name": "Kangaroo with a joey"
+        },
+        "es-ES": {
+          "name": "Canguro con cría"
+        },
+        "pt-BR": {
+          "name": "Canguru com filhote"
+        }
+      },
+      "chance": 30,
+      "flock": [1, 1],
+      "drawings": {
+        "near": {
+          "going": ["hopping-1", "hopping-2", "hopping-3", "hopping-4", "hopping-5", "hopping-6", "hopping-7", "hopping-8", "hopping-9", "hopping-10", "hopping-11", "hopping-12", "hopping-13", "hopping-14", "hopping-15", "hopping-16", "hopping-17", "hopping-18"],
+          "staying": ["joey-1"],
+          "acts": [
+            {
+              "name": "graze",
+              "often": 4,
+              "secs": [6, 15],
+              "rate": 2.5,
+              "frames": ["grazing-1", "grazing-1", "grazing-2"]
+            },
+            {
+              "name": "hide",
+              "often": 2,
+              "secs": [3, 8],
+              "rate": 1,
+              "frames": ["standing-1"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

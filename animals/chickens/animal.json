@@ -1,0 +1,238 @@
+{
+  "id": "chickens",
+  "translations": {
+    "en-US": {
+      "name": "Chickens",
+      "about": "A hen, a rooster, and chicks that go after the hen in spring and summer."
+    },
+    "es-ES": {
+      "name": "Gallinas",
+      "about": "Una gallina, un gallo, y pollitos que siguen a la gallina en primavera y verano."
+    },
+    "pt-BR": {
+      "name": "Galinhas",
+      "about": "Uma galinha, um galo, e pintinhos que vão atrás da galinha na primavera e no verão."
+    }
+  },
+  "family": "birds",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 12,
+      "morning": 12,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 12,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 6
+    },
+    "winter": {
+      "morning": 5,
+      "afternoon": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 10,
+  "stride": 2,
+  "flock": [1, 3],
+  "stay": [40, 100],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [22, 17],
+      "poses": 8
+    },
+    {
+      "name": "standing",
+      "size": [22, 17],
+      "poses": 2
+    },
+    {
+      "name": "pecking",
+      "size": [22, 17],
+      "poses": 2
+    },
+    {
+      "name": "ruffling",
+      "size": [22, 17],
+      "poses": 1
+    },
+    {
+      "name": "brooding",
+      "size": [22, 17],
+      "poses": 1
+    },
+    {
+      "name": "rooster-walking",
+      "size": [24, 21],
+      "poses": 10
+    },
+    {
+      "name": "rooster-standing",
+      "size": [24, 21],
+      "poses": 1
+    },
+    {
+      "name": "rooster-crowing",
+      "size": [24, 21],
+      "poses": 1
+    },
+    {
+      "name": "chick-walking",
+      "size": [10, 9],
+      "poses": 6
+    },
+    {
+      "name": "chick-standing",
+      "size": [10, 9],
+      "poses": 1
+    },
+    {
+      "name": "chick-pecking",
+      "size": [10, 9],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 2,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "peck",
+          "often": 5,
+          "secs": [3, 8],
+          "rate": 4,
+          "frames": ["pecking-1", "pecking-2", "pecking-1", "pecking-2", "pecking-1", "standing-1", "standing-1"]
+        },
+        {
+          "name": "ruffle",
+          "often": 1,
+          "secs": [0.8, 1.5],
+          "rate": 1,
+          "frames": ["ruffling-1"]
+        },
+        {
+          "name": "brood",
+          "often": 1,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["brooding-1"]
+        }
+      ]
+    }
+  },
+  "kinds": [
+    {
+      "name": "hen",
+      "translations": {
+        "en-US": {
+          "name": "Hen"
+        },
+        "es-ES": {
+          "name": "Gallina"
+        },
+        "pt-BR": {
+          "name": "Galinha"
+        }
+      }
+    },
+    {
+      "name": "rooster",
+      "translations": {
+        "en-US": {
+          "name": "Rooster"
+        },
+        "es-ES": {
+          "name": "Gallo"
+        },
+        "pt-BR": {
+          "name": "Galo"
+        }
+      },
+      "chance": 25,
+      "flock": [1, 1],
+      "drawings": {
+        "near": {
+          "going": ["rooster-walking-1", "rooster-walking-2", "rooster-walking-3", "rooster-walking-4", "rooster-walking-5", "rooster-walking-6", "rooster-walking-7", "rooster-walking-8", "rooster-walking-9", "rooster-walking-10"],
+          "staying": ["rooster-standing-1"],
+          "acts": [
+            {
+              "name": "crow",
+              "often": 2,
+              "secs": [1.5, 2.5],
+              "rate": 1,
+              "frames": ["rooster-crowing-1"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chick",
+      "translations": {
+        "en-US": {
+          "name": "Chick"
+        },
+        "es-ES": {
+          "name": "Pollito"
+        },
+        "pt-BR": {
+          "name": "Pintinho"
+        }
+      },
+      "chance": {
+        "spring": 60,
+        "summer": 40
+      },
+      "flock": [2, 5],
+      "needs": ["hen"],
+      "drawings": {
+        "near": {
+          "going": ["chick-walking-1", "chick-walking-2", "chick-walking-3", "chick-walking-4", "chick-walking-5", "chick-walking-6"],
+          "staying": ["chick-standing-1"],
+          "acts": [
+            {
+              "name": "peck",
+              "often": 4,
+              "secs": [2, 6],
+              "rate": 4,
+              "frames": ["chick-pecking-1", "chick-pecking-1", "chick-standing-1", "chick-pecking-1", "chick-standing-1", "chick-standing-1"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
