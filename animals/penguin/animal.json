@@ -1,0 +1,117 @@
+{
+  "id": "penguin",
+  "translations": {
+    "en-US": {
+      "name": "Penguin",
+      "about": "Walks onto the frozen lake, throws itself on its belly and slides. Only in winter."
+    },
+    "es-ES": {
+      "name": "Pingüino",
+      "about": "Camina por el lago helado, se tira de barriga y se desliza. Solo en invierno."
+    },
+    "pt-BR": {
+      "name": "Pinguim",
+      "about": "Anda no lago congelado, se joga de barriga e desliza. Só no inverno."
+    }
+  },
+  "family": "birds",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "winter": {
+      "sunrise": 10,
+      "morning": 14,
+      "afternoon": 14,
+      "sunset": 10,
+      "night": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow", "heavySnow"],
+  "moves": "slide",
+  "speed": 12,
+  "stride": 2,
+  "flock": [1, 4],
+  "stay": [60, 150],
+  "pauses": [3, 9],
+  "places": [
+    {
+      "name": "frozen lake",
+      "drawing": "near",
+      "scale": 0.8,
+      "rest": 10
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "moves": "visit",
+      "speed": 10,
+      "stride": 2,
+      "flock": [1, 2],
+      "stay": [25, 60],
+      "path": [[-20, 357], [110, 357], [262, 356]],
+      "rest": 15
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "moves": "visit",
+      "speed": 10,
+      "stride": 2,
+      "flock": [1, 2],
+      "stay": [25, 60],
+      "path": [[664, 357], [540, 356], [430, 355]],
+      "rest": 15
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [23, 28],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [23, 28],
+      "poses": 2
+    },
+    {
+      "name": "calling",
+      "size": [23, 28],
+      "poses": 1
+    },
+    {
+      "name": "flopping",
+      "size": [29, 21],
+      "poses": 2
+    },
+    {
+      "name": "sliding",
+      "size": [29, 14],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "rising": ["flopping-1"],
+      "diving": ["flopping-1", "flopping-2"],
+      "sliding": ["sliding-1", "sliding-2"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "call",
+          "often": 2,
+          "secs": [1, 2.4],
+          "rate": 2,
+          "frames": ["calling-1"]
+        }
+      ]
+    }
+  }
+}

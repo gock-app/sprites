@@ -135,5 +135,42 @@
       "front far": {"cut": [[31, 36, 42]], "joint": 4, "hip": 38.5}
     },
     "clear": [[30, 5, 13], [30, 28, 35], [31, 0, 60]]
+  },
+  "wolf": {
+    "gait": "walk",
+    "wide": {"hind": [6, 4.5, 4, 4], "front": [5.5, 4.5, 4, 4]},
+    "legs": {
+      "hind near": {"cut": [[22, 13, 19], [24, 13, 18], [25, 13, 17], [31, 13, 18]], "joint": 4, "hip": 16.5},
+      "front near": {"cut": [[23, 32, 38], [24, 32, 36], [31, 32, 37]], "joint": 4, "hip": 34.5},
+      "hind far": {"cut": [[22, 20, 25]], "joint": 4, "hip": 20.5},
+      "front far": {"cut": [[23, 39, 44]], "joint": 4, "hip": 39}
+    },
+    "clear": [[22, 13, 25], [23, 12, 52], [22, 40, 52]],
+    "tail": {"root": 11, "from": 14, "sway": 1.2, "slow": true}
+  },
+  "dog": {
+    "gait": "trot",
+    "wide": {"hind": [5, 4.2, 4, 4], "front": [4.6, 4, 4, 4]},
+    "legs": {
+      "hind near": {"cut": [[15, 8, 13]], "joint": 3, "hip": 10},
+      "front near": {"cut": [[15, 21, 26]], "joint": 3, "hip": 23},
+      "hind far": {"cut": [[15, 13, 19]], "joint": 3, "hip": 14.5},
+      "front far": {"cut": [[15, 27, 32]], "joint": 3, "hip": 27}
+    },
+    "clear": [[15, 7, 20], [15, 20, 26], [16, 26, 34]],
+    "tail": {"root": 7, "from": 10, "sway": 1}
+  },
+  "cat": {
+    "gait": "walk",
+    "wide": {"hind": [3.8, 3, 2.5, 2.5], "front": [3, 2.6, 2.5, 2.5]},
+    "foot": 0.5,
+    "legs": {
+      "hind near": {"cut": [[11, 4, 8]], "joint": 2, "hip": 6},
+      "front near": {"cut": [[11, 15, 18], [12, 15, 19]], "joint": 2, "hip": 16.5},
+      "hind far": {"cut": [[11, 9, 12]], "joint": 2, "hip": 9},
+      "front far": {"cut": [[12, 20, 23]], "joint": 2, "hip": 19.5}
+    },
+    "clear": [[11, 3, 14], [12, 0, 24]],
+    "tail": {"root": 4, "from": 0, "sway": 0.8, "slow": true}
   }
 }

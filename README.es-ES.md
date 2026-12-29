@@ -37,7 +37,7 @@ conversor junta varios en uno.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, mitad inferior | 32 | 4×1 | entero |
 | `ufo` | `ufo-and-birds`, mitad superior | 32 | 1 | entero; las luces se encienden una tras otra |
-| `fish` | `fish-silver-and-koi` y `fish-trout-and-perch` | 28 | 3×2 | entero |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` y `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | entero |
 | `ducks` | `ducks` y `rare-ducks` | 24 | 2×2 | entero, y uno menor para lejos; el pato blanco es el mismo dibujo con otros colores |
 | `rabbit` | `rabbit` | 20 | 2×2 | entero, y uno menor para lejos; el conejo blanco es el mismo dibujo con otros colores |
 | `squirrel` | `squirrel` | 32 | 2×2 | entero |
@@ -85,6 +85,12 @@ conversor junta varios en uno.
 | `cardinal` | `cardinal` y `cardinal-perched` | 32 | 2×1, 2×2 | entero; bate las alas por código |
 | `snowy_owl` | `snowy-owl` y `snowy-owl-perched` | 16 | 2×1, 2×2 | entero; bate las alas por código |
 | `moose` | `moose` | 16 | 1 | entero; camina, parpadea y baja la cabeza por código |
+| `wolf` | `wolf` | 12 | 2×2 | entero; camina y parpadea por código |
+| `bear` | `bear` | 12 | 2×2 | entero; camina y parpadea por código |
+| `polar_bear` | `polar-bear` | 12 | 2×2 | entero; camina y parpadea por código |
+| `dog` | `dog` | 16 | 2×2 | entero; camina, parpadea y respira por código |
+| `cat` | `cat` | 24 | 2×2 | entero; camina y respira por código, y el naranja es el gris con otros colores |
+| `penguin` | `penguin`, `penguin-sliding` | 16 | 2×2 | entero; los pies y el parpadeo son por código |
 
 ## La imagen de un animal
 
@@ -111,8 +117,8 @@ Las poses se llaman `near-1`, `near-2` y así sucesivamente, y esos son los nomb
 
 ## Caminatas hechas por código
 
-El zorro, el jaguar, el aguará guazú, el oso hormiguero, el carpincho, el ciervo, el mapache, el tití león dorado y el alce tienen un solo dibujo
-para caminar. `walk.py` hace las 12 poses a partir de él: las patas retroceden en el suelo y se doblan en el aire, el cuerpo sube y baja un
+El zorro, el jaguar, el aguará guazú, el oso hormiguero, el carpincho, el ciervo, el mapache, el tití león dorado, el alce, el lobo,
+el perro y el gato tienen un solo dibujo para caminar. `walk.py` hace las 12 poses a partir de él: las patas retroceden en el suelo y se doblan en el aire, el cuerpo sube y baja un
 cuadrado, y la cola se balancea. Los cuadrados solo cambian de lugar, así que nada se difumina, y el cuerpo es el mismo en todas las poses.
 Un cuadrado nunca sobresale solo de una pata o de la cola, y los huecos mínimos entre dos patas que se cruzan se cierran. Lo que marques como
 pata de adelante no debe tener cuadrados de la de atrás: caminarían junto con ella.
@@ -149,6 +155,15 @@ IMAGEN: 1536×1024, horizontal, con el fondo liso en magenta puro, #FF00FF. Sin 
 
 Guárdala en [RUTA COMPLETA, como C:\...\new\puma.png].
 ```
+
+### Osos y pingüino
+
+`prowl.py` hace las 32 poses del andar de los dos osos. Las patas tienen articulaciones y se pintan en cada pose, con los colores que da la
+receta; el resto es el dibujo. Los tiempos son los de un oso pardo real, en video: la pata delantera pisa justo después de la trasera del mismo
+lado, y la cadera, los hombros y la cabeza bajan cada uno a su tiempo. El cuerpo avanza un cuadrado por pose, así que `stride` es 2, y un
+`speed` de 21 es el paso del oso real.
+
+El pingüino tiene dos patas. Su receta usa el cuerpo de los tres dibujos de la hoja y hace los pies por código.
 
 ## Aleteos hechos por código
 
@@ -353,10 +368,14 @@ imágenes que le corresponden. Este camina por la orilla y nada en el lago:
 ]
 ```
 
-Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive` y `plunge`. Un
+Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge` y `slide`. Un
 lugar con `moves` empieza de cero: salvo `speed` y `flock`, no toma nada del animal.
 
-Los del agua (`swim`, `drift`, `jump`, `dive` y `plunge`) no llevan `path`: andan por todo el lago, cada vez por un camino. Para que se queden en una
+`slide` es para el lago helado, como el pingüino: entra caminando, se tira de barriga, se desliza, se levanta y se queda un rato (`pauses`). Solo
+viene en las estaciones que el `manifest.gockscene` de la escena lista en `frozen`. Su dibujo puede tener `diving`, para cuando se tira; `sliding`,
+cuya última pose es la de cuando se empuja; y `rising`, para cuando se levanta.
+
+Los del agua (`swim`, `drift`, `jump`, `dive`, `plunge` y `slide`) no llevan `path`: andan por todo el lago, cada vez por un camino. Para que se queden en una
 parte, dale al lugar un `shape`. Cuanto más lejos, más pequeños los pinta Gock, así que basta un dibujo: hazlo para el medio del lago. El que
 nada da la vuelta en la orilla hasta encontrar una salida; lo que flota se hunde allí.
 

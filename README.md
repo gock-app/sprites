@@ -37,7 +37,7 @@ squares into one.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, lower half | 32 | 4×1 | full |
 | `ufo` | `ufo-and-birds`, upper half | 32 | 1 | full; its lights go on in turn |
-| `fish` | `fish-silver-and-koi` and `fish-trout-and-perch` | 28 | 3×2 | full |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` and `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | full |
 | `ducks` | `ducks` and `rare-ducks` | 24 | 2×2 | full, and a smaller one for far away; the white duck is the same drawing in other colors |
 | `rabbit` | `rabbit` | 20 | 2×2 | full, and a smaller one for far away; the white rabbit is the same drawing in other colors |
 | `squirrel` | `squirrel` | 32 | 2×2 | full |
@@ -85,6 +85,12 @@ squares into one.
 | `cardinal` | `cardinal` and `cardinal-perched` | 32 | 2×1, 2×2 | full; it flaps by code |
 | `snowy_owl` | `snowy-owl` and `snowy-owl-perched` | 16 | 2×1, 2×2 | full; it flaps by code |
 | `moose` | `moose` | 16 | 1 | full; it walks, blinks and lowers its head by code |
+| `wolf` | `wolf` | 12 | 2×2 | full; it walks and blinks by code |
+| `bear` | `bear` | 12 | 2×2 | full; it walks and blinks by code |
+| `polar_bear` | `polar-bear` | 12 | 2×2 | full; it walks and blinks by code |
+| `dog` | `dog` | 16 | 2×2 | full; it walks, blinks and breathes by code |
+| `cat` | `cat` | 24 | 2×2 | full; it walks and breathes by code, and the orange one is the gray one in other colors |
+| `penguin` | `penguin`, `penguin-sliding` | 16 | 2×2 | full; its feet and its blink are made by code |
 
 ## The picture of an animal
 
@@ -111,8 +117,8 @@ The poses are called `near-1`, `near-2` and so on, and those are the names that 
 
 ## Walks made by code
 
-The fox, the jaguar, the maned wolf, the giant anteater, the capybara, the deer, the raccoon, the golden lion tamarin and the moose have
-one drawing for their walk. `walk.py` makes the 12 poses of it: the legs go back on the ground and fold in the air, the body goes up and down by one
+The fox, the jaguar, the maned wolf, the giant anteater, the capybara, the deer, the raccoon, the golden lion tamarin, the moose,
+the wolf, the dog and the cat have one drawing for their walk. `walk.py` makes the 12 poses of it: the legs go back on the ground and fold in the air, the body goes up and down by one
 square, and the tail sways. Squares only move, so nothing gets blurred, and the body is the same in all of the poses. A square
 never sticks out alone from a leg or from the tail, and the tiny holes between two crossing legs are closed. What you mark as a near leg must
 not have squares of the far one: they would walk along with it.
@@ -148,6 +154,15 @@ IMAGE: 1536×1024, landscape, with a flat pure magenta background, #FF00FF. No g
 
 Save it as [FULL PATH, such as C:\...\new\puma.png].
 ```
+
+### Bears and penguins
+
+`prowl.py` makes the 32 poses of the walk of the two bears. Their legs have joints, and are painted in each pose with the colors that the recipe
+gives; the rest is the drawing. The times are of a real brown bear on video: a front foot lands just after the hind one of the same side, and
+the hips, the shoulders and the head go down each in its time. The body goes one square ahead in each pose, so `stride` is 2, and a `speed`
+of 21 is the pace of the real one.
+
+The penguin has two legs. Its recipe takes the body from the three drawings of its sheet, and makes the feet by code.
 
 ## Flaps made by code
 
@@ -354,9 +369,13 @@ pictures that match it. This one walks ashore and swims in the lake:
 ```
 
 Leave a drawing without a place, and its pictures are never shown. The movements are `fly`, `swim`, `drift`, `jump`, `visit`, `flit`,
-`dive` and `plunge`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
+`dive`, `plunge` and `slide`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
 
-Those of the water (`swim`, `drift`, `jump`, `dive` and `plunge`) take no `path`: they are all over the lake, and go another way each time. Give the
+`slide` is for the frozen lake, as the penguin: it walks in, throws itself on its belly, slides, gets up and stays for a while (`pauses`). It
+only comes in the seasons that the `manifest.gockscene` of the scene lists in `frozen`. Its drawing may have `diving` for when it throws itself
+down, `sliding`, whose last pose is of when it pushes itself, and `rising` for when it gets up.
+
+Those of the water (`swim`, `drift`, `jump`, `dive`, `plunge` and `slide`) take no `path`: they are all over the lake, and go another way each time. Give the
 place a `shape` to keep them to a part of it. The farther they are, the smaller Gock paints them, so one drawing is enough: make it for the
 middle of the lake. A swimmer turns back at the shore until it finds a way out; what drifts sinks there.
 

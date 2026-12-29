@@ -1,0 +1,99 @@
+{
+  "id": "bear",
+  "translations": {
+    "en-US": {
+      "name": "Brown bear",
+      "about": "Comes to the shore in autumn to catch a fish."
+    },
+    "es-ES": {
+      "name": "Oso pardo",
+      "about": "Se acerca a la orilla en otoño para pescar."
+    },
+    "pt-BR": {
+      "name": "Urso-pardo",
+      "about": "Vem à margem no outono para pescar."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "autumn": {
+      "sunrise": 5,
+      "morning": 5,
+      "afternoon": 4,
+      "sunset": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "lightFog"],
+  "moves": "visit",
+  "speed": 21,
+  "stride": 2,
+  "flock": [1, 1],
+  "stay": [40, 80],
+  "places": [
+    {
+      "name": "right bank",
+      "drawing": "near",
+      "path": [[674, 351], [600, 350], [535, 348]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [330, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [60, 36],
+      "poses": 32
+    },
+    {
+      "name": "standing",
+      "size": [60, 36],
+      "poses": 2
+    },
+    {
+      "name": "fishing",
+      "size": [60, 36],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30", "walking-31", "walking-32"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 2,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "fish",
+          "often": 2,
+          "secs": [11, 11],
+          "rate": 2,
+          "frames": ["fishing-1", "fishing-1", "fishing-1", "fishing-1", "fishing-1", "fishing-2", "fishing-1", "fishing-1", "fishing-2", "fishing-2", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3", "fishing-3"]
+        },
+        {
+          "name": "sniff",
+          "often": 1,
+          "secs": [2, 5],
+          "rate": 1,
+          "frames": ["fishing-1"]
+        }
+      ]
+    }
+  }
+}

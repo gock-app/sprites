@@ -29,6 +29,7 @@ SIZE = {
     'pink-river-dolphin-surfacing': 16, 'pink-river-dolphin-diving': 16, 'pink-river-dolphin-jumping': 16,
     'blue-morpho-flying': 32, 'blue-morpho-resting': 32,
     'snowshoe-hare': 16, 'cardinal': 32, 'cardinal-perched': 32, 'snowy-owl': 16, 'snowy-owl-perched': 16, 'ermine': 32, 'moose': 16,
+    'wolf': 12, 'bear': 12, 'polar-bear': 12, 'dog': 16, 'cat': 24, 'salmon': 24, 'penguin': 16, 'penguin-sliding': 16,
 }
 lum = lambda c: (.3*c[0] + .59*c[1] + .11*c[2]) / 255
 def read(name):

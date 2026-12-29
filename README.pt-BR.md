@@ -36,7 +36,7 @@ vários em um.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, metade de baixo | 32 | 4×1 | inteiro |
 | `ufo` | `ufo-and-birds`, metade de cima | 32 | 1 | inteiro; as luzes acendem em sequência |
-| `fish` | `fish-silver-and-koi` e `fish-trout-and-perch` | 28 | 3×2 | inteiro |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` e `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | inteiro |
 | `ducks` | `ducks` e `rare-ducks` | 24 | 2×2 | inteiro, e um menor para longe; o pato branco é o mesmo desenho com outras cores |
 | `rabbit` | `rabbit` | 20 | 2×2 | inteiro, e um menor para longe; o coelho branco é o mesmo desenho com outras cores |
 | `squirrel` | `squirrel` | 32 | 2×2 | inteiro |
@@ -84,6 +84,12 @@ vários em um.
 | `cardinal` | `cardinal` e `cardinal-perched` | 32 | 2×1, 2×2 | inteiro; bate as asas por código |
 | `snowy_owl` | `snowy-owl` e `snowy-owl-perched` | 16 | 2×1, 2×2 | inteiro; bate as asas por código |
 | `moose` | `moose` | 16 | 1 | inteiro; anda, pisca e abaixa a cabeça por código |
+| `wolf` | `wolf` | 12 | 2×2 | inteiro; anda e pisca por código |
+| `bear` | `bear` | 12 | 2×2 | inteiro; anda e pisca por código |
+| `polar_bear` | `polar-bear` | 12 | 2×2 | inteiro; anda e pisca por código |
+| `dog` | `dog` | 16 | 2×2 | inteiro; anda, pisca e respira por código |
+| `cat` | `cat` | 24 | 2×2 | inteiro; anda e respira por código, e o laranja é o cinza com outras cores |
+| `penguin` | `penguin`, `penguin-sliding` | 16 | 2×2 | inteiro; os pés e a piscada são por código |
 
 ## A imagem de um bicho
 
@@ -110,8 +116,8 @@ As poses se chamam `near-1`, `near-2` e assim por diante, e são esses os nomes 
 
 ## Caminhadas feitas por código
 
-A raposa, a onça, o lobo-guará, o tamanduá, a capivara, o veado, o guaxinim, o mico-leão-dourado e o alce têm um desenho só para andar. O `walk.py`
-faz as 12 poses a partir dele: as patas recuam no chão e dobram no ar, o corpo sobe e desce um quadradinho, e a cauda balança. Os
+A raposa, a onça, o lobo-guará, o tamanduá, a capivara, o veado, o guaxinim, o mico-leão-dourado, o alce, o lobo, o cachorro
+e o gato têm um desenho só para andar. O `walk.py` faz as 12 poses a partir dele: as patas recuam no chão e dobram no ar, o corpo sobe e desce um quadradinho, e a cauda balança. Os
 quadradinhos só mudam de lugar, então nada borra, e o corpo é o mesmo em todas as poses. Um quadradinho nunca fica
 sobrando sozinho em uma perna ou no rabo, e os buraquinhos entre duas pernas que se cruzam são fechados. O que você marca como perna da frente
 do corpo não pode ter quadradinhos da de trás: eles andariam junto com ela.
@@ -148,6 +154,15 @@ IMAGEM: 1536×1024, paisagem, com o fundo todo liso em magenta puro, #FF00FF. Se
 
 Salve em [CAMINHO COMPLETO, como C:\...\new\puma.png].
 ```
+
+### Ursos e pinguim
+
+O `prowl.py` faz as 32 poses do andar dos dois ursos. As pernas têm articulações e são pintadas em cada pose, com as cores que a receita dá; o
+resto é o desenho. Os tempos são os de um urso-pardo de verdade, em vídeo: a pata da frente pisa logo depois da de trás do mesmo lado, e o
+quadril, os ombros e a cabeça descem cada um na sua hora. O corpo avança um quadradinho por pose, então o `stride` é 2, e um `speed` de 21 é o
+passo do urso de verdade.
+
+O pinguim tem duas pernas. A receita usa o corpo dos três desenhos da folha e faz os pés por código.
 
 ## Asas batidas por código
 
@@ -351,10 +366,14 @@ que combinam. Este anda na margem e nada no lago:
 ]
 ```
 
-Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive` e `plunge`. Um
+Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge` e `slide`. Um
 lugar com `moves` começa do zero: fora `speed` e `flock`, não aproveita nada do bicho.
 
-Os da água (`swim`, `drift`, `jump`, `dive` e `plunge`) não têm `path`: andam pelo lago todo, cada vez por um caminho. Para ficarem só em uma parte,
+O `slide` é para o lago congelado, como o pinguim: ele entra andando, se joga de barriga, desliza, levanta e fica um pouco (`pauses`). Só vem
+nas estações que o `manifest.gockscene` da cena lista em `frozen`. O desenho pode ter `diving`, para quando se joga; `sliding`, cuja última pose
+é a de quando ele se empurra; e `rising`, para quando levanta.
+
+Os da água (`swim`, `drift`, `jump`, `dive`, `plunge` e `slide`) não têm `path`: andam pelo lago todo, cada vez por um caminho. Para ficarem só em uma parte,
 dê ao lugar um `shape`. Quanto mais longe, menores o Gock os pinta, então basta um desenho: faça-o para o meio do lago. Quem nada dá
 meia-volta na margem até achar uma saída; o que boia afunda ali.
 

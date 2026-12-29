@@ -1,0 +1,125 @@
+{
+  "id": "dog",
+  "translations": {
+    "en-US": {
+      "name": "Dog",
+      "about": "A border collie that lives in the cabin. It sits, sleeps and watches the lake."
+    },
+    "es-ES": {
+      "name": "Perro",
+      "about": "Un border collie que vive en la cabaña. Se sienta, duerme y mira el lago."
+    },
+    "pt-BR": {
+      "name": "Cachorro",
+      "about": "Um border collie que mora na cabana. Senta, dorme e olha o lago."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 6,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 6,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 10
+    },
+    "autumn": {
+      "sunrise": 5,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "winter": {
+      "sunrise": 3,
+      "morning": 6,
+      "afternoon": 6,
+      "sunset": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow"],
+  "moves": "visit",
+  "speed": 30,
+  "stride": 4.33,
+  "flock": [1, 1],
+  "stay": [40, 100],
+  "places": [
+    {
+      "name": "grass of the cabin",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[656, 238], [600, 240], [560, 241]],
+      "rest": 20
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [250, 355]],
+      "rest": 10,
+      "scale": 1.25
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [420, 355]],
+      "rest": 10,
+      "scale": 1.25
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [36, 26],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [36, 26],
+      "poses": 2
+    },
+    {
+      "name": "sitting",
+      "size": [36, 26],
+      "poses": 3
+    },
+    {
+      "name": "sleeping",
+      "size": [36, 26],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 2,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "sit",
+          "often": 3,
+          "secs": [8, 20],
+          "rate": 3,
+          "frames": ["sitting-1", "sitting-1", "sitting-1", "sitting-1", "sitting-2", "sitting-1", "sitting-3", "sitting-3", "sitting-3", "sitting-3", "sitting-1", "sitting-3", "sitting-3", "sitting-3", "sitting-3", "sitting-1"]
+        },
+        {
+          "name": "sleep",
+          "often": 1,
+          "secs": [15, 35],
+          "rate": 0.7,
+          "frames": ["sleeping-1", "sleeping-2"]
+        }
+      ]
+    }
+  }
+}

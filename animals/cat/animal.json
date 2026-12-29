@@ -1,0 +1,199 @@
+{
+  "id": "cat",
+  "translations": {
+    "en-US": {
+      "name": "Cat",
+      "about": "Walks to the end of the pier, sits and takes a nap. It does not like the rain."
+    },
+    "es-ES": {
+      "name": "Gato",
+      "about": "Camina hasta el final del muelle, se sienta y duerme la siesta. No le gusta la lluvia."
+    },
+    "pt-BR": {
+      "name": "Gato",
+      "about": "Vai até a ponta do píer, senta e tira um cochilo. Não gosta de chuva."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 10,
+      "night": 5
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 10,
+      "night": 8
+    },
+    "autumn": {
+      "sunrise": 6,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 8,
+      "night": 5
+    },
+    "winter": {
+      "morning": 4,
+      "afternoon": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 14,
+  "stride": 1.83,
+  "flock": [1, 1],
+  "stay": [60, 150],
+  "places": [
+    {
+      "name": "pier",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[656, 238], [600, 240], [530, 241], [472, 239], [462, 238], [404, 243]],
+      "rest": 20
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[656, 238], [600, 240], [575, 241]],
+      "rest": 20
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [25, 18],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [25, 18],
+      "poses": 1
+    },
+    {
+      "name": "sitting",
+      "size": [25, 18],
+      "poses": 2
+    },
+    {
+      "name": "sleeping",
+      "size": [25, 18],
+      "poses": 2
+    },
+    {
+      "name": "orange-walking",
+      "size": [25, 18],
+      "poses": 12
+    },
+    {
+      "name": "orange-standing",
+      "size": [25, 18],
+      "poses": 1
+    },
+    {
+      "name": "orange-sitting",
+      "size": [25, 18],
+      "poses": 2
+    },
+    {
+      "name": "orange-sleeping",
+      "size": [25, 18],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["sitting-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.2, 0.4],
+          "rate": 1,
+          "frames": ["sitting-2"]
+        },
+        {
+          "name": "stand",
+          "often": 1,
+          "secs": [2, 5],
+          "rate": 1,
+          "frames": ["standing-1"]
+        },
+        {
+          "name": "sleep",
+          "often": 2,
+          "secs": [20, 50],
+          "rate": 0.6,
+          "frames": ["sleeping-1", "sleeping-2"]
+        }
+      ]
+    }
+  },
+  "kinds": [
+    {
+      "name": "gray",
+      "translations": {
+        "en-US": {
+          "name": "Gray cat"
+        },
+        "es-ES": {
+          "name": "Gato gris"
+        },
+        "pt-BR": {
+          "name": "Gato cinza"
+        }
+      }
+    },
+    {
+      "name": "orange",
+      "translations": {
+        "en-US": {
+          "name": "Orange cat"
+        },
+        "es-ES": {
+          "name": "Gato naranja"
+        },
+        "pt-BR": {
+          "name": "Gato laranja"
+        }
+      },
+      "chance": 50,
+      "drawings": {
+        "near": {
+          "going": ["orange-walking-1", "orange-walking-2", "orange-walking-3", "orange-walking-4", "orange-walking-5", "orange-walking-6", "orange-walking-7", "orange-walking-8", "orange-walking-9", "orange-walking-10", "orange-walking-11", "orange-walking-12"],
+          "staying": ["orange-sitting-1"],
+          "acts": [
+            {
+              "name": "blink",
+              "often": 3,
+              "secs": [0.2, 0.4],
+              "rate": 1,
+              "frames": ["orange-sitting-2"]
+            },
+            {
+              "name": "stand",
+              "often": 1,
+              "secs": [2, 5],
+              "rate": 1,
+              "frames": ["orange-standing-1"]
+            },
+            {
+              "name": "sleep",
+              "often": 2,
+              "secs": [20, 50],
+              "rate": 0.6,
+              "frames": ["orange-sleeping-1", "orange-sleeping-2"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

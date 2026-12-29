@@ -1,0 +1,108 @@
+{
+  "id": "wolf",
+  "translations": {
+    "en-US": {
+      "name": "Wolf",
+      "about": "Sits on the rocks and howls at night, in autumn and winter."
+    },
+    "es-ES": {
+      "name": "Lobo",
+      "about": "Se sienta en las rocas y aúlla de noche, en otoño e invierno."
+    },
+    "pt-BR": {
+      "name": "Lobo",
+      "about": "Senta nas pedras e uiva à noite, no outono e no inverno."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "autumn": {
+      "sunrise": 2,
+      "sunset": 2,
+      "night": 5
+    },
+    "winter": {
+      "sunrise": 2,
+      "sunset": 2,
+      "night": 6
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "moves": "visit",
+  "speed": 22,
+  "stride": 4.0,
+  "flock": [1, 1],
+  "stay": [40, 80],
+  "places": [
+    {
+      "name": "left rock",
+      "drawing": "near",
+      "path": [[-38, 305], [34, 301], [58, 294], [70, 291]],
+      "rest": 30
+    },
+    {
+      "name": "middle rock",
+      "drawing": "near",
+      "path": [[-38, 353], [60, 348], [108, 336], [132, 322]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [410, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [52, 38],
+      "poses": 12
+    },
+    {
+      "name": "standing",
+      "size": [52, 38],
+      "poses": 2
+    },
+    {
+      "name": "sitting",
+      "size": [52, 38],
+      "poses": 1
+    },
+    {
+      "name": "howling",
+      "size": [52, 38],
+      "poses": 2
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 2,
+          "secs": [0.15, 0.3],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "howl",
+          "often": 2,
+          "secs": [16, 16],
+          "rate": 1,
+          "frames": ["sitting-1", "sitting-1", "sitting-1", "howling-1", "howling-2", "howling-2", "howling-2", "howling-2", "howling-1", "howling-1", "howling-2", "howling-2", "howling-2", "howling-2", "howling-1", "sitting-1"]
+        },
+        {
+          "name": "sit",
+          "often": 1,
+          "secs": [6, 12],
+          "rate": 1,
+          "frames": ["sitting-1"]
+        }
+      ]
+    }
+  }
+}

@@ -63,6 +63,11 @@
       "name": "perch-near-going",
       "size": [13, 9],
       "poses": 3
+    },
+    {
+      "name": "salmon-near-going",
+      "size": [18, 15],
+      "poses": 3
     }
   ],
   "drawings": {
@@ -142,6 +147,28 @@
       "drawings": {
         "near": {
           "going": ["perch-near-going-1", "perch-near-going-2", "perch-near-going-3"]
+        }
+      }
+    },
+    {
+      "name": "salmon",
+      "translations": {
+        "en-US": {
+          "name": "Salmon"
+        },
+        "es-ES": {
+          "name": "Salmón"
+        },
+        "pt-BR": {
+          "name": "Salmão"
+        }
+      },
+      "chance": {
+        "autumn": 20
+      },
+      "drawings": {
+        "near": {
+          "going": ["salmon-near-going-1", "salmon-near-going-2", "salmon-near-going-3"]
         }
       }
     }
