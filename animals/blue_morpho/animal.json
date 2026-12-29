@@ -57,7 +57,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["flying-1", "flying-2", "flying-3", "flying-4"],
+      "going": ["flying-1", "flying-2", "flying-3", "flying-4", "flying-3", "flying-2"],
       "staying": ["resting-1", "resting-1", "resting-2", "resting-3", "resting-4"]
     }
   }
