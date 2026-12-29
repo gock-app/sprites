@@ -14,7 +14,7 @@ SIZE = {
     'crow-perched': 32, 'owl': 20, 'beaver': 24, 'heron': 16, 'hummingbird': 32, 'bat': 32, 'bee': 32, 'crow': 32, 'goose': 20, 'loon': 24, 'swan': 16,
     'rabbit': 20, 'squirrel': 32, 'ducks': 24, 'rare-ducks': 24, 'fish-silver-and-koi': 28, 'fish-trout-and-perch': 28,
     'bottle-and-boat': 32, 'ufo-and-birds': 32, 'gock': 18,
-    'butterfly': 20, 'dragonfly': 32, 'otter': 16, 'kingfisher': 16, 'nessie': 16, 'woodpecker': 16, 'fox': 16,
+    'butterfly': 20, 'dragonfly': 32, 'otter': 16, 'kingfisher': 16, 'nessie': 11, 'woodpecker': 16, 'fox': 16,
     'fox-standing': 16, 'fox-walking': 16, 'frog': 16, 'turtle': 16, 'firefly': 24,
     'amazon-parrot-flying': 16, 'amazon-parrot-perched': 20, 'amazon-parrot-walking': 20,
     'blue-and-yellow-macaw-flying': 16, 'blue-and-yellow-macaw-perched': 16, 'blue-and-yellow-macaw-preening': 16,

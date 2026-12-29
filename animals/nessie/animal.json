@@ -15,38 +15,60 @@
     }
   },
   "scenes": ["loch-ness"],
-  "chance": 5,
+  "chance": {
+    "spring": 5,
+    "summer": 5,
+    "autumn": 5
+  },
+  "secret": true,
   "moves": "dive",
   "speed": 6,
+  "beat": 12,
   "flock": [1, 1],
-  "stay": [1, 2],
-  "pauses": [1, 2],
+  "stay": [30, 60],
+  "pauses": [4, 9],
   "places": [
     {
       "name": "open loch",
       "drawing": "near",
-      "shape": [[110, 262], [340, 262], [345, 290], [560, 290], [480, 325], [240, 325], [190, 305]]
+      "scale": 1.25
     }
   ],
   "sheet": [
     {
-      "name": "near",
-      "size": [33, 21],
-      "poses": 4
+      "name": "swimming",
+      "size": [64, 40],
+      "poses": 10
+    },
+    {
+      "name": "looking",
+      "size": [64, 40],
+      "poses": 60
+    },
+    {
+      "name": "rising",
+      "size": [64, 40],
+      "poses": 21
+    },
+    {
+      "name": "diving",
+      "size": [64, 40],
+      "poses": 40
     }
   ],
   "drawings": {
     "near": {
-      "going": ["near-1"],
-      "staying": ["near-1"],
-      "diving": ["near-4", "near-1"],
+      "going": ["swimming-1", "swimming-1", "swimming-1", "swimming-2", "swimming-2", "swimming-3", "swimming-3", "swimming-3", "swimming-4", "swimming-4", "swimming-4", "swimming-5", "swimming-5", "swimming-5", "swimming-6", "swimming-6", "swimming-6", "swimming-6", "swimming-7", "swimming-7", "swimming-8", "swimming-8", "swimming-8", "swimming-9", "swimming-9", "swimming-9", "swimming-10", "swimming-10", "swimming-10", "swimming-1"],
+      "staying": ["swimming-1", "swimming-1", "swimming-1", "swimming-2", "swimming-2", "swimming-3", "swimming-3", "swimming-3", "swimming-4", "swimming-4", "swimming-4", "swimming-5", "swimming-5", "swimming-5", "swimming-6", "swimming-6", "swimming-6", "swimming-6", "swimming-7", "swimming-7", "swimming-8", "swimming-8", "swimming-8", "swimming-9", "swimming-9", "swimming-9", "swimming-10", "swimming-10", "swimming-10", "swimming-1"],
+      "rising": ["rising-1", "rising-1", "rising-2", "rising-3", "rising-4", "rising-5", "rising-6", "rising-7", "rising-8", "rising-9", "rising-10", "rising-11", "rising-12", "rising-13", "rising-14", "rising-15", "rising-16", "rising-16", "rising-17", "rising-18", "rising-19", "rising-19", "rising-20", "rising-20", "rising-21", "rising-21", "rising-21", "rising-21", "rising-21"],
+      "diving": ["diving-1", "diving-2", "diving-3", "diving-4", "diving-5", "diving-6", "diving-7", "diving-8", "diving-9", "diving-10", "diving-11", "diving-12", "diving-13", "diving-14", "diving-15", "diving-16", "diving-17", "diving-18", "diving-19", "diving-20", "diving-21", "diving-22", "diving-23", "diving-24", "diving-25", "diving-26", "diving-27", "diving-28", "diving-29", "diving-30", "diving-31", "diving-32", "diving-33", "diving-34", "diving-35", "diving-36", "diving-37", "diving-38", "diving-39", "diving-40"],
       "acts": [
         {
           "name": "look",
           "often": 1,
-          "secs": [5, 5],
-          "rate": 2,
-          "frames": ["near-2", "near-3", "near-3", "near-3", "near-3", "near-3", "near-3", "near-3", "near-2", "near-4"]
+          "secs": [7.5, 7.5],
+          "rate": 12,
+          "frames": ["looking-1", "looking-2", "looking-3", "looking-4", "looking-5", "looking-6", "looking-7", "looking-8", "looking-9", "looking-10", "looking-11", "looking-12", "looking-13", "looking-14", "looking-15", "looking-16", "looking-17", "looking-18", "looking-19", "looking-20", "looking-21", "looking-22", "looking-22", "looking-23", "looking-23", "looking-23", "looking-24", "looking-24", "looking-24", "looking-25", "looking-25", "looking-25", "looking-25", "looking-26", "looking-26", "looking-27", "looking-27", "looking-27", "looking-28", "looking-29", "looking-30", "looking-31", "looking-32", "looking-32", "looking-33", "looking-33", "looking-33", "looking-33", "looking-34", "looking-34", "looking-34", "looking-34", "looking-34", "looking-35", "looking-35", "looking-35", "looking-36", "looking-36", "looking-36", "looking-37", "looking-38", "looking-39", "looking-40", "looking-41", "looking-26", "looking-27", "looking-27", "looking-27", "looking-42", "looking-42", "looking-43", "looking-44", "looking-45", "looking-46", "looking-47", "looking-16", "looking-48", "looking-49", "looking-50", "looking-51", "looking-52", "looking-53", "looking-54", "looking-55", "looking-56", "looking-57", "looking-58", "looking-59", "looking-60", "looking-1"]
         }
       ]
     }

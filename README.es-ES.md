@@ -52,7 +52,7 @@ conversor junta varios en uno.
 | `kingfisher` | `kingfisher` | 16 | 2×2 | la mitad; al volver lleva el pez de la pose 4 |
 | `woodpecker` | `woodpecker` | 16 | 2×2 | tres cuartos; la segunda pose es el golpe, con la cabeza un poco atrás, para que solo el pico entre en la corteza |
 | `fox` | `fox`, `fox-standing` y `fox-walking` | 16 | 2×2, y `fox-standing` 2×1 | entero, y al 77% para lejos; camina por código |
-| `nessie` | `nessie` | 16 | 2×2 | entero |
+| `nessie` | `nessie` | 11 | 2×2 | entero; nada, mira alrededor, sube y se sumerge por código |
 | `owl` | `owl` y `owl-perched` | 20 | 2×2 | entero; bate las alas por código |
 | `raccoon` | `raccoon-resting` | 20 | 2×2 | entero; camina por código, a partir de la pose parada |
 | `deer` | `deer-resting` | 16 | 2×2 | entero; camina por código, a partir de la pose parada |
@@ -205,6 +205,12 @@ Guárdala en [RUTA COMPLETA, como C:\...\new\halcon.png].
 columna, y las vuelve a poner un cuadrado más adelante en cada pose. La cabeza es la misma en todas, y la cola termina en punta.
 
 En `animal.json`, `stride` es 2, porque en cada paso se muestran dos poses: las curvas quedan quietas en el suelo, y el cuerpo pasa por ellas.
+
+## Un monstruo que nada por código
+
+`monster.py` mueve a Nessie a partir de cuatro dibujos: con el cuello bajo, con el cuello en alto, mirando atrás y la cola con el arco del lomo. Las
+jorobas ruedan una tras otra, el cuello sale del agua poco a poco, y en la inmersión pasan el lomo y luego la cola. Las partes van separadas
+por columnas vacías en la hoja, y todas terminan en la línea del agua.
 
 ## Cómo usar el conversor
 

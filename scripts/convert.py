@@ -6,6 +6,7 @@ import inspect, os, re, shutil, sys
 from sheet import save
 from tools import *
 from leap import leaning
+from monster import monster
 from prowl import POSES as PACES, SIDE, prowling
 from slither import slithering
 from wing import flapping
@@ -97,7 +98,7 @@ def butterfly():                            # the feelers and the spots of its w
     return {'near': tight([finer(g, 2.25, worth) for g in tight(lined(poses('butterfly', 2, 2)))])}
 def dragonfly(): return {'near': tight(lined(poses('dragonfly', 2, 2)))}
 def otter(): return {'near': tight(lined(poses('otter', 2, 2)))}
-def nessie(): return {'near': tight(lined(poses('nessie', 2, 2)))}
+def nessie(): return monster(poses('nessie', 2, 2))
 def woodpecker():                           # the second pose is the strike: its head is a little back, for only the bill to go into the bark
     p = tight(scaled(lined(poses('woodpecker', 2, 2)), .75)); g = p[1]
     for y, n in enumerate((5, 5, 5, 5, 3, 1)): g[y] = g[y][n:] + [None]*n

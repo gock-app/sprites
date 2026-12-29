@@ -52,7 +52,7 @@ squares into one.
 | `kingfisher` | `kingfisher` | 16 | 2×2 | half; on its way back it carries the fish of pose 4 |
 | `woodpecker` | `woodpecker` | 16 | 2×2 | three quarters; the second pose is the strike, with its head a little back, for only the bill to go into the bark |
 | `fox` | `fox`, `fox-standing` and `fox-walking` | 16 | 2×2, and `fox-standing` 2×1 | full, and at 77% for far away; it walks by code |
-| `nessie` | `nessie` | 16 | 2×2 | full |
+| `nessie` | `nessie` | 11 | 2×2 | full; it swims, looks around, comes up and dives by code |
 | `owl` | `owl` and `owl-perched` | 20 | 2×2 | full; it flaps by code |
 | `raccoon` | `raccoon-resting` | 20 | 2×2 | full; it walks by code, from the standing pose |
 | `deer` | `deer-resting` | 16 | 2×2 | full; it walks by code, from the standing pose |
@@ -206,6 +206,12 @@ Save it at [FULL PATH, such as C:\...\new\hawk.png].
 each column, and puts them back one square further in each pose. The head is the same in all of them, and the tail ends in a tip.
 
 In `animal.json`, `stride` is 2, as two poses go by in each stride: the bends stay where they are on the ground, and the body goes along them.
+
+## A monster that swims by code
+
+`monster.py` moves Nessie out of four drawings: with the neck low, with the neck up, looking back, and the tail with the arch of the back. The
+humps roll one after the other, the neck comes out of the water little by little, and in the dive the back goes by, and then the tail. The parts
+are apart in the sheet, with empty columns between them, and all of them end at the line of the water.
 
 ## Running the converter
 

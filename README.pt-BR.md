@@ -51,7 +51,7 @@ vários em um.
 | `kingfisher` | `kingfisher` | 16 | 2×2 | metade; na volta ele leva o peixe da pose 4 |
 | `woodpecker` | `woodpecker` | 16 | 2×2 | três quartos; a segunda pose é a bicada, com a cabeça um pouco para trás, para só o bico entrar na casca |
 | `fox` | `fox`, `fox-standing` e `fox-walking` | 16 | 2×2, e `fox-standing` 2×1 | inteiro, e em 77% para longe; anda por código |
-| `nessie` | `nessie` | 16 | 2×2 | inteiro |
+| `nessie` | `nessie` | 11 | 2×2 | inteiro; nada, olha em volta, sobe e mergulha por código |
 | `owl` | `owl` e `owl-perched` | 20 | 2×2 | inteiro; bate as asas por código |
 | `raccoon` | `raccoon-resting` | 20 | 2×2 | inteiro; anda por código, a partir da pose parada |
 | `deer` | `deer-resting` | 16 | 2×2 | inteiro; anda por código, a partir da pose parada |
@@ -204,6 +204,12 @@ O `slither.py` faz as 18 poses da sucuri em terra a partir da folha dela nadando
 coluna, e põe as ondas de volta um quadradinho adiante em cada pose. A cabeça é a mesma em todas, e o rabo termina em ponta.
 
 No `animal.json`, o `stride` é 2, porque duas poses passam em cada passo: as curvas ficam paradas no chão, e o corpo passa por elas.
+
+## Monstro que nada por código
+
+O `monster.py` mexe a Nessie a partir de quatro desenhos: com o pescoço baixo, com o pescoço erguido, olhando para trás, e a cauda com o arco das
+costas. As corcovas sobem e descem uma depois da outra, o pescoço sai da água aos poucos, e no mergulho passam as costas e depois a cauda. As
+partes ficam separadas na folha, com colunas vazias entre elas, e todas terminam na linha d’água.
 
 ## Como usar o conversor
 
