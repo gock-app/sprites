@@ -34,7 +34,9 @@
     "autumn": 20
   },
   "moves": "jump",
-  "speed": 16,
+  "speed": 39.3,
+  "hop": 0.227,
+  "beat": 22,
   "flock": [2, 4],
   "stay": [45, 90],
   "places": [
@@ -46,33 +48,33 @@
   "sheet": [
     {
       "name": "near-going",
-      "size": [12, 11],
-      "poses": 3
+      "size": [14, 22],
+      "poses": 24
     },
     {
       "name": "koi-near-going",
-      "size": [14, 12],
-      "poses": 3
+      "size": [16, 22],
+      "poses": 24
     },
     {
       "name": "trout-near-going",
-      "size": [16, 13],
-      "poses": 3
+      "size": [18, 22],
+      "poses": 24
     },
     {
       "name": "perch-near-going",
-      "size": [13, 9],
-      "poses": 3
+      "size": [15, 22],
+      "poses": 24
     },
     {
       "name": "salmon-near-going",
-      "size": [18, 15],
-      "poses": 3
+      "size": [20, 22],
+      "poses": 24
     }
   ],
   "drawings": {
     "near": {
-      "going": ["near-going-1", "near-going-2", "near-going-3"]
+      "going": ["near-going-1", "near-going-2", "near-going-3", "near-going-4", "near-going-5", "near-going-6", "near-going-7", "near-going-8", "near-going-9", "near-going-10", "near-going-11", "near-going-12", "near-going-13", "near-going-14", "near-going-15", "near-going-16", "near-going-17", "near-going-18", "near-going-19", "near-going-20", "near-going-21", "near-going-22", "near-going-23", "near-going-24"]
     }
   },
   "kinds": [
@@ -106,7 +108,7 @@
       "chance": 25,
       "drawings": {
         "near": {
-          "going": ["koi-near-going-1", "koi-near-going-2", "koi-near-going-3"]
+          "going": ["koi-near-going-1", "koi-near-going-2", "koi-near-going-3", "koi-near-going-4", "koi-near-going-5", "koi-near-going-6", "koi-near-going-7", "koi-near-going-8", "koi-near-going-9", "koi-near-going-10", "koi-near-going-11", "koi-near-going-12", "koi-near-going-13", "koi-near-going-14", "koi-near-going-15", "koi-near-going-16", "koi-near-going-17", "koi-near-going-18", "koi-near-going-19", "koi-near-going-20", "koi-near-going-21", "koi-near-going-22", "koi-near-going-23", "koi-near-going-24"]
         }
       }
     },
@@ -126,7 +128,7 @@
       "chance": 25,
       "drawings": {
         "near": {
-          "going": ["trout-near-going-1", "trout-near-going-2", "trout-near-going-3"]
+          "going": ["trout-near-going-1", "trout-near-going-2", "trout-near-going-3", "trout-near-going-4", "trout-near-going-5", "trout-near-going-6", "trout-near-going-7", "trout-near-going-8", "trout-near-going-9", "trout-near-going-10", "trout-near-going-11", "trout-near-going-12", "trout-near-going-13", "trout-near-going-14", "trout-near-going-15", "trout-near-going-16", "trout-near-going-17", "trout-near-going-18", "trout-near-going-19", "trout-near-going-20", "trout-near-going-21", "trout-near-going-22", "trout-near-going-23", "trout-near-going-24"]
         }
       }
     },
@@ -146,7 +148,7 @@
       "chance": 20,
       "drawings": {
         "near": {
-          "going": ["perch-near-going-1", "perch-near-going-2", "perch-near-going-3"]
+          "going": ["perch-near-going-1", "perch-near-going-2", "perch-near-going-3", "perch-near-going-4", "perch-near-going-5", "perch-near-going-6", "perch-near-going-7", "perch-near-going-8", "perch-near-going-9", "perch-near-going-10", "perch-near-going-11", "perch-near-going-12", "perch-near-going-13", "perch-near-going-14", "perch-near-going-15", "perch-near-going-16", "perch-near-going-17", "perch-near-going-18", "perch-near-going-19", "perch-near-going-20", "perch-near-going-21", "perch-near-going-22", "perch-near-going-23", "perch-near-going-24"]
         }
       }
     },
@@ -168,7 +170,7 @@
       },
       "drawings": {
         "near": {
-          "going": ["salmon-near-going-1", "salmon-near-going-2", "salmon-near-going-3"]
+          "going": ["salmon-near-going-1", "salmon-near-going-2", "salmon-near-going-3", "salmon-near-going-4", "salmon-near-going-5", "salmon-near-going-6", "salmon-near-going-7", "salmon-near-going-8", "salmon-near-going-9", "salmon-near-going-10", "salmon-near-going-11", "salmon-near-going-12", "salmon-near-going-13", "salmon-near-going-14", "salmon-near-going-15", "salmon-near-going-16", "salmon-near-going-17", "salmon-near-going-18", "salmon-near-going-19", "salmon-near-going-20", "salmon-near-going-21", "salmon-near-going-22", "salmon-near-going-23", "salmon-near-going-24"]
         }
       }
     }

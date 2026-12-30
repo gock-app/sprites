@@ -36,7 +36,7 @@ vários em um.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, metade de baixo | 32 | 4×1 | inteiro |
 | `ufo` | `ufo-and-birds`, metade de cima | 32 | 1 | inteiro; as luzes acendem em sequência |
-| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` e `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | inteiro |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` e `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | inteiro; cada um salta por código (`arching`, no `leap.py`), a partir da segunda pose |
 | `ducks` | `ducks` e `rare-ducks` | 24 | 2×2 | inteiro, e um menor para longe; o pato branco é o mesmo desenho com outras cores |
 | `rabbit` | `rabbit` | 20 | 2×2 | inteiro, e um menor para longe; o coelho branco é o mesmo desenho com outras cores |
 | `squirrel` | `squirrel` | 32 | 2×2 | inteiro |
@@ -77,7 +77,7 @@ vários em um.
 | `sloth` | `sloth-climbing` e `sloth-sleeping` | 24 | 2×2 | inteiro; fica pendurado, com as mãos na primeira linha |
 | `anaconda` | `anaconda-swimming` e `anaconda-diving` | 16 | 2×2 | inteiro, cortado na linha d’água da primeira pose do mergulho; rasteja por código |
 | `caiman` | `caiman-swimming`, `caiman-diving` e `caiman-basking` | 16 | 2×2 | inteiro |
-| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` e `pink-river-dolphin-jumping` | 16 | 2×2 | inteiro |
+| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` e `pink-river-dolphin-jumping` | 16 | 2×2 | inteiro; salta por código (`arching`, em `leap.py`), a partir da terceira pose |
 | `blue_morpho` | `blue-morpho-flying` e `blue-morpho-resting` | 32 | 2×2 | inteiro |
 | `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | inteiro |
 | `ermine` | `ermine` | 32 | 2×2 | inteiro |
@@ -184,7 +184,7 @@ Salve em [CAMINHO COMPLETO, como C:\...\new\puma.png].
 ### Bichos grandes e macacos
 
 Perna grande que se inclina fica com o pé comprido e o tornozelo fino. Por isso o `puppet.py` faz o andar do
-elefante, do rinoceronte, do hipopótamo, da girafa, dos macacos e do panda: ele corta cada perna do desenho em ossos, e cada osso gira
+elefante, do hipopótamo, da girafa, dos macacos e do panda: ele corta cada perna do desenho em ossos, e cada osso gira
 inteiro em volta da articulação. A perna fica tão grossa no ar quanto no chão, com as marcas do desenho. O `cycle`, no `walks.json`, é o que
 escolhe esse andar:
 
@@ -205,15 +205,17 @@ escolhe esse andar:
 
 `clear` e `tail` são os mesmos de cima.
 
-### Felinos grandes e a zebra
+### Os que levam a coxa e o ombro junto
 
 Com listras, ou com a coxa e o ombro à mostra, a perna que gira sozinha parece descolada do corpo. Por isso o `stride.py` não corta nem
 pinta nada: cada linha do desenho desliza, a coxa e o ombro vão junto com a perna, e o flanco entre eles estica. Os passos são os do
-`puppet.py`, ou os de um cavalo com `"gait": "hoof"`. O `slide`, no `walks.json`, é o que escolhe esse andar:
+`puppet.py`, ou os de um cavalo com `"gait": "hoof"`. O `slide`, no `walks.json`, é o que escolhe esse andar. Andam assim
+os felinos grandes, a zebra, o tamanduá, o mico-leão-dourado, o lobo, o cachorro, o alce, o cervo, o javali e o rinoceronte:
 
 | Campo | O que diz |
 |---|---|
 | `slide` | `hind`: a linha em que a coxa começa a se mexer e as colunas dela, de e até. `front`: o mesmo para o ombro, e a coluna a partir da qual nada se mexe. `rump`: até que linha a garupa fica parada com a cauda. `most`: quantos quadradinhos a coxa e o ombro vão para trás e para a frente. `whole`: as pernas, `hind` ou `front`, em que o osso abaixo do corpo nunca estica |
+| `side`, `tones` | Numa perna de longe, quantos quadradinhos ela fica à frente da de perto, no lugar de `far`; e as cores dela, como no `walk.py` |
 | `paw` | A linha em que o pé começa: dali para baixo ele é uma peça só |
 | `hold` | De uma perna de perto: a linha em que ela sai do corpo |
 | `shade` | De uma perna de longe: até que linha a sombra do corpo fica sobre ela |
@@ -255,13 +257,14 @@ mesmo `walking(...)`, e o `walks.json` tem estes campos, em quadradinhos:
 | `gait` | `strut` para ave, `bound` para canguru |
 | `hip` | De onde as pernas saem do corpo: `[coluna, linha]` |
 | `clear` | O que é apagado embaixo do corpo, para as pernas do desenho saírem: `[linha, de, até]` |
-| `inks` | As cores. A ave tem `leg`, `far` e, se forem outras, `thigh`, `foot`, `far thigh` e `far foot`. O canguru tem `fur`, `edge`, `light`, `foot`, `far` e, para o pé no chão, `foot top` |
-| `shades` | Os tons da perna de perto (`near`) e da de longe (`far`), de trás para a frente |
+| `inks` | As cores. A ave tem `leg`, `far` e, se forem outras, `thigh`, `foot`, `far thigh` e `far foot`. |
+| `shades` | Os tons da perna de perto (`near`) e da de longe (`far`), de trás para a frente. O canguru tem também os do pé, `near foot` e `far foot`, e `claw`, a cor dos dedos |
 | `wide`, `toes`, `neck` | Da ave: a largura da perna em cima, no tornozelo e no pé; os dedos para a frente e para trás; e `from`, `base`, `head` e `nods`, para a cabeça ficar para trás e depois alcançar o corpo |
 | `bobs` | De uma ave: 0 para quem tem perna curta, para o corpo não descer a cada passo |
 | `bends`, `sole` | De uma ave: quanto as pernas ficam dobradas, 1.03 se não disser e 1.01 para as compridas; e quantas linhas o pé tem |
 | `tail`, `foot`, `round`, `high` | Do canguru: a coluna onde a cauda acaba e o corpo começa, o comprimento do pé, a grossura da perna e a altura do pulo |
 | `rise`, `land`, `ahead` | Do canguru: quantos quadradinhos o quadril fica mais alto ao sair do chão e ao pousar, para a perna esticar, e quanto o pé fica à frente do quadril |
+| `sole`, `trail`, `fold` | Do canguru: a grossura do pé no calcanhar, onde os dedos dobram e na ponta; quanto ele vira para trás no ar, em graus, e até que parte do voo; e por onde o calcanhar passa quando a perna dobra, em comprimentos da perna |
 | `over` | Do canguru: acima desta linha a perna não cobre as marcas do desenho |
 | `poses` | Quantas são em um ciclo: 12 para ave e 16 para canguru, se não disser. 6 bastam para um pintinho |
 

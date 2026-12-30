@@ -36,7 +36,7 @@
   "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
   "moves": "visit",
   "speed": 22,
-  "stride": 4.0,
+  "stride": 2,
   "flock": [1, 1],
   "stay": [20, 50],
   "places": [
@@ -50,7 +50,7 @@
       "name": "grass of the cabin",
       "drawing": "far",
       "speed": 16.5,
-      "stride": 3.0,
+      "stride": 2,
       "path": [[664, 238], [600, 240], [556, 241]],
       "rest": 30
     },
@@ -71,7 +71,7 @@
     {
       "name": "walking",
       "size": [66, 31],
-      "poses": 12
+      "poses": 22
     },
     {
       "name": "standing",
@@ -86,7 +86,7 @@
     {
       "name": "far-walking",
       "size": [46, 22],
-      "poses": 12
+      "poses": 16
     },
     {
       "name": "far-standing",
@@ -101,7 +101,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22"],
       "staying": ["standing-1", "standing-1", "standing-1", "standing-2"],
       "acts": [
         {
@@ -114,7 +114,7 @@
       ]
     },
     "far": {
-      "going": ["far-walking-1", "far-walking-2", "far-walking-3", "far-walking-4", "far-walking-5", "far-walking-6", "far-walking-7", "far-walking-8", "far-walking-9", "far-walking-10", "far-walking-11", "far-walking-12"],
+      "going": ["far-walking-1", "far-walking-2", "far-walking-3", "far-walking-4", "far-walking-5", "far-walking-6", "far-walking-7", "far-walking-8", "far-walking-9", "far-walking-10", "far-walking-11", "far-walking-12", "far-walking-13", "far-walking-14", "far-walking-15", "far-walking-16"],
       "staying": ["far-standing-1", "far-standing-1", "far-standing-1", "far-standing-2"],
       "acts": [
         {

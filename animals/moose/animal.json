@@ -25,8 +25,8 @@
   },
   "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
   "moves": "visit",
-  "speed": 26,
-  "stride": 5.33,
+  "speed": 21,
+  "stride": 2,
   "flock": [1, 1],
   "stay": [20, 50],
   "places": [
@@ -53,23 +53,23 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [63, 46],
-      "poses": 12
+      "size": [64, 46],
+      "poses": 26
     },
     {
       "name": "standing",
-      "size": [63, 46],
+      "size": [64, 46],
       "poses": 2
     },
     {
       "name": "smelling",
-      "size": [63, 46],
+      "size": [64, 46],
       "poses": 3
     }
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26"],
       "staying": ["standing-1"],
       "acts": [
         {

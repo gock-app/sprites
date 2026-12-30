@@ -37,7 +37,7 @@ squares into one.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, lower half | 32 | 4×1 | full |
 | `ufo` | `ufo-and-birds`, upper half | 32 | 1 | full; its lights go on in turn |
-| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` and `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | full |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` and `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | full; each leaps by code (`arching`, in `leap.py`), from its second pose |
 | `ducks` | `ducks` and `rare-ducks` | 24 | 2×2 | full, and a smaller one for far away; the white duck is the same drawing in other colors |
 | `rabbit` | `rabbit` | 20 | 2×2 | full, and a smaller one for far away; the white rabbit is the same drawing in other colors |
 | `squirrel` | `squirrel` | 32 | 2×2 | full |
@@ -78,7 +78,7 @@ squares into one.
 | `sloth` | `sloth-climbing` and `sloth-sleeping` | 24 | 2×2 | full; it hangs, with its hands on the first row |
 | `anaconda` | `anaconda-swimming` and `anaconda-diving` | 16 | 2×2 | full, cut at the water line of the first pose of diving; it crawls by code |
 | `caiman` | `caiman-swimming`, `caiman-diving` and `caiman-basking` | 16 | 2×2 | full |
-| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` and `pink-river-dolphin-jumping` | 16 | 2×2 | full |
+| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` and `pink-river-dolphin-jumping` | 16 | 2×2 | full; it leaps by code (`arching`, in `leap.py`), from the third pose |
 | `blue_morpho` | `blue-morpho-flying` and `blue-morpho-resting` | 32 | 2×2 | full |
 | `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | full |
 | `ermine` | `ermine` | 32 | 2×2 | full |
@@ -183,7 +183,7 @@ Save it as [FULL PATH, such as C:\...\new\puma.png].
 
 ### Large animals and apes
 
-A large leg that leans gets a long foot and a thin ankle. So `puppet.py` makes the walk of the elephant, the rhinoceros, the hippopotamus, the giraffe, the monkeys and the panda: it cuts each leg of the drawing into bones, and each bone turns
+A large leg that leans gets a long foot and a thin ankle. So `puppet.py` makes the walk of the elephant, the hippopotamus, the giraffe, the monkeys and the panda: it cuts each leg of the drawing into bones, and each bone turns
 whole around its joint. A leg is as thick in the air as on the ground, with the marks of the drawing. `cycle` in `walks.json` chooses it:
 
 | Field | What it says |
@@ -203,15 +203,17 @@ whole around its joint. A leg is as thick in the air as on the ground, with the 
 
 `clear` and `tail` are the same as above.
 
-### Big cats and the zebra
+### Those whose thigh and shoulder go along
 
 With stripes, or a thigh and a shoulder that show, a leg that turns alone looks loose from the body. So `stride.py` cuts nothing and paints
 nothing: each row of the drawing slides, the thigh and the shoulder go with the leg, and the flank between them stretches. The steps are
-those of `puppet.py`, or of a horse with `"gait": "hoof"`. `slide` in `walks.json` chooses it:
+those of `puppet.py`, or of a horse with `"gait": "hoof"`. `slide` in `walks.json` chooses it. So walk the
+big cats, the zebra, the giant anteater, the golden lion tamarin, the wolf, the dog, the moose, the deer, the wild boar and the rhinoceros:
 
 | Field | What it says |
 |---|---|
 | `slide` | `hind`: the row where the thigh starts to move, and its columns, from and to. `front`: the same for the shoulder, and the column from which nothing moves. `rump`: the row down to which the rump stays with the tail. `most`: how many squares the thigh and the shoulder go back and ahead. `whole`: the legs, `hind` or `front`, whose bone under the body never stretches |
+| `side`, `tones` | In a far leg, how many squares it is ahead of the near one, in the place of `far`; and its colors, as in `walk.py` |
 | `paw` | The row where the foot starts: from there down it is one piece |
 | `hold` | Of a near leg: the row where it leaves the body |
 | `shade` | Of a far leg: the row down to which the shadow of the body is on it |
@@ -253,13 +255,14 @@ recipe is the same `walking(...)`, and `walks.json` has these fields, in squares
 | `gait` | `strut` for a bird, `bound` for a kangaroo |
 | `hip` | Where the legs come out of the body: `[column, row]` |
 | `clear` | What is erased under the body, for the legs of the drawing to go: `[row, from, to]` |
-| `inks` | The colors. A bird has `leg`, `far` and, if they are others, `thigh`, `foot`, `far thigh` and `far foot`. A kangaroo has `fur`, `edge`, `light`, `foot`, `far` and, for its foot on the ground, `foot top` |
-| `shades` | The shades of the `near` leg and of the `far` one, from the back to the front |
+| `inks` | The colors. A bird has `leg`, `far` and, if they are others, `thigh`, `foot`, `far thigh` and `far foot`. |
+| `shades` | The shades of the `near` leg and of the `far` one, from the back to the front. A kangaroo also has those of the `near foot` and of the `far foot`, and `claw`, the color of its toes |
 | `wide`, `toes`, `neck` | Of a bird: how wide the leg is at the top, the ankle and the foot; the toes ahead and behind; and `from`, `base`, `head` and `nods`, for the head to stay behind and catch up |
 | `bobs` | Of a bird: 0 for one with short legs, for its body to stay level |
 | `bends`, `sole` | Of a bird: how bent its legs are, 1.03 if it does not say and 1.01 for long ones; and how many rows its foot has |
 | `tail`, `foot`, `round`, `high` | Of a kangaroo: the column where the tail ends and the body starts, how long the foot is, how thick the leg is, and how high it hops |
 | `rise`, `land`, `ahead` | Of a kangaroo: how many squares higher its hip is when it leaves the ground and when it lands, for the leg to stretch, and how far ahead of the hip its foot stands |
+| `sole`, `trail`, `fold` | Of a kangaroo: how thick its foot is at the heel, where the toes bend and at the tip; how far it turns behind in the air, in degrees, and until which part of the flight; and where the heel goes as the leg folds, in lengths of the leg |
 | `over` | Of a kangaroo: over this row the leg does not cover the marks of the drawing |
 | `poses` | How many there are in a cycle: 12 for a bird and 16 for a kangaroo, if it does not say. 6 are enough for a chick |
 

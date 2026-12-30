@@ -54,8 +54,9 @@
       "drawing": "jumping",
       "scale": 1.25,
       "moves": "jump",
-      "speed": 22,
-      "hop": 0.45,
+      "speed": 59.3,
+      "beat": 20,
+      "hop": 0.031,
       "stay": [30, 60]
     }
   ],
@@ -72,13 +73,13 @@
     },
     {
       "name": "jumping",
-      "size": [38, 25],
-      "poses": 4
+      "size": [40, 32],
+      "poses": 30
     }
   ],
   "drawings": {
     "jumping": {
-      "going": ["jumping-1", "jumping-2", "jumping-3", "jumping-4"]
+      "going": ["jumping-1", "jumping-2", "jumping-3", "jumping-4", "jumping-5", "jumping-6", "jumping-7", "jumping-8", "jumping-9", "jumping-10", "jumping-11", "jumping-12", "jumping-13", "jumping-14", "jumping-15", "jumping-16", "jumping-17", "jumping-18", "jumping-19", "jumping-20", "jumping-21", "jumping-22", "jumping-23", "jumping-24", "jumping-25", "jumping-26", "jumping-27", "jumping-28", "jumping-29", "jumping-30"]
     },
     "near": {
       "going": ["surfacing-1", "surfacing-2", "surfacing-3", "surfacing-4"],

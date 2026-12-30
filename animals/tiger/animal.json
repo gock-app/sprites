@@ -70,7 +70,7 @@
     {
       "name": "walking",
       "size": [72, 42],
-      "poses": 32
+      "poses": 28
     },
     {
       "name": "standing",
@@ -95,7 +95,7 @@
     {
       "name": "white-walking",
       "size": [72, 42],
-      "poses": 32
+      "poses": 28
     },
     {
       "name": "white-standing",
@@ -120,7 +120,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30", "walking-31", "walking-32"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28"],
       "staying": ["standing-1"],
       "acts": [
         {
@@ -190,7 +190,7 @@
       },
       "drawings": {
         "near": {
-          "going": ["white-walking-1", "white-walking-2", "white-walking-3", "white-walking-4", "white-walking-5", "white-walking-6", "white-walking-7", "white-walking-8", "white-walking-9", "white-walking-10", "white-walking-11", "white-walking-12", "white-walking-13", "white-walking-14", "white-walking-15", "white-walking-16", "white-walking-17", "white-walking-18", "white-walking-19", "white-walking-20", "white-walking-21", "white-walking-22", "white-walking-23", "white-walking-24", "white-walking-25", "white-walking-26", "white-walking-27", "white-walking-28", "white-walking-29", "white-walking-30", "white-walking-31", "white-walking-32"],
+          "going": ["white-walking-1", "white-walking-2", "white-walking-3", "white-walking-4", "white-walking-5", "white-walking-6", "white-walking-7", "white-walking-8", "white-walking-9", "white-walking-10", "white-walking-11", "white-walking-12", "white-walking-13", "white-walking-14", "white-walking-15", "white-walking-16", "white-walking-17", "white-walking-18", "white-walking-19", "white-walking-20", "white-walking-21", "white-walking-22", "white-walking-23", "white-walking-24", "white-walking-25", "white-walking-26", "white-walking-27", "white-walking-28"],
           "staying": ["white-standing-1"],
           "acts": [
             {

@@ -4,7 +4,7 @@ import math
 import hoof
 from limb import ease
 from puppet import GAITS, SIDE, Leg, crumbs, warped
-from walk import bend, filled, smooth, wider
+from walk import bend, filled, smooth, toned, wider
 
 def at(line, y):                             # how far a line of joints is at a height
     for (x0, y0), (x1, y1) in zip(line, line[1:]):
@@ -76,7 +76,7 @@ class Hoofed(Limb):                          # its joints are where they are in 
         return [(hip[0], hip[1] + low), (tx + .2*d, top[1] + low), (jx + .6*d, H - k*jy), (fx + d, H - k*fy), (x + d, H - k*y)], math.radians(20 if k*y > .7 else 0)
 
 def striding(g, spec):                       # the poses of a cycle
-    H, W = len(g), len(g[0]); body = [r[:] for r in g]; T = spec.get('tail'); go = spec['slide']; hoofed = spec['gait'] == 'hoof'
+    H, W = len(g), len(g[0]); body = [r[:] for r in g]; T, tones = spec.get('tail'), toned(spec); go = spec['slide']; hoofed = spec['gait'] == 'hoof'
     if hoofed:
         me = hoof.WALKERS[spec.get('like', 'horse')]; n = 2*round(me['cycle']*(H - spec['under'])/hoof.BELLY*spec['reach']/2)
         legs = {name: Hoofed(g, name, s, spec, n) for name, s in spec['legs'].items()}
@@ -87,14 +87,15 @@ def striding(g, spec):                       # the poses of a cycle
         p = [[None]*(W + 2*SIDE) for _ in range(H)]; far = set(); low = round(.5 + .5*math.cos(4*math.pi*(i/n - .06)))*spec.get('bobs', 1); pose = {}
         for name, l in legs.items():
             if hoofed: pose[name] = l.step(i, low); continue
-            near = legs[l.end + ' near']; hip = near.joints[0]; side = 0 if l.near else spec['far']; k = (i - round(G['land'][name]*n)) % n
+            near = legs[l.end + ' near']; hip = near.joints[0]; side = 0 if l.near else l.s.get('side', spec['far']); k = (i - round(G['land'][name]*n)) % n
             ahead = round(way/2 + spec.get('ahead', {}).get(l.end, (near.joints[-1][0] - hip[0])/2)) + l.joints[-1][0] % 1 - (hip[0] + side) % 1
             t, _, foot = l.pose((hip[0] + side, hip[1] + low), k/n, way, ahead, way/n, H - hip[1]); q = k/way if k < way else (k - way)/(n - way)
             t[2] = t[2][0] - go.get('lands', 2)*(1 - ease(0, .45, q) if k < way else ease(.6, 1, q)), t[2][1]; pose[name] = t, foot   # it comes down with its last bone leaning, in a line with the rest
         def put(x, y, c, behind=False):
             if c and 0 <= y < H and 0 <= x < W + 2*SIDE: p[y][x] = c; (far.add if behind else far.discard)((x, y))
         def leg(name):
-            for (x, y), c in legs[name].draw(*pose[name], low).items(): put(x + SIDE, y, c, name.endswith('far'))
+            end, near = name.split(); tone = tones.get(near, {})
+            for (x, y), c in legs[name].draw(*pose[name], low).items(): put(x + SIDE, y, tone.get(c, c), near == 'far')
         leg('front far'); leg('hind far'); b = [r[:] for r in body]
         if T:
             up = bend(body, T, T['sway']*math.sin((2 if T.get('slow') else 4)*math.pi*i/n - 1.2))

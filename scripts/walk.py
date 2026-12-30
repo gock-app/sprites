@@ -9,7 +9,6 @@ GAITS = {   # when each foot lands, in parts of a cycle; for how much of it a fo
 }
 POSES, SIDE = 12, 6                          # of a cycle; and the empty columns it adds on each side, for the feet and the tail
 def rgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
-def sides(g): return [[None]*SIDE + r + [None]*SIDE for r in g]   # a pose that is not of the walk, on the same canvas
 
 def along(ws):                               # how wide a leg is at least, from its top (0) to over its foot (1)
     def at(q): i = min(len(ws) - 2, int(q*(len(ws) - 1))); k = q*(len(ws) - 1) - i; return ws[i]*(1 - k) + ws[i+1]*k
@@ -71,18 +70,19 @@ def wider(row, n): n = max(len(row), math.floor(n + .5)); return [row[int((i + .
 class Darker(dict):                          # any color, with that part of its light, or of its red, green and blue
     def __init__(self, part): super().__init__(); self.part = part if isinstance(part, list) else [part]*3
     def get(self, c, other=None): return c and tuple(round(v*k) for v, k in zip(c, self.part))
+def toned(spec): return {k: {rgb(a): rgb(b) for a, b in v.items()} if isinstance(v, dict) else Darker(v) for k, v in spec.get('tones', {}).items()}
 
 class Walk:
-    def __init__(self, body, spec, legs=None):   # legs: the drawing to take the legs from, if it is another one
+    def __init__(self, body, spec):
         self.H, self.W, self.spec, self.body, self.legs = len(body), len(body[0]), spec, [r[:] for r in body], {}
         self.gait = GAITS[spec['gait']]; self.size = spec.get('size', 1)
-        for name, s in spec['legs'].items(): self.legs[name] = dict(self.legs[s['like']]) if 'like' in s else self.cut(legs or body, s['cut'])
+        for name, s in spec['legs'].items(): self.legs[name] = dict(self.legs[s['like']]) if 'like' in s else self.cut(body, s['cut'])
         for y0, x0, x1 in spec['clear']:                          # what is under the body goes, from that row down
             for y in range(y0, self.H): self.body[y][x0:x1] = [None]*(min(x1, self.W) - x0)
         for name, s in spec['legs'].items():
             l = self.legs[name]; l['hip'] = s.get('hip', l['hip']); l['joint'] = s.get('joint', 1.5*self.size); l['lean'] = s.get('lean', 0)
             l['wide'] = along(spec['wide'][name.split()[0]]) if 'wide' in spec else None
-        self.tone = {k: {rgb(a): rgb(b) for a, b in v.items()} if isinstance(v, dict) else Darker(v) for k, v in spec.get('tones', {}).items()}   # one color for another, or how much of its light each one keeps
+        self.tone = toned(spec)   # one color for another, or how much of its light each one keeps
         self.long = max(self.H - l['top'] + l['joint'] for l in self.legs.values())
         self.cycle = round(self.long * self.gait['far'] * spec.get('reach', 1) / self.gait['down'])                                     # squares it goes in one
     def cut(self, g, boxes):                 # [row, from, to]: from that row down, until the next one
@@ -135,10 +135,16 @@ def smaller(spec, k):                        # the same points, for the drawing 
     s = json.loads(json.dumps(spec)); r = lambda v: math.floor(v*k + .5); s['size'] = k
     for l in s['legs'].values():
         if 'cut' in l: l['cut'] = [[r(v) for v in b] for b in l['cut']]
-        for f in ('hip', 'joint', 'lean'):
+        for f in ('hip', 'joint', 'lean', 'side'):
             if f in l: l[f] = l[f]*k
+        if 'joints' in l: l['joints'] = [[v*k for v in j] for j in l['joints']]
+        if 'hold' in l: l['hold'] = r(l['hold'])
     if 'wide' in s: s['wide'] = {n: [v*k for v in w] for n, w in s['wide'].items()}
     s['clear'] = [[r(v) for v in b] for b in s['clear']]
+    if 'slide' in s:
+        go = s['slide']; go.update({n: [r(v) for v in go[n]] for n in ('hind', 'front')}, rump=r(go['rump']), most={n: [v*k for v in m] for n, m in go['most'].items()})
+        s['paw'], s['far'] = r(s['paw']), s['far']*k; s['ahead'] = {n: v*k for n, v in s.get('ahead', {}).items()}
+        if 'cycle' in s: s['cycle'] = 2*r(s['cycle']/2)
     if 'tail' in s:
         for f in ('root', 'from'): s['tail'][f] = r(s['tail'][f])
         for f in ('up', 'sway'):

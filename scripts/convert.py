@@ -6,11 +6,11 @@ import inspect, os, re, shutil, sys
 import bound, hoof, puppet, stride, strut
 from sheet import save
 from tools import *
-from leap import leaning
+from leap import arching, leaning
 from monster import monster
 from slither import slithering
 from wing import flapping
-from walk import SIDE, WALKS, POSES, Walk, nod, rgb, sides, smaller, thicker, turned
+from walk import SIDE, WALKS, POSES, Walk, nod, rgb, smaller, thicker, turned
 
 def white(c, lo, hi, a, b, warm=(1, .985, .95)):   # the same shade, in white
     k = a + (b - a) * min(1, max(0, (lum(c) - lo) / (hi - lo))); return tuple(round(255*k*w) for w in warm)
@@ -19,12 +19,15 @@ def dyed(ps, colors):                       # the same poses in other colors, {f
 def small(f, w, h): return [shrink(g, w, h) for g in f]
 
 STRIDES = {}                                # of each walk, for the stride of animal.json
-def walking(animal, stands, *others, legs=None, k=1, seated=()):   # the poses of its walk, from the drawing where it stands, and the others on the same canvas; the seated have their legs as they are drawn. legs is another drawing, to take only them from
-    if WALKS[animal]['gait'] in ('strut', 'bound', 'hoof'): return jointed(animal, stands, *others, *seated)
-    if k != 1: stands, *others = scaled([stands, *others], k); legs = legs and scaled([legs], k)[0]
-    spec = smaller(WALKS[animal], k); w = Walk(stands, spec, legs); STRIDES[f'{animal} at {k}' if k != 1 else animal] = round(2*w.cycle/POSES, 2)
-    f = w.poses() + [sides(thicker(g, spec)) for g in (stands, *others)] + [sides(g) for g in seated]; H = max(map(len, f))
-    f = tight([[[None]*len(g[0])]*(H - len(g)) + g for g in f]); return f[:POSES], *([g] for g in f[POSES:])
+def walking(animal, stands, *others, k=1, seated=()):   # the poses of its walk, from the drawing where it stands, and the others on the same canvas; the seated have their legs as they are drawn
+    slides = 'slide' in WALKS[animal]
+    if not slides and WALKS[animal]['gait'] in ('strut', 'bound', 'hoof'): return jointed(animal, stands, *others, *seated)
+    if k != 1: stands, *others = scaled([stands, *others], k)
+    spec = smaller(WALKS[animal], k); still = [thicker(g, spec) for g in (stands, *others)] + list(seated)
+    if slides: walk, side, go = stride.striding(still[0], spec), stride.SIDE, 2   # its coat stays as it is drawn
+    else: w = Walk(stands, spec); walk, side, go = w.poses(), SIDE, round(2*w.cycle/POSES, 2)
+    STRIDES[f'{animal} at {k}' if k != 1 else animal] = go; n = len(walk); f = walk + [[[None]*side + r + [None]*side for r in g] for g in still]; H = max(map(len, f))
+    f = tight([[[None]*len(g[0])]*(H - len(g)) + g for g in f]); return f[:n], *([g] for g in f[n:])
 def jointed(animal, stands, *others):       # as walking, for those whose legs are painted: a bird that struts, a kangaroo that bounds, and a horse or others with hooves
     spec = WALKS[animal]; gait = spec['gait']; side, go = {'strut': (strut.SIDE, strut.strutting), 'bound': (bound.SIDE, bound.bounding), 'hoof': (hoof.SIDE, hoof.stepping)}[gait]
     f, go = go(stands, spec); n = len(f); STRIDES[animal] = (n - 1)*go if gait == 'bound' else 2*go   # a hop is whole, and its first pose is that of the pauses, which its animal.json has
@@ -57,9 +60,13 @@ def ducks():
         all[n + 'near-going'], all[n + 'middle-going'] = f, small(f, 20, h)
     return all
 
-def fish():
-    a, b = poses('fish-silver-and-koi', 3, 2), poses('fish-trout-and-perch', 3, 2)
-    return {'near-going': a[:3], 'koi-near-going': a[3:], 'trout-near-going': b[:3], 'perch-near-going': b[3:], 'salmon-near-going': poses('salmon', 3, 1)}
+def fish():                                 # each one leaps out of its second pose, that is level: the row it bends on, and its eye; they share a place, so all go as high and as far
+    a, b, c = poses('fish-silver-and-koi', 3, 2), poses('fish-trout-and-perch', 3, 2), poses('salmon', 3, 1); all = {}
+    for n, g, axis, (y, x) in (('', a[1], 3.3, (2, 9)), ('koi-', a[4], 4, (4, 11)), ('trout-', b[1], 3, (2, 13)), ('perch-', b[4], 4.5, (4, 10)), ('salmon-', c[1], 4, (3, 14))):
+        g = [r[:] for r in g]
+        if g[y][x+1] == g[y][x]: g[y][x+1] = g[y][x-1]   # an eye of one square
+        all[n + 'near-going'], way, hop = arching(g, axis, (y, x), 24, 15, 32, (10, 12), 1.5)
+    print('their leap: hop', hop, 'and speed', round(way*22/24, 1), 'with a beat of 22'); return all
 
 def adrift():
     p = poses('bottle-and-boat', 2, 2); return {'near-going': together(p[0], [p[1]]), 'boat-near-going': together(p[2], [p[3]])}
@@ -209,7 +216,7 @@ def giant_anteater():                       # it has one drawing: its head goes 
         for i in range(n): g[min(len(g) - 1, y + (i + 1)//2)][x + 1 + i] = pink
         licks.append(g)
     wide = lambda g: [r + [None]*(len(stand[0]) + 3 - len(r)) for r in g]
-    walk, stand, *f = walking('giant_anteater', *map(wide, (stand, *down, *licks))); return {'walking': walk, 'standing': stand, 'foraging': sum(f[:3], []), 'licking': sum(f[3:], [])}
+    walk, f = afoot('giant_anteater', stand, list(map(wide, (stand, *down, *licks)))); return {'walking': walk, 'standing': f[:1], 'foraging': f[1:4], 'licking': f[4:]}
 def standing(name):                         # the third pose of the drawing, the same with the tip of its tail up, and the fourth, that has its head down
     f = tight(grounded(cells(name))); stand, tip = f[2], 6
     return stand, [[(stand[y+1][x] if y+1 < len(stand) else None) if x < tip else c for x, c in enumerate(r)] for y, r in enumerate(stand)], f[3]
@@ -240,8 +247,9 @@ def anaconda():                             # the water covers it from the row w
         **crawling(tight(slithering(tight(cells('anaconda-swimming')), 33, [(3, 6), (3, 7), (2, 8), (4, 8)])))}   # ashore, by code
 def crawling(f): return {'slithering': f[:-2], 'tasting': [f[0]] + f[-2:]}
 def caiman(): return {**shared(swimming='caiman-swimming', diving='caiman-diving'), **shared(basking='caiman-basking')}
-def pink_river_dolphin():
-    f = shared(surfacing='pink-river-dolphin-surfacing', diving='pink-river-dolphin-diving'); return {**f, **shared(jumping='pink-river-dolphin-jumping')}
+def pink_river_dolphin():                   # its leap is out of the third pose of its drawing, that is level
+    f, way, hop = arching(tight([cells('pink-river-dolphin-jumping')[2]])[0], 8, (6, 28), 30, 15, 60, (14, 18)); print('its leap: hop', hop, 'and speed', round(way*20/len(f), 1), 'with a beat of 20')
+    return {**shared(surfacing='pink-river-dolphin-surfacing', diving='pink-river-dolphin-diving'), 'jumping': f}
 def blue_morpho(): return shared(flying='blue-morpho-flying', resting='blue-morpho-resting')
 
 # Those of the winter.
@@ -275,10 +283,10 @@ def bear():
 def polar_bear():
     p = poses('polar-bear', 2, 2); fur = p[0][9][48]; shut = lids(p[0], {(10, 50): fur, (10, 51): fur})
     walk, f = afoot('polar_bear', p[0], [p[0], shut, *placed(p[0], 0, p[1]), *placed(p[0], 12, *p[2:])]); return {'walking': walk, 'standing': f[:2], 'sniffing': f[2:3], 'sitting': f[3:]}
-def dog():                                  # the far front leg goes up to under its chest
-    p = poses('dog', 2, 2); legs = lids(p[0], {(15, x): p[0][17][28] for x in range(27, 31)})
+def dog():
+    p = poses('dog', 2, 2)
     walk, a, b, *f = walking('dog', p[0], lids(p[0], {(4, 28): p[0][4][27], (4, 29): p[0][4][27]}),
-        seated=placed(p[0], 9, p[1], lids(p[1], {(4, 16): p[1][4][15], (4, 17): p[1][4][15]}), p[2]) + placed(p[0], 1, p[3], breath(p[3])), legs=legs)
+        seated=placed(p[0], 9, p[1], lids(p[1], {(4, 16): p[1][4][15], (4, 17): p[1][4][15]}), p[2]) + placed(p[0], 1, p[3], breath(p[3])))
     return {'walking': walk, 'standing': a + b, 'sitting': sum(f[:3], []), 'sleeping': sum(f[3:], [])}
 def ginger(c):                              # a gray of its fur in orange, as light as it was; its eyes, and its nose stay
     if c[0] > c[2] + 8 and c[0] - c[1] < 24 and lum(c) > .5: return c[0], round(c[1]*.98), round(c[2]*.93)   # its white is a little warmer

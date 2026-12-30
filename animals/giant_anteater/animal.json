@@ -42,7 +42,7 @@
   "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
   "moves": "visit",
   "speed": 11,
-  "stride": 2.5,
+  "stride": 2,
   "flock": [1, 1],
   "stay": [20, 50],
   "places": [
@@ -79,7 +79,7 @@
     {
       "name": "walking",
       "size": [51, 19],
-      "poses": 12
+      "poses": 14
     },
     {
       "name": "standing",
@@ -99,7 +99,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14"],
       "staying": ["standing-1"],
       "acts": [
         {

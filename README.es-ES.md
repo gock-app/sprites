@@ -37,7 +37,7 @@ conversor junta varios en uno.
 |---|---|---|---|---|
 | `birds` | `ufo-and-birds`, mitad inferior | 32 | 4×1 | entero |
 | `ufo` | `ufo-and-birds`, mitad superior | 32 | 1 | entero; las luces se encienden una tras otra |
-| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` y `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | entero |
+| `fish` | `fish-silver-and-koi`, `fish-trout-and-perch` y `salmon` | 28, 28, 24 | 3×2, 3×2, 3×1 | entero; cada uno salta por código (`arching`, en `leap.py`), a partir de la segunda pose |
 | `ducks` | `ducks` y `rare-ducks` | 24 | 2×2 | entero, y uno menor para lejos; el pato blanco es el mismo dibujo con otros colores |
 | `rabbit` | `rabbit` | 20 | 2×2 | entero, y uno menor para lejos; el conejo blanco es el mismo dibujo con otros colores |
 | `squirrel` | `squirrel` | 32 | 2×2 | entero |
@@ -78,7 +78,7 @@ conversor junta varios en uno.
 | `sloth` | `sloth-climbing` y `sloth-sleeping` | 24 | 2×2 | entero; cuelga, con las manos en la primera fila |
 | `anaconda` | `anaconda-swimming` y `anaconda-diving` | 16 | 2×2 | entero, cortado en la línea del agua de la primera pose de la inmersión; repta por código |
 | `caiman` | `caiman-swimming`, `caiman-diving` y `caiman-basking` | 16 | 2×2 | entero |
-| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` y `pink-river-dolphin-jumping` | 16 | 2×2 | entero |
+| `pink_river_dolphin` | `pink-river-dolphin-surfacing`, `pink-river-dolphin-diving` y `pink-river-dolphin-jumping` | 16 | 2×2 | entero; salta por código (`arching`, en `leap.py`), desde la tercera pose |
 | `blue_morpho` | `blue-morpho-flying` y `blue-morpho-resting` | 32 | 2×2 | entero |
 | `snowshoe_hare` | `snowshoe-hare` | 16 | 2×2 | entero |
 | `ermine` | `ermine` | 32 | 2×2 | entero |
@@ -185,7 +185,7 @@ Guárdala en [RUTA COMPLETA, como C:\...\new\puma.png].
 ### Animales grandes y monos
 
 Una pata grande que se inclina queda con el pie largo y el tobillo fino. Por eso `puppet.py` hace el andar
-del elefante, del rinoceronte, del hipopótamo, de la jirafa, de los monos y del panda: corta cada pata del dibujo en huesos, y cada hueso
+del elefante, del hipopótamo, de la jirafa, de los monos y del panda: corta cada pata del dibujo en huesos, y cada hueso
 gira entero alrededor de su articulación. La pata es tan gruesa en el aire como en el suelo, con las marcas del dibujo. `cycle`, en
 `walks.json`, es lo que elige este andar:
 
@@ -206,15 +206,17 @@ gira entero alrededor de su articulación. La pata es tan gruesa en el aire como
 
 `clear` y `tail` son los mismos de arriba.
 
-### Grandes felinos y la cebra
+### Los que llevan el muslo y el hombro con la pata
 
 Con rayas, o con el muslo y el hombro a la vista, la pata que gira sola parece despegada del cuerpo. Por eso `stride.py` no corta ni pinta
 nada: cada fila del dibujo se desliza, el muslo y el hombro van con la pata, y el flanco entre ellos se estira. Los pasos son los de
-`puppet.py`, o los de un caballo con `"gait": "hoof"`. `slide`, en `walks.json`, es lo que elige este andar:
+`puppet.py`, o los de un caballo con `"gait": "hoof"`. `slide`, en `walks.json`, es lo que elige este andar. Andan así
+los grandes felinos, la cebra, el oso hormiguero, el tití león dorado, el lobo, el perro, el alce, el ciervo, el jabalí y el rinoceronte:
 
 | Campo | Qué dice |
 |---|---|
 | `slide` | `hind`: la fila en la que el muslo empieza a moverse y sus columnas, desde y hasta. `front`: lo mismo para el hombro, y la columna desde la que nada se mueve. `rump`: hasta qué fila la grupa se queda quieta con la cola. `most`: cuántos cuadrados van el muslo y el hombro hacia atrás y hacia adelante. `whole`: las patas, `hind` o `front`, cuyo hueso bajo el cuerpo nunca se estira |
+| `side`, `tones` | En una pata de lejos, cuántos cuadrados está por delante de la de cerca, en lugar de `far`; y sus colores, como en `walk.py` |
 | `paw` | La fila en la que empieza el pie: de ahí hacia abajo es una sola pieza |
 | `hold` | De una pata de cerca: la fila en la que sale del cuerpo |
 | `shade` | De una pata de lejos: hasta qué fila tiene encima la sombra del cuerpo |
@@ -256,13 +258,14 @@ es el mismo `walking(...)`, y `walks.json` tiene estos campos, en cuadrados:
 | `gait` | `strut` para un ave, `bound` para un canguro |
 | `hip` | De dónde salen las patas del cuerpo: `[columna, fila]` |
 | `clear` | Lo que se borra debajo del cuerpo, para quitar las patas del dibujo: `[fila, desde, hasta]` |
-| `inks` | Los colores. El ave tiene `leg`, `far` y, si son otros, `thigh`, `foot`, `far thigh` y `far foot`. El canguro tiene `fur`, `edge`, `light`, `foot`, `far` y, para el pie en el suelo, `foot top` |
-| `shades` | Los tonos de la pata de cerca (`near`) y de la de lejos (`far`), de atrás hacia delante |
+| `inks` | Los colores. El ave tiene `leg`, `far` y, si son otros, `thigh`, `foot`, `far thigh` y `far foot`. |
+| `shades` | Los tonos de la pata de cerca (`near`) y de la de lejos (`far`), de atrás hacia delante. El canguro tiene también los del pie, `near foot` y `far foot`, y `claw`, el color de los dedos |
 | `wide`, `toes`, `neck` | Del ave: el ancho de la pata arriba, en el tobillo y en el pie; los dedos hacia delante y hacia atrás; y `from`, `base`, `head` y `nods`, para que la cabeza quede atrás y luego alcance al cuerpo |
 | `bobs` | De un ave: 0 para la de patas cortas, para que el cuerpo no baje en cada paso |
 | `bends`, `sole` | De un ave: cuánto se doblan las patas, 1.03 si no lo dice y 1.01 para las largas; y cuántas filas tiene el pie |
 | `tail`, `foot`, `round`, `high` | Del canguro: la columna donde acaba la cola y empieza el cuerpo, el largo del pie, el grosor de la pata y la altura del salto |
 | `rise`, `land`, `ahead` | Del canguro: cuántos cuadrados más alta queda la cadera al dejar el suelo y al caer, para que la pata se estire, y cuánto más adelante que la cadera queda el pie |
+| `sole`, `trail`, `fold` | Del canguro: el grosor del pie en el talón, donde se doblan los dedos y en la punta; cuánto gira hacia atrás en el aire, en grados, y hasta qué parte del vuelo; y por dónde pasa el talón cuando la pata se dobla, en largos de la pata |
 | `over` | Del canguro: por encima de esta fila la pata no cubre las marcas del dibujo |
 | `poses` | Cuántas hay en un ciclo: 12 para un ave y 16 para un canguro, si no lo dice. 6 bastan para un pollito |
 
