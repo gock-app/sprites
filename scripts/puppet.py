@@ -111,6 +111,35 @@ def soft(p, y0):                             # where a leg goes over the body: a
             side = [c for c in (at(x+1, y), at(x-1, y), at(x, y+1), at(x, y-1)) if c]
             if len(side) < 2 and y < H - 1: p[y][x] = None
             elif len(side) > 2 and sum(near(c, p[y][x]) for c in side) < 1 + (len(side) > 3): p[y][x] = max(side, key=lambda c: sum(near(c, d) for d in side))
+def warped(body, marks, low):          # each row of the body, with what goes with a leg where the leg is; marks: for a row, [column, how far it goes]
+    H, W = len(body), len(body[0]); out = [[None]*(W + 2*SIDE) for _ in range(H)]
+    for y, r in enumerate(body):
+        if not 0 <= y + low < H: continue
+        m = marks(y); to = [(x + d, x) for x, d in m]
+        for i in range(-SIDE, W + SIDE):
+            v = i + .5; s = v
+            for (a, c), (b, d) in zip(to, to[1:]):
+                if a <= v < b: s = c + (d - c)*(v - a)/max(.01, b - a); break
+            s = math.floor(s)
+            if 0 <= s < W and r[s]: out[y + low][i + SIDE] = r[s]
+    return out
+def spots(p, y0, y1, x0, x1):                 # the flank gives way, and leaves a few squares of what was wider: they take the color around them
+    H, W = len(p), len(p[0]); seen = set()
+    for x, y in [(x, y) for y in range(y0, H - 4) for x in range(x0, x1) if (p[y][x] if y < y1 else not p[y][x])]:   # nor a hole of them between two legs
+        if (x, y) in seen: continue
+        c = p[y][x]; part, todo, side = {(x, y)}, [(x, y)], []
+        while todo:
+            u, v = todo.pop()
+            for i, j in ((u+1, v), (u-1, v), (u, v+1), (u, v-1)):
+                if not (0 <= j < H and 0 <= i < W): continue
+                d = p[j][i]
+                if d == c and (i, j) not in part: part.add((i, j)); todo.append((i, j))
+                elif d != c: side.append(d)
+        seen |= part
+        if len(part) > 4 or None in side or not side: continue
+        to = max(side, key=side.count)
+        if not c or sum(abs(i - j) for i, j in zip(c, to)) > 50:
+            for u, v in part: p[v][u] = to
 def walking(g, spec):                        # the poses of a cycle: as many as the squares it goes in one, for a foot on the ground to stay in its place
     G = GAITS[spec['gait']]; go = spec.get('go', 1); n = spec['cycle']//go; H, W = len(g), len(g[0]); legs = {name: Leg(g, name, s, spec) for name, s in spec['legs'].items()}; body = bare(g, spec, legs.values()); T = spec.get('tail')
     down = {name: round(spec.get('down', G['down'])*n) for name in legs}; land = {name: round(G['land'][name]*n) for name in legs}; return [frame(i, n, H, W, legs, body, down, land, spec, T) for i in range(n)]
@@ -119,19 +148,31 @@ def frame(i, n, H, W, legs, body, down, land, spec, tail):
     def put(x, y, c, behind=False):
         x += SIDE
         if c and 0 <= y < H and 0 <= x < W + 2*SIDE: p[y][x] = c; (far.add if behind else far.discard)((x, y))
-    def leg(name):
+    def leg(name, only=False):
         l = legs[name]; other = legs[l.end + ' near']; hip = other.joints[0]; tall = H - hip[1]; side = 0 if l.near else l.s.get('side', spec['far']); go = spec.get('go', 1); way = down[name]*go; k = (i - land[name]) % n
         rest = other.joints[-1][0] - hip[0]; ahead = round(way/2 + spec.get('ahead', {}).get(l.end, rest/2)) + (l.joints[-1][0] - math.floor(l.joints[-1][0])) - ((hip[0] + side) - math.floor(hip[0] + side))
         dim = 1 if l.near else spec.get('dim', 1)   # a far leg may be darker than it is in the drawing
-        for (x, y), c in l.draw(*l.pose((hip[0] + side, hip[1] + low), k/n, way, ahead, way/n/go, tall)).items():
+        pose = l.pose((hip[0] + side, hip[1] + low), k/n, way, ahead, way/n/go, tall)
+        if only: return pose[0]
+        for (x, y), c in l.draw(*pose).items():
             if y >= math.floor(l.hold) + low: put(x, y, tuple(round(v*dim) for v in c), not l.near)
     leg('front far'); leg('hind far')
     up = bend(body, tail, tail['sway']*math.sin((2 if tail.get('slow') else 4)*math.pi*i/n - 1.2)) if tail else []
-    for y, r in enumerate(body):
-        for x, c in enumerate(r): put(x, y + low - (up[x] if tail and x < tail['root'] and y >= tail['from'] else 0), c)
+    if spec.get('flows'):                    # the rump and the shoulder go with the legs, more the closer they are to them, and the flank between gives way
+        goes = {}
+        for e in ('hind', 'front'):
+            l = legs[e + ' near']; (x, y), (u, v) = leg(e + ' near', True)[:2]; (a, b), (c, d) = l.joints[:2]; goes[e] = (u - x)/max(.01, v - y)*(l.hold - b) - (c - a)/(d - b)*(l.hold - b), l.hold, 2*b - l.hold
+        def marks(y):
+            a, c = (d*max(0, min(1, (y + .5 - y0)/(h - y0)))**2 for d, h, y0 in (goes['hind'], goes['front'])); x1, x2, x3, x4 = spec['flows']; return [(-99, a), (x1, a), (x2, c), (x3, c), (x4, 0), (W + 99, 0)]
+        for y, r in enumerate(warped(body, marks, low)):
+            for x, c in enumerate(r): put(x - SIDE, y, c)
+    else:
+        for y, r in enumerate(body):
+            for x, c in enumerate(r): put(x, y + low - (up[x] if tail and x < tail['root'] and y >= tail['from'] else 0), c)
     leg('hind near')
     if not spec.get('hangs'): round_off(p, legs['hind near'], low)   # a tail that hangs is in the way
     leg('front near')
     for x, y in crumbs(far): p[y][x] = None
     if spec.get('soft'): soft(p, spec['soft'] + low)
+    if spec.get('flows'): spots(p, round(goes['front'][2] + goes['front'][1])//2 + low, min(l.top for l in legs.values()) + low + 1, spec['flows'][0] - 4 + SIDE, spec['flows'][2] + SIDE)
     return filled(p, min(l.top for l in legs.values()))

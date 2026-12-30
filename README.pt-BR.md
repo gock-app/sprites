@@ -183,7 +183,7 @@ Salve em [CAMINHO COMPLETO, como C:\...\new\puma.png].
 
 ### Bichos grandes e macacos
 
-Perna grande que se inclina fica com o pé comprido e o tornozelo fino. Por isso o `puppet.py` faz o andar do tigre, do leão, da leoa, do
+Perna grande que se inclina fica com o pé comprido e o tornozelo fino. Por isso o `puppet.py` faz o andar do
 elefante, do rinoceronte, do hipopótamo, da girafa, dos macacos e do panda: ele corta cada perna do desenho em ossos, e cada osso gira
 inteiro em volta da articulação. A perna fica tão grossa no ar quanto no chão, com as marcas do desenho. O `cycle`, no `walks.json`, é o que
 escolhe esse andar:
@@ -201,8 +201,25 @@ escolhe esse andar:
 | `broad`, `dim` | Pernas mais largas que no desenho, e as de longe mais escuras que nele |
 | `hangs` | `true` quando a cauda pende ao lado da perna de trás |
 | `soft` | A partir de que linha, para baixo, some o quadradinho solto ou que sobra na borda de uma perna |
+| `flows` | O corpo vai junto com a coxa e o ombro de perto, mais quanto mais perto deles: a coluna em que a coxa termina, as do ombro, de e até, e a coluna a partir da qual nada se mexe |
 
 `clear` e `tail` são os mesmos de cima.
+
+### Felinos grandes e a zebra
+
+Com listras, ou com a coxa e o ombro à mostra, a perna que gira sozinha parece descolada do corpo. Por isso o `stride.py` não corta nem
+pinta nada: cada linha do desenho desliza, a coxa e o ombro vão junto com a perna, e o flanco entre eles estica. Os passos são os do
+`puppet.py`, ou os de um cavalo com `"gait": "hoof"`. O `slide`, no `walks.json`, é o que escolhe esse andar:
+
+| Campo | O que diz |
+|---|---|
+| `slide` | `hind`: a linha em que a coxa começa a se mexer e as colunas dela, de e até. `front`: o mesmo para o ombro, e a coluna a partir da qual nada se mexe. `rump`: até que linha a garupa fica parada com a cauda. `most`: quantos quadradinhos a coxa e o ombro vão para trás e para a frente. `whole`: as pernas, `hind` ou `front`, em que o osso abaixo do corpo nunca estica |
+| `paw` | A linha em que o pé começa: dali para baixo ele é uma peça só |
+| `hold` | De uma perna de perto: a linha em que ela sai do corpo |
+| `shade` | De uma perna de longe: até que linha a sombra do corpo fica sobre ela |
+| `ahead` | Quanto à frente do quadril pisam os pés de trás (`hind`) e os da frente (`front`), para não se encostarem |
+
+`joints`, `cut`, `cycle`, `far`, `down`, `moves`, `clear` e `tail` são os mesmos de cima.
 
 ### Ursos e pinguim
 
@@ -227,7 +244,6 @@ cavalo e de um boi andando, de Muybridge, de 1887.
 | `clear`, `paint` | as pernas do desenho que saem e a barriga pintada no lugar delas |
 | `inks`, `shades` | as cores das pernas e os tons delas, de trás para a frente de cada pata |
 | `toe` | o comprimento do casco no ar: 2, se não disser |
-| `bands` | as listras escuras da zebra: uma a cada tantas linhas (`every`), com os tons das pernas de perto (`near`) e das de longe (`far`) |
 
 ### Aves que andam, e canguru
 

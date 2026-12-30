@@ -183,8 +183,7 @@ Save it as [FULL PATH, such as C:\...\new\puma.png].
 
 ### Large animals and apes
 
-A large leg that leans gets a long foot and a thin ankle. So `puppet.py` makes the walk of the tiger, the lion, the lioness, the elephant,
-the rhinoceros, the hippopotamus, the giraffe, the monkeys and the panda: it cuts each leg of the drawing into bones, and each bone turns
+A large leg that leans gets a long foot and a thin ankle. So `puppet.py` makes the walk of the elephant, the rhinoceros, the hippopotamus, the giraffe, the monkeys and the panda: it cuts each leg of the drawing into bones, and each bone turns
 whole around its joint. A leg is as thick in the air as on the ground, with the marks of the drawing. `cycle` in `walks.json` chooses it:
 
 | Field | What it says |
@@ -200,8 +199,25 @@ whole around its joint. A leg is as thick in the air as on the ground, with the 
 | `broad`, `dim` | Legs wider than in the drawing, and far ones darker than in it |
 | `hangs` | `true` when the tail hangs beside the hind leg |
 | `soft` | From which row down a loose square, or one that sticks out of a leg, goes away |
+| `flows` | The body goes with the near thigh and shoulder, more the closer it is to them: the column where the thigh ends, those of the shoulder, from and to, and the one from which nothing moves |
 
 `clear` and `tail` are the same as above.
+
+### Big cats and the zebra
+
+With stripes, or a thigh and a shoulder that show, a leg that turns alone looks loose from the body. So `stride.py` cuts nothing and paints
+nothing: each row of the drawing slides, the thigh and the shoulder go with the leg, and the flank between them stretches. The steps are
+those of `puppet.py`, or of a horse with `"gait": "hoof"`. `slide` in `walks.json` chooses it:
+
+| Field | What it says |
+|---|---|
+| `slide` | `hind`: the row where the thigh starts to move, and its columns, from and to. `front`: the same for the shoulder, and the column from which nothing moves. `rump`: the row down to which the rump stays with the tail. `most`: how many squares the thigh and the shoulder go back and ahead. `whole`: the legs, `hind` or `front`, whose bone under the body never stretches |
+| `paw` | The row where the foot starts: from there down it is one piece |
+| `hold` | Of a near leg: the row where it leaves the body |
+| `shade` | Of a far leg: the row down to which the shadow of the body is on it |
+| `ahead` | How far ahead of the hip the `hind` and the `front` feet land, for them not to touch |
+
+`joints`, `cut`, `cycle`, `far`, `down`, `moves`, `clear` and `tail` are the same as above.
 
 ### Bears and penguins
 
@@ -226,7 +242,6 @@ walking horse and a walking ox by Muybridge, from 1887.
 | `clear`, `paint` | the legs of the drawing to take away, and the belly to paint in their place |
 | `inks`, `shades` | the colors of the legs, and their shades from the back to the front of each leg |
 | `toe` | how long the hoof is in the air: 2, if it does not say |
-| `bands` | the dark stripes of a zebra: one in `every` so many rows, with the shades of the `near` legs and of the `far` ones |
 
 ### Birds that walk, and kangaroos
 

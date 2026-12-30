@@ -63,7 +63,7 @@
     {
       "name": "walking",
       "size": [68, 39],
-      "poses": 30
+      "poses": 26
     },
     {
       "name": "standing",
@@ -88,7 +88,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26"],
       "staying": ["standing-1"],
       "acts": [
         {

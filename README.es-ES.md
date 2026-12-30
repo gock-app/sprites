@@ -184,7 +184,7 @@ Guárdala en [RUTA COMPLETA, como C:\...\new\puma.png].
 
 ### Animales grandes y monos
 
-Una pata grande que se inclina queda con el pie largo y el tobillo fino. Por eso `puppet.py` hace el andar del tigre, del león, de la leona,
+Una pata grande que se inclina queda con el pie largo y el tobillo fino. Por eso `puppet.py` hace el andar
 del elefante, del rinoceronte, del hipopótamo, de la jirafa, de los monos y del panda: corta cada pata del dibujo en huesos, y cada hueso
 gira entero alrededor de su articulación. La pata es tan gruesa en el aire como en el suelo, con las marcas del dibujo. `cycle`, en
 `walks.json`, es lo que elige este andar:
@@ -202,8 +202,25 @@ gira entero alrededor de su articulación. La pata es tan gruesa en el aire como
 | `broad`, `dim` | Patas más anchas que en el dibujo, y las de lejos más oscuras que en él |
 | `hangs` | `true` cuando la cola cuelga junto a la pata trasera |
 | `soft` | Desde qué fila, hacia abajo, desaparece el cuadrado suelto o que sobresale del borde de una pata |
+| `flows` | El cuerpo va con el muslo y el hombro de cerca, más cuanto más cerca de ellos: la columna en la que termina el muslo, las del hombro, desde y hasta, y la columna desde la que nada se mueve |
 
 `clear` y `tail` son los mismos de arriba.
+
+### Grandes felinos y la cebra
+
+Con rayas, o con el muslo y el hombro a la vista, la pata que gira sola parece despegada del cuerpo. Por eso `stride.py` no corta ni pinta
+nada: cada fila del dibujo se desliza, el muslo y el hombro van con la pata, y el flanco entre ellos se estira. Los pasos son los de
+`puppet.py`, o los de un caballo con `"gait": "hoof"`. `slide`, en `walks.json`, es lo que elige este andar:
+
+| Campo | Qué dice |
+|---|---|
+| `slide` | `hind`: la fila en la que el muslo empieza a moverse y sus columnas, desde y hasta. `front`: lo mismo para el hombro, y la columna desde la que nada se mueve. `rump`: hasta qué fila la grupa se queda quieta con la cola. `most`: cuántos cuadrados van el muslo y el hombro hacia atrás y hacia adelante. `whole`: las patas, `hind` o `front`, cuyo hueso bajo el cuerpo nunca se estira |
+| `paw` | La fila en la que empieza el pie: de ahí hacia abajo es una sola pieza |
+| `hold` | De una pata de cerca: la fila en la que sale del cuerpo |
+| `shade` | De una pata de lejos: hasta qué fila tiene encima la sombra del cuerpo |
+| `ahead` | Cuánto más adelante que la cadera pisan los pies traseros (`hind`) y los delanteros (`front`), para que no se toquen |
+
+`joints`, `cut`, `cycle`, `far`, `down`, `moves`, `clear` y `tail` son los mismos de arriba.
 
 ### Osos y pingüino
 
@@ -228,7 +245,6 @@ de un caballo y de un buey caminando, de Muybridge, de 1887.
 | `clear`, `paint` | las patas del dibujo que se quitan y la barriga que se pinta en su lugar |
 | `inks`, `shades` | los colores de las patas y sus tonos, de atrás hacia delante de cada pata |
 | `toe` | el largo de la pezuña en el aire: 2, si no lo dice |
-| `bands` | las rayas oscuras de la cebra: una cada tantas filas (`every`), con los tonos de las patas de cerca (`near`) y de las de lejos (`far`) |
 
 ### Aves que caminan, y canguros
 

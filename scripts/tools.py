@@ -104,9 +104,10 @@ def pad(g, w, h, dx=0, dy=0):
         for x, c in enumerate(r):
             if c and 0 <= y+dy < h and 0 <= x+dx < w: out[y+dy][x+dx] = c
     return out
-def lined(ps, r=16):                        # all on one canvas, moved to where most squares agree with the first
+def lined(ps, by=None, r=16):               # all on one canvas, moved to where most squares agree with the first, or by so much each
     a, moved = ps[0], [(ps[0], 0, 0)]
-    for b in ps[1:]:
+    if by: moved += [(b, *d) for b, d in zip(ps[1:], by)]
+    for b in ps[1:] if not by else ():
         cells = [(y, x, c) for y, row in enumerate(b) for x, c in enumerate(row) if c]
         best = max(((dx, dy) for dx in range(-r, r+1) for dy in range(-r, r+1)), key=lambda d: sum(at(a, y+d[1], x+d[0]) == c for y, x, c in cells))
         moved.append((b, *best))

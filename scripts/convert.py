@@ -3,7 +3,7 @@
 #   python convert.py --new [animal...]    those with a drawing in ../new, into ../new/preview
 #   python convert.py --to FOLDER [animal...]
 import inspect, os, re, shutil, sys
-import bound, hoof, puppet, strut
+import bound, hoof, puppet, stride, strut
 from sheet import save
 from tools import *
 from leap import leaning
@@ -103,9 +103,10 @@ def gock():                                 # all of them as wide, for it not to
 
 def butterfly():                            # the feelers and the spots of its wings are thin, and count more
     worth = {(253, 230, 175): 4, (61, 9, 3): 2.5, (249, 87, 0): 1.3, (252, 131, 1): 1.3, (253, 152, 1): 1.3}
-    return {'near': tight([finer(g, 2.25, worth) for g in tight(lined(poses('butterfly', 2, 2)))])}
+    worth.update({c: 2 for g in poses('butterfly', 2, 2) for r in g for c in r if c and c[0] > 205 and c not in worth})   # the other shades of its orange
+    return {'near': tight([finer(g, 2.25, worth) for g in tight(lined(poses('butterfly', 2, 2), [(-3, 3), (-1, 5), (1, 3)]))])}
 def dragonfly(): return {'near': tight(lined(poses('dragonfly', 2, 2)))}
-def otter(): return {'near': tight(lined(poses('otter', 2, 2)))}
+def otter(): return {'near': tight(lined(poses('otter', 2, 2), [(2, -4), (5, -2), (11, -2)]))}
 def nessie(): return monster(poses('nessie', 2, 2))
 def woodpecker():                           # the second pose is the strike: its head is a little back, for only the bill to go into the bark
     p = tight(scaled(lined(poses('woodpecker', 2, 2)), .75)); g = p[1]
@@ -113,7 +114,7 @@ def woodpecker():                           # the second pose is the strike: its
     return {'near': p}
 
 def firefly():                              # the eye is not to shine as the tail, which is the same in all: the light of the small fireflies
-    v = tight(lined(poses('firefly', 2, 2))); glow = {c for g in v for r in g for c in r if c and c[0] > 200 and c[2] < c[0]-20 and c[1] > 130}
+    v = tight(lined(poses('firefly', 2, 2), [(-2, 2), (-1, 2), (-1, 1)])); glow = {c for g in v for r in g for c in r if c and c[0] > 200 and c[2] < c[0]-20 and c[1] > 130}
     v = tight(half([[[(214, 220, 196) if c in glow and x > len(r)//2 else c for x, c in enumerate(r)] for r in g] for g in v]))
     for g in v:
         for y in (5, 6): g[y][1:3] = [(250, 255, 176)]*2
@@ -141,7 +142,7 @@ def kingfisher():                           # the last pose is the second one, w
     prey = [(y, x, c) for y, r in enumerate(p[3]) for x, c in enumerate(r) if c and x >= cut]; y0 = min((x, y) for y, x, _ in prey)[1]
     w2 = pad(p[1], len(p[1][0]) + 8, len(p[1]) + 8)
     for y, x, c in prey: w2[row + y - y0][tip - 1 + x - cut] = c
-    return {'near': tight(half(lined([*p, w2])))}
+    return {'near': tight(half(lined([*p, w2], [(-2, 11), (-4, 4), (1, 0), (-2, 11)])))}
 
 def fox():                                  # the far one has smaller squares, to be shown at 0.67
     p = [*poses('fox', 2, 2), *poses('fox-standing', 2, 1)]; still, (body,) = joined(together(p[4], [p[5], p[3]]), tight(grounded(cells('fox-walking')))[2:3], 0); low = 14
@@ -158,11 +159,8 @@ def owl():
     return {'near': flaps('owl'),
             'perched': tight(poses('owl-perched', 2, 2, fixed=True))}
 def raccoon():
-    f = tight(poses('raccoon-resting', 2, 2, fixed=True)); legs, fur = [r[:] for r in f[0][10:]], (143, 123, 125)
-    for g in f:
-        if g[10:] == legs:                    # the near legs have the color of the body down to the knee
-            for y in range(10, 13): g[y] = [fur if c and x in (8, 9, 10, 20, 21) else c for x, c in enumerate(g[y])]
-        g[-1][22] = None                      # its front feet are two
+    f = tight(poses('raccoon-resting', 2, 2, fixed=True))
+    for g in f: g[-1][22] = None              # its front feet are two
     walk, *stay = walking('raccoon', *f); return {'walking': walk, 'resting': sum(stay, [])}
 def deer():
     walk, *stay = walking('deer', *tight(poses('deer-resting', 2, 2, fixed=True))); return {'walking': walk, 'resting': sum(stay, [])}
@@ -282,17 +280,22 @@ def dog():                                  # the far front leg goes up to under
     walk, a, b, *f = walking('dog', p[0], lids(p[0], {(4, 28): p[0][4][27], (4, 29): p[0][4][27]}),
         seated=placed(p[0], 9, p[1], lids(p[1], {(4, 16): p[1][4][15], (4, 17): p[1][4][15]}), p[2]) + placed(p[0], 1, p[3], breath(p[3])), legs=legs)
     return {'walking': walk, 'standing': a + b, 'sitting': sum(f[:3], []), 'sleeping': sum(f[3:], [])}
+def ginger(c):                              # a gray of its fur in orange, as light as it was; its eyes, and its nose stay
+    if c[0] > c[2] + 8 and c[0] - c[1] < 24 and lum(c) > .5: return c[0], round(c[1]*.98), round(c[2]*.93)   # its white is a little warmer
+    if c[0] > c[2] + 8 or c[1] > c[0] + 40 or lum(c) < .1: return c
+    ramp = ((.17, '#7a3717'), (.24, '#93451e'), (.30, '#b5601f'), (.52, '#e8923a'), (.69, '#f7b765'), (.85, '#fcd9a0')); k = min(ramp[-1][0], max(ramp[0][0], lum(c)))
+    (a, p), (b, q) = next((u, v) for u, v in zip(ramp, ramp[1:]) if k <= v[0]); return tuple(round(m + (n - m)*(k - a)/(b - a)) for m, n in zip(rgb(p), rgb(q)))
 def cat():                                  # the orange one is the gray one in other colors
     p = poses('cat', 2, 2); walk, a, *f = walking('cat', p[0], seated=placed(p[0], 7, *p[1:3]) + placed(p[0], 3, p[3], breath(p[3])))
     all = {'walking': walk, 'standing': a, 'sitting': f[0] + f[1], 'sleeping': f[2] + f[3]}
-    orange = {'#7f858f': '#e8923a', '#454a55': '#b5601f', '#a9afb8': '#f7b765', '#3a3e48': '#93451e', '#f4ece0': '#fbe9d0', '#c4bcb0': '#dcba90'}
-    return {**all, **{'orange-' + n: dyed(ps, orange) for n, ps in all.items()}}
+    return {**all, **{'orange-' + n: [[[c and ginger(c) for c in r] for r in g] for g in ps] for n, ps in all.items()}}
 
 # Those of the farm. Their walk and their other poses are over the same feet.
 def left(g): return next(x for x in range(len(g[0])) if any(r[x] for r in g))
 def afoot(name, stand, still):              # the walk by code of the one that stands, and its other poses, all from the same cells
     spec, g = WALKS[name], tight([stand])[0]; gait = spec['gait']; side = {'strut': strut.SIDE, 'bound': bound.SIDE}.get(gait, SIDE)
-    if 'cycle' in spec: walk, side = puppet.walking(g, spec), puppet.SIDE; STRIDES[name] = 2*spec.get('go', 1)   # its legs have joints
+    if 'slide' in spec: walk, side = stride.striding(g, spec), stride.SIDE; STRIDES[name] = 2   # its coat stays as it is drawn
+    elif 'cycle' in spec: walk, side = puppet.walking(g, spec), puppet.SIDE; STRIDES[name] = 2*spec.get('go', 1)   # its legs have joints
     elif gait in ('walk', 'trot', 'pace'): w = Walk(g, spec); walk = w.poses(); STRIDES[name] = round(2*w.cycle/len(walk), 2)
     else: walk, go = {'strut': strut.strutting, 'bound': bound.bounding, 'hoof': hoof.stepping}[gait](g, spec); STRIDES[name] = (len(walk) - 1)*go if gait == 'bound' else 2*go
     return over(walk, side, stand, still)
@@ -335,8 +338,8 @@ def dips(g, row, col=99, n=1):              # what is over a row, and before a c
     for y in range(y0, y0 + row):
         for x in range(min(len(g[0]), x0 + col)): out[y][x] = g[y - n][x]
     return out
-def bent(g, top, chest, angles, eye, col=0):   # its neck on the way to the ground, as in turned; what is before a column does not turn
-    (y0, x0), H = corner(g), len(g); g = pad(g, len(g[0]) + 30, H, 0); hind = [[c if x < col + x0 else None for x, c in enumerate(r)] for r in g]; out = []
+def bent(g, top, chest, angles, eye, col=0, row=0):   # its neck on the way to the ground, as in turned; what is before a column does not turn, from a row down
+    (y0, x0), H = corner(g), len(g); g = pad(g, len(g[0]) + 30, H, 0); hind = [[c if x < col + x0 and y >= row + y0 else None for x, c in enumerate(r)] for y, r in enumerate(g)]; out = []
     for a in angles:
         t = turned([[None if h else c for h, c in zip(*q)] for q in zip(hind, g)], (top[0] + x0, top[1] + y0), (chest[0] + x0, chest[1] + y0), a, (eye[0] + y0, eye[1] + x0)); t = [[c or h for h, c in zip(*q)] for q in zip(hind, t)]
         for y in range(1, H - 1):              # no hole stays where it bends
@@ -375,7 +378,7 @@ def ostrich():                              # it pecks, and its neck goes up by 
     walk, stand, (*peck, wings, sit) = wild('ostrich', {(2, 34): '#dcbcac', (2, 35): '#dcbcac'}, lambda p: [*bent(p[0], (30.5, 22), (38, 22.5), (35, 75), (2, 35), 30), p[1], nod(p[1], left(p[1]) + 31, left(p[1]) + 32, -1), *p[2:]])
     return {'walking': walk, 'standing': stand, 'pecking': peck, 'spreading': [wings], 'sitting': [sit]}
 def flamingo():
-    walk, stand, (leg, *feed, sleep) = wild('flamingo', {(2, 28): '#f08a9b', (3, 28): '#ab4059'}, lambda p: [p[1], *bent(p[0], (24, 13), (32, 14), (30, 60), (3, 28), 23), p[2], nod(p[2], left(p[2]) + 27, left(p[2]) + 28, -1), p[3]])
+    walk, stand, (leg, *feed, sleep) = wild('flamingo', {(2, 28): '#f08a9b', (3, 28): '#ab4059'}, lambda p: [p[1], *bent(p[0], (24, 13), (32, 14), (30, 60), (3, 28), 23, 10), p[2], nod(p[2], left(p[2]) + 27, left(p[2]) + 28, -1), p[3]])
     return {'walking': walk, 'standing': stand + [leg], 'feeding': feed, 'sleeping': [sleep]}
 def capuchin_monkey():                      # it leaps too, as the golden lion tamarin
     walk, stand, (eat, chew, scratch, again) = wild('capuchin-monkey', {(9, 29): '#7a5534'}, lambda p: [p[1], dips(p[1], 7, 23), p[2], dips(p[2], 9)])

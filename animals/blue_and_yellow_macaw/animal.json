@@ -76,12 +76,12 @@
     },
     {
       "name": "perched",
-      "size": [22, 25],
+      "size": [23, 25],
       "poses": 4
     },
     {
       "name": "preening",
-      "size": [22, 25],
+      "size": [23, 25],
       "poses": 4
     }
   ],

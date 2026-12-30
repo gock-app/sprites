@@ -56,7 +56,6 @@ def stepping(body, spec):                    # the poses of a cycle, and how man
     for y0, y1, x0, x1, c in spec.get('paint', []):
         for y in range(y0, y1): body[y][x0:x1] = [rgb(c)]*(x1 - x0)
     tones = {a: [rgb(c) for c in b] for a, b in spec.get('shades', {}).items()}   # the shades across a leg, from its back to its front
-    bands = {a: [rgb(c) for c in b] for a, b in spec.get('bands', {}).items() if a != 'every'}; every = spec.get('bands', {}).get('every', 3)   # and those of its dark stripes, one in so many rows
     def pair(vs, f, leg):                    # how far from the rump, with the steps as long as `reach` says, and how high
         x, y = (curve([v[j] for v in vs], f) for j in (0, 1)); return leg['mid'] + (x - leg['mid'])*reach, y
     def joints(leg, base, t):                # the hoof is on the ground where the body leaves it, and the joints over it go along
@@ -93,12 +92,10 @@ def stepping(body, spec):                    # the poses of a cycle, and how man
             def shade(i, w, flat): return across[min(len(across) - 1, int((i + .5)*len(across)/w))] if across else flat
             for y, xs in rows.items():
                 if stands and spec.get('straight') and y >= H - 3: continue
-                stripe = bands.get('near' if near else 'far') if (H - y) % every == 0 else None
                 above = y < spec.get('over', {}).get(end, 0) + low[end]   # the body keeps its own marks there, and the leg only fills what is empty
                 for x in xs:
                     if above and (end == 'hind' or (x, y) in own): continue
                     n = max(xs) - min(xs) + 1
-                    if stripe: put(x, y, stripe[min(len(stripe) - 1, int((x - min(xs) + .5)*len(stripe)/n))]); continue
                     put(x, y, shade(x - min(xs), n, ink['far'] if not near else ink['edge'] if x == min(xs) or x == min(xs) + 1 and len(xs) > 6 else ink.get(end, ink['fur'])))
             hoof = ink['hoof'] if near else ink['far hoof']; shin = ink.get(end, ink['fur']) if near else ink['far']
             if stands:                       # flat, with its toe ahead

@@ -65,17 +65,17 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [23, 28],
+      "size": [22, 28],
       "poses": 12
     },
     {
       "name": "standing",
-      "size": [23, 28],
+      "size": [22, 28],
       "poses": 2
     },
     {
       "name": "calling",
-      "size": [23, 28],
+      "size": [22, 28],
       "poses": 1
     },
     {

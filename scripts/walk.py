@@ -68,6 +68,10 @@ def filled(p, top):                          # a hole of one or two squares, whe
     return p
 def wider(row, n): n = max(len(row), math.floor(n + .5)); return [row[int((i + .5)*len(row)/n)] for i in range(n)]
 
+class Darker(dict):                          # any color, with that part of its light, or of its red, green and blue
+    def __init__(self, part): super().__init__(); self.part = part if isinstance(part, list) else [part]*3
+    def get(self, c, other=None): return c and tuple(round(v*k) for v, k in zip(c, self.part))
+
 class Walk:
     def __init__(self, body, spec, legs=None):   # legs: the drawing to take the legs from, if it is another one
         self.H, self.W, self.spec, self.body, self.legs = len(body), len(body[0]), spec, [r[:] for r in body], {}
@@ -78,7 +82,7 @@ class Walk:
         for name, s in spec['legs'].items():
             l = self.legs[name]; l['hip'] = s.get('hip', l['hip']); l['joint'] = s.get('joint', 1.5*self.size); l['lean'] = s.get('lean', 0)
             l['wide'] = along(spec['wide'][name.split()[0]]) if 'wide' in spec else None
-        self.tone = {k: {rgb(a): rgb(b) for a, b in v.items()} for k, v in spec.get('tones', {}).items()}
+        self.tone = {k: {rgb(a): rgb(b) for a, b in v.items()} if isinstance(v, dict) else Darker(v) for k, v in spec.get('tones', {}).items()}   # one color for another, or how much of its light each one keeps
         self.long = max(self.H - l['top'] + l['joint'] for l in self.legs.values())
         self.cycle = round(self.long * self.gait['far'] * spec.get('reach', 1) / self.gait['down'])                                     # squares it goes in one
     def cut(self, g, boxes):                 # [row, from, to]: from that row down, until the next one

@@ -54,22 +54,22 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [63, 36],
+      "size": [64, 36],
       "poses": 32
     },
     {
       "name": "standing",
-      "size": [63, 36],
+      "size": [64, 36],
       "poses": 2
     },
     {
       "name": "sniffing",
-      "size": [63, 36],
+      "size": [64, 36],
       "poses": 1
     },
     {
       "name": "sitting",
-      "size": [63, 36],
+      "size": [64, 36],
       "poses": 2
     }
   ],

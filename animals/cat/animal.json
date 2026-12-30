@@ -68,42 +68,42 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 12
     },
     {
       "name": "standing",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 1
     },
     {
       "name": "sitting",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 2
     },
     {
       "name": "sleeping",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 2
     },
     {
       "name": "orange-walking",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 12
     },
     {
       "name": "orange-standing",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 1
     },
     {
       "name": "orange-sitting",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 2
     },
     {
       "name": "orange-sleeping",
-      "size": [25, 18],
+      "size": [25, 17],
       "poses": 2
     }
   ],
