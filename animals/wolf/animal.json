@@ -28,7 +28,7 @@
       "night": 6
     }
   },
-  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow"],
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog", "lightSnow", "snow"],
   "moves": "visit",
   "speed": 22,
   "stride": 2,

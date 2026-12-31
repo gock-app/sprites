@@ -34,7 +34,7 @@
       "sunset": 4
     }
   },
-  "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow"],
+  "weathers": ["none", "partlyCloudy", "overcast", "drizzle", "rain", "lightFog", "lightSnow"],
   "moves": "visit",
   "speed": 15,
   "stride": 2.33,
