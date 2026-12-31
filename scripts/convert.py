@@ -2,7 +2,7 @@
 #   python convert.py [animal...]          all of them, or only those
 #   python convert.py --new [animal...]    those with a drawing in ../new, into ../new/preview
 #   python convert.py --to FOLDER [animal...]
-import inspect, os, re, shutil, sys
+import inspect, math, os, re, shutil, sys
 import bound, hoof, puppet, stride, strut
 from sheet import save
 from tools import *
@@ -413,24 +413,32 @@ def panda():
     return {'walking': walk, 'standing': [stand], 'sniffing': [sniff], 'eating': [eat, chew], 'resting': [rest]}
 
 def penguin():                              # it has two legs: the bodies of its drawing go over feet made by code, that stay where they are on the ground
-    stand, near, far, call = cells('penguin'); H, W = 32, 48; wide, dark, light = 12, (24, 28, 37), (58, 63, 78); f = []
+    stand, near, far, call = cells('penguin'); H, W = 32, 48; wide, dark, light = 16, (24, 28, 37), (58, 63, 78); f = []
     top = min(y for y, r in enumerate(stand) if any(r)); hip = min(x for x, c in enumerate(stand[top]) if c) + 1   # of the head, which is at the same place in the three
     at = lambda g: min(x for x, c in enumerate(g[top]) if c) + 1
-    for n in range(wide):                   # a foot is on the ground for 7 of the 12, and goes back a square in each
-        g, up = [[None]*W for _ in range(H)], int(n % 6 in (3, 4)); body = (near, stand, far, stand)[(n + 1) % wide//3]
-        def foot(k, c, x):
-            down = k < 7; go = 3 - k if down else (-3, -1, 1, 3, 4)[k - 7]; y = top + 25 - (not down); ankle = hip + x + go
-            for i in range(-1, 4): g[y][ankle + i] = c if i < 3 or down else None
-            for j in range(top + 22, y): g[j][round(hip + x + go*(j - top - 21)/4)] = g[j][round(hip + x + go*(j - top - 21)/4) + 1] = c
-        foot((n + 6) % wide, dark, 2); foot(n, light, 0)
-        for y in range(top, top + 23):
-            lean = int(y < top + 9 and n % 6 < 2)   # its head goes ahead as a foot lands
-            for x, c in enumerate(body[y]):
-                if c and 0 <= x + hip - at(body) + lean < W: g[y - up][x + hip - at(body) + lean] = c
+    # The rows of a foot from its sole up, each from where to where of its ankle: flat, on its toes, in the air, and as it lands.
+    flat, toes, air, heel = ((-1, 4), (0, 3)), ((2, 4), (0, 4), (-1, 2)), ((), (-1, 3), (0, 3)), ((-1, 2), (-1, 4), (0, 3))
+    def foot(g, c, go, y, shape):           # the leg goes from the body, which hides its top, down to the foot, near the tail as in every penguin
+        for j in range(y - 4, y - (not shape[0])): g[j][(a := round(hip - 3 + go*(j - y + 5)/5)):a + 3] = [c]*3
+        for j, r in enumerate(shape):
+            if r: g[y - j][hip - 3 + go + r[0]:hip - 3 + go + r[1]] = [c]*(r[1] - r[0])
+    def shod(g):                            # the same feet under one that stands
+        low = max(y for y, r in enumerate(g) if any(r)); p = [[None]*len(r) for r in g]; foot(p, dark, 3, low, flat); foot(p, light, -1, low, flat)
+        return [[c or q for c, q in zip(r, b)] if y < low - 1 else b for y, (r, b) in enumerate(zip(g, p))]
+    for n in range(wide):                   # it waddles: short steps under the body, which leans over the foot on the ground and rises there
+        g, up = [[None]*W for _ in range(H)], int(n % 8 in (3, 4, 5)); lean = -2*math.cos(math.pi*(n - 4)/8)
+        body = far if n in (11, 12, 13) else near if n in (9, 10, 14, 15) else stand   # its wing opens as it leans away from it
+        # A foot in the air is never beside the one on the ground: it would look like a single leg.
+        for k, c in ((n + 8) % wide, dark), (n, light):   # the same step for both, or it limps
+            foot(g, c, 2 - k//2 if k < 9 else (-2, -2, -2, 2, 2, 3, 3)[k - 9], top + 25, flat if k < 9 else (toes, air, air, air, air, air, heel)[k - 9])
+        rows = [{x + hip - at(body) + round(lean*(23 - j)/23): c for x, c in enumerate(body[top + j]) if c} for j in range(23)]
+        for j, r in enumerate(rows):
+            for x, c in r.items():           # without the squares that the lean leaves sticking out by themselves
+                if j < 9 or j == 22 or x in rows[j - 1] or x in rows[j + 1]: g[top + j - up][x] = c
         f.append(g)
     eye = [(y, x) for y in range(top, top + 6) for x, c in enumerate(stand[y]) if c == (12, 14, 20)]; y0, x1 = min(eye)
     shut = lids(stand, {(y0, x1 - 1): stand[y0][x1 - 2], (y0, x1): stand[y0][x1 - 2], (y0 + 1, x1 - 1): dark, (y0 + 1, x1): dark})
-    call = pad(call, W, H, hip - min(x for x, c in enumerate(call[top]) if c) - 1); f = tight(f + [stand, shut, call]); walk, stay = f[:wide], f[wide:]
+    call = pad(call, W, H, hip - min(x for x, c in enumerate(call[top]) if c) - 1); f = tight(f + [shod(g) for g in (stand, shut, call)]); walk, stay = f[:wide], f[wide:]
     flop, *lies = cells('penguin-sliding'); feet = lambda g: max(y for y, r in enumerate(g) if any(r))
     flop, *lies = [pad(g, W, H, 0, H - 1 - feet(g)) for g in (flop, *lies)]; lies = tight(lies)
     return {'walking': walk, 'standing': stay[:2], 'calling': stay[2:], 'flopping': [trim(flop), trim(lies[0])], 'sliding': lies[1:]}

@@ -27,8 +27,8 @@
   },
   "weathers": ["none", "partlyCloudy", "overcast", "lightFog", "lightSnow", "snow", "heavySnow"],
   "moves": "slide",
-  "speed": 12,
-  "stride": 2,
+  "speed": 10,
+  "stride": 1,
   "flock": [1, 4],
   "stay": [60, 150],
   "pauses": [3, 9],
@@ -44,7 +44,7 @@
       "drawing": "near",
       "moves": "visit",
       "speed": 10,
-      "stride": 2,
+      "stride": 1,
       "flock": [1, 2],
       "stay": [25, 60],
       "path": [[-20, 357], [110, 357], [262, 356]],
@@ -55,7 +55,7 @@
       "drawing": "near",
       "moves": "visit",
       "speed": 10,
-      "stride": 2,
+      "stride": 1,
       "flock": [1, 2],
       "stay": [25, 60],
       "path": [[664, 357], [540, 356], [430, 355]],
@@ -65,17 +65,17 @@
   "sheet": [
     {
       "name": "walking",
-      "size": [22, 28],
-      "poses": 12
+      "size": [23, 28],
+      "poses": 16
     },
     {
       "name": "standing",
-      "size": [22, 28],
+      "size": [23, 28],
       "poses": 2
     },
     {
       "name": "calling",
-      "size": [22, 28],
+      "size": [23, 28],
       "poses": 1
     },
     {
@@ -91,7 +91,7 @@
   ],
   "drawings": {
     "near": {
-      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12"],
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16"],
       "staying": ["standing-1"],
       "rising": ["flopping-1"],
       "diving": ["flopping-1", "flopping-2"],
