@@ -42,6 +42,7 @@ conversor junta varios en uno.
 | `rabbit` | `rabbit` | 20 | 2×2 | entero, y uno menor para lejos; el conejo blanco es el mismo dibujo con otros colores |
 | `squirrel` | `squirrel` | 32 | 2×2 | entero |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | entero |
+| `canoe` | ninguna: `boat.py` la dibuja por código | | 24 | entero; una palada completa |
 | `gock` | `gock` | 18 | 3×2 | entero; el parpadeo es la pose sentada con una raya en lugar de cada ojo |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2,25, con más peso para las antenas y las manchas |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | entero |
@@ -490,14 +491,18 @@ imágenes que le corresponden. Este camina por la orilla y nada en el lago:
 ]
 ```
 
-Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge` y `slide`. Un
+Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide` y `row`. Un
 lugar con `moves` empieza de cero: salvo `speed` y `flock`, no toma nada del animal.
 
 `slide` es para el lago helado, como el pingüino: entra caminando, se tira de barriga, se desliza, se levanta y se queda un rato (`pauses`). Solo
 viene en las estaciones que el `manifest.gockscene` de la escena lista en `frozen`. Su dibujo puede tener `diving`, para cuando se tira; `sliding`,
 cuya última pose es la de cuando se empuja; y `rising`, para cuando se levanta.
 
-Los del agua (`swim`, `drift`, `jump`, `dive`, `plunge` y `slide`) no llevan `path`: andan por todo el lago, cada vez por un camino. Para que se queden en una
+`row` es para una barca con alguien dentro, como la canoa: cruza el lago de un lado a otro y descansa de vez en cuando (`stay`). Sus poses son
+una palada completa, desde que la pala entra en el agua, y descansa con la pala en el aire, hacia los tres cuartos de ellas. Los colores de
+`lights` son su farol, que queda encendido, y `glow` es el color de su luz en la barca y en el agua.
+
+Los del agua (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` y `row`) no llevan `path`: andan por todo el lago, cada vez por un camino. Para que se queden en una
 parte, dale al lugar un `shape`. Cuanto más lejos, más pequeños los pinta Gock, así que basta un dibujo: hazlo para el medio del lago. El que
 nada da la vuelta en la orilla hasta encontrar una salida; lo que flota se hunde allí.
 

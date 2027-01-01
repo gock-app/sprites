@@ -41,6 +41,7 @@ vários em um.
 | `rabbit` | `rabbit` | 20 | 2×2 | inteiro, e um menor para longe; o coelho branco é o mesmo desenho com outras cores |
 | `squirrel` | `squirrel` | 32 | 2×2 | inteiro |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | inteiro |
+| `canoe` | nenhuma: o `boat.py` desenha por código | | 24 | inteiro; uma remada completa |
 | `gock` | `gock` | 18 | 3×2 | inteiro; a piscada é a pose sentada com um risco no lugar de cada olho |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2,25, com mais peso para as antenas e as pintas |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | inteiro |
@@ -488,14 +489,18 @@ que combinam. Este anda na margem e nada no lago:
 ]
 ```
 
-Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge` e `slide`. Um
+Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide` e `row`. Um
 lugar com `moves` começa do zero: fora `speed` e `flock`, não aproveita nada do bicho.
 
 O `slide` é para o lago congelado, como o pinguim: ele entra andando, se joga de barriga, desliza, levanta e fica um pouco (`pauses`). Só vem
 nas estações que o `manifest.gockscene` da cena lista em `frozen`. O desenho pode ter `diving`, para quando se joga; `sliding`, cuja última pose
 é a de quando ele se empurra; e `rising`, para quando levanta.
 
-Os da água (`swim`, `drift`, `jump`, `dive`, `plunge` e `slide`) não têm `path`: andam pelo lago todo, cada vez por um caminho. Para ficarem só em uma parte,
+O `row` é para um barco com alguém dentro, como a canoa: ele atravessa o lago de um lado ao outro e descansa de vez em quando (`stay`). As poses
+são uma remada completa, desde que a pá entra na água, e o descanso é com a pá no ar, perto de três quartos delas. As cores em `lights` são a
+lanterna, que fica acesa, e `glow` é a cor da luz dela no barco e na água.
+
+Os da água (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` e `row`) não têm `path`: andam pelo lago todo, cada vez por um caminho. Para ficarem só em uma parte,
 dê ao lugar um `shape`. Quanto mais longe, menores o Gock os pinta, então basta um desenho: faça-o para o meio do lago. Quem nada dá
 meia-volta na margem até achar uma saída; o que boia afunda ali.
 

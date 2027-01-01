@@ -42,6 +42,7 @@ squares into one.
 | `rabbit` | `rabbit` | 20 | 2×2 | full, and a smaller one for far away; the white rabbit is the same drawing in other colors |
 | `squirrel` | `squirrel` | 32 | 2×2 | full |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | full |
+| `canoe` | none: `boat.py` draws it by code | | 24 | full; a whole stroke of the paddle |
 | `gock` | `gock` | 18 | 3×2 | full; the blink is the sitting pose with a line where each eye was |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2.25, with the feelers and the spots counting more |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | full |
@@ -489,13 +490,17 @@ pictures that match it. This one walks ashore and swims in the lake:
 ```
 
 Leave a drawing without a place, and its pictures are never shown. The movements are `fly`, `swim`, `drift`, `jump`, `visit`, `flit`,
-`dive`, `plunge` and `slide`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
+`dive`, `plunge`, `slide` and `row`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
 
 `slide` is for the frozen lake, as the penguin: it walks in, throws itself on its belly, slides, gets up and stays for a while (`pauses`). It
 only comes in the seasons that the `manifest.gockscene` of the scene lists in `frozen`. Its drawing may have `diving` for when it throws itself
 down, `sliding`, whose last pose is of when it pushes itself, and `rising` for when it gets up.
 
-Those of the water (`swim`, `drift`, `jump`, `dive`, `plunge` and `slide`) take no `path`: they are all over the lake, and go another way each time. Give the
+`row` is for a boat with somebody in it, as the canoe: it crosses the lake from one side to the other, and rests now and then (`stay`). Its
+poses are a whole stroke, from when the blade goes into the water, and it rests with the blade in the air, at about three quarters of them. The
+colors in `lights` are its lantern, which stays on, and `glow` is the color of its light on the boat and on the water.
+
+Those of the water (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` and `row`) take no `path`: they are all over the lake, and go another way each time. Give the
 place a `shape` to keep them to a part of it. The farther they are, the smaller Gock paints them, so one drawing is enough: make it for the
 middle of the lake. A swimmer turns back at the shore until it finds a way out; what drifts sinks there.
 

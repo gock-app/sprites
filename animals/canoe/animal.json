@@ -1,0 +1,63 @@
+{
+  "id": "canoe",
+  "translations": {
+    "en-US": {
+      "name": "Canoe with a lantern",
+      "about": "Somebody rows across the lake, by the light of a lantern. At night and at sunrise, in calm weather."
+    },
+    "es-ES": {
+      "name": "Canoa con farol",
+      "about": "Alguien cruza el lago remando, a la luz de un farol. De noche y al amanecer, con tiempo tranquilo."
+    },
+    "pt-BR": {
+      "name": "Canoa com lanterna",
+      "about": "Alguém atravessa o lago remando, à luz de uma lanterna. À noite e ao amanhecer, com tempo calmo."
+    }
+  },
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 4,
+      "night": 3
+    },
+    "summer": {
+      "sunrise": 4,
+      "night": 3
+    },
+    "autumn": {
+      "sunrise": 4,
+      "night": 3
+    },
+    "winter": {
+      "sunrise": 2,
+      "night": 2
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "row",
+  "speed": 12,
+  "beat": 11,
+  "flock": [1, 1],
+  "stay": [4, 14],
+  "places": [
+    {
+      "name": "crossing of the lake",
+      "drawing": "near",
+      "scale": 0.95
+    }
+  ],
+  "sheet": [
+    {
+      "name": "rowing",
+      "size": [84, 41],
+      "poses": 24
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["rowing-1", "rowing-2", "rowing-3", "rowing-4", "rowing-5", "rowing-6", "rowing-7", "rowing-8", "rowing-9", "rowing-10", "rowing-11", "rowing-12", "rowing-13", "rowing-14", "rowing-15", "rowing-16", "rowing-17", "rowing-18", "rowing-19", "rowing-20", "rowing-21", "rowing-22", "rowing-23", "rowing-24"]
+    }
+  },
+  "lights": ["#d9821f", "#f4ac3a", "#ffd061", "#ffe793", "#fff6cc", "#fffdf0"],
+  "glow": "#ff9e42"
+}
