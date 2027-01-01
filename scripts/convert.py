@@ -3,7 +3,7 @@
 #   python convert.py --new [animal...]    those with a drawing in ../new, into ../new/preview
 #   python convert.py --to FOLDER [animal...]
 import inspect, math, os, re, shutil, sys
-import boat, bound, hoof, puppet, stride, strut
+import balloon, boat, bound, hoof, puppet, stride, strut
 from sheet import save
 from tools import *
 from leap import arching, leaning
@@ -72,6 +72,7 @@ def adrift():
     p = poses('bottle-and-boat', 2, 2); return {'near-going': together(p[0], [p[1]]), 'boat-near-going': together(p[2], [p[3]])}
 
 def canoe(): return {'rowing': tight(boat.rowing(24))}   # drawn by code, in boat.py
+def balloons(): return balloon.all_()                     # and these, in balloon.py
 
 def ufo():                                  # its lights go on in turn, and the dome shines a little less
     u = poses('ufo-and-birds', 1, 1, (0, 16))[0]; R, Y, G = (255, 90, 74), (255, 215, 90), (109, 255, 154)
@@ -445,7 +446,7 @@ def penguin():                              # it has two legs: the bodies of its
     flop, *lies = [pad(g, W, H, 0, H - 1 - feet(g)) for g in (flop, *lies)]; lies = tight(lies)
     return {'walking': walk, 'standing': stay[:2], 'calling': stay[2:], 'flopping': [trim(flop), trim(lies[0])], 'sliding': lies[1:]}
 
-RECIPES = [birds, fish, ducks, squirrel, rabbit, ufo, adrift, canoe, gock, butterfly, dragonfly, firefly, frog, otter, turtle, kingfisher, woodpecker, fox, nessie,
+RECIPES = [birds, fish, ducks, squirrel, rabbit, ufo, adrift, canoe, balloons, gock, butterfly, dragonfly, firefly, frog, otter, turtle, kingfisher, woodpecker, fox, nessie,
            owl, raccoon, deer, beaver, heron, hummingbird, bat, bee, crow, goose, loon, swan,
            amazon_parrot, blue_and_yellow_macaw, hyacinth_macaw, scarlet_macaw, toco_toucan, capybara, giant_anteater, jaguar, maned_wolf,
            golden_lion_tamarin, sloth, anaconda, caiman, pink_river_dolphin, blue_morpho,

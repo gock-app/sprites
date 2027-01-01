@@ -215,7 +215,7 @@ def pose(p):
     for i, (x, v) in enumerate(((-2, .5), (-1, .62), (0, .7), (1, .74), (2, .66), (3, .5))):     # the collar
         s.put(round(neck[0]) + x, round(neck[1]) + (0 if x < 2 else 1), 'coat', v, .1*i)
     hull(s); lantern(s); oar(s, top, tip, flat); fist(s, hi, .02)
-    fist(s, arm(s, near, low, -1, False))
+    fist(s, arm(s, near, low, 1, False))
     return s
 
 

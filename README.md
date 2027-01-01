@@ -9,6 +9,7 @@ The animals of the dynamic wallpapers of Gock, and the converter that turns the 
 | `drawings` | The approved sheets, as ChatGPT drew them, with a magenta background. One folder for each animal |
 | `scripts` | The scripts that turn the sheets into the final sprite sheets, and take animals to a scene |
 | `animals` | The animals ready for Gock. One folder for each animal: its picture, with all of its poses, and an `animal.json` with how it moves, when it comes and how often |
+| `decor` | What a scene puts up for a feast, as Halloween and Christmas: `decor.png`, which `decor.py` draws by code, and a `feasts.json` for each scene. Copy both to the folder of the scene |
 
 The folders must stay side by side, with these names: the converter reads `drawings` and writes in `animals`.
 The sheets still waiting for approval go in a `new` folder beside them. It is only on your PC: git ignores it.
@@ -43,6 +44,7 @@ squares into one.
 | `squirrel` | `squirrel` | 32 | 2×2 | full |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | full |
 | `canoe` | none: `boat.py` draws it by code | | 24 | full; a whole stroke of the paddle |
+| `balloons` | none: `balloon.py` draws them by code | | 16 | full; four balloons, each with its flame out and in three poses of it |
 | `gock` | `gock` | 18 | 3×2 | full; the blink is the sitting pose with a line where each eye was |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2.25, with the feelers and the spots counting more |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | full |
@@ -490,7 +492,7 @@ pictures that match it. This one walks ashore and swims in the lake:
 ```
 
 Leave a drawing without a place, and its pictures are never shown. The movements are `fly`, `swim`, `drift`, `jump`, `visit`, `flit`,
-`dive`, `plunge`, `slide` and `row`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
+`dive`, `plunge`, `slide`, `row` and `float`. A place that has `moves` starts over: besides `speed` and `flock`, it takes nothing from the animal.
 
 `slide` is for the frozen lake, as the penguin: it walks in, throws itself on its belly, slides, gets up and stays for a while (`pauses`). It
 only comes in the seasons that the `manifest.gockscene` of the scene lists in `frozen`. Its drawing may have `diving` for when it throws itself
@@ -499,6 +501,10 @@ down, `sliding`, whose last pose is of when it pushes itself, and `rising` for w
 `row` is for a boat with somebody in it, as the canoe: it crosses the lake from one side to the other, and rests now and then (`stay`). Its
 poses are a whole stroke, from when the blade goes into the water, and it rests with the blade in the air, at about three quarters of them. The
 colors in `lights` are its lantern, which stays on, and `glow` is the color of its light on the boat and on the water.
+
+`float` is for a balloon, far over the hills: it goes the way of the wind, from one end of the `path` to the other, comes down little by little, and
+lights its flame to climb. `going` is its picture with the flame out, and `rising` are the poses of the flame, whose colors go in `lights`. It is behind
+the trees and the mountains, and does not come in a strong wind.
 
 Those of the water (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` and `row`) take no `path`: they are all over the lake, and go another way each time. Give the
 place a `shape` to keep them to a part of it. The farther they are, the smaller Gock paints them, so one drawing is enough: make it for the

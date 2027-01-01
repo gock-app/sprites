@@ -9,6 +9,7 @@ Os bichos dos wallpapers dinâmicos do Gock, e o conversor que transforma as fol
 | `drawings` | As folhas aprovadas, como o ChatGPT desenhou, com o fundo magenta. Uma pasta por bicho |
 | `scripts` | Os programas que transformam as folhas nas sprite sheets finais e levam os bichos para uma cena |
 | `animals` | Os bichos prontos para o Gock. Uma pasta por bicho: a imagem, com todas as poses, e o `animal.json`, que diz como ele se move, quando vem e a chance |
+| `decor` | Os enfeites de data, como Halloween e Natal: `decor.png`, que o `decor.py` desenha por código, e um `feasts.json` para cada cena. Copie os dois para a pasta da cena |
 
 As pastas precisam ficar lado a lado, com esses nomes: o conversor lê a `drawings` e escreve na `animals`.
 As folhas que ainda esperam aprovação ficam na pasta `new`, ao lado delas. Ela existe só no seu PC: o git a ignora.
@@ -42,6 +43,7 @@ vários em um.
 | `squirrel` | `squirrel` | 32 | 2×2 | inteiro |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | inteiro |
 | `canoe` | nenhuma: o `boat.py` desenha por código | | 24 | inteiro; uma remada completa |
+| `balloons` | nenhuma: o `balloon.py` desenha por código | | 16 | inteiro; quatro balões, cada um apagado e em três poses do fogo |
 | `gock` | `gock` | 18 | 3×2 | inteiro; a piscada é a pose sentada com um risco no lugar de cada olho |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2,25, com mais peso para as antenas e as pintas |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | inteiro |
@@ -489,7 +491,7 @@ que combinam. Este anda na margem e nada no lago:
 ]
 ```
 
-Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide` e `row`. Um
+Um desenho que nenhum lugar usa nunca aparece. Os movimentos são `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide`, `row` e `float`. Um
 lugar com `moves` começa do zero: fora `speed` e `flock`, não aproveita nada do bicho.
 
 O `slide` é para o lago congelado, como o pinguim: ele entra andando, se joga de barriga, desliza, levanta e fica um pouco (`pauses`). Só vem
@@ -499,6 +501,10 @@ nas estações que o `manifest.gockscene` da cena lista em `frozen`. O desenho p
 O `row` é para um barco com alguém dentro, como a canoa: ele atravessa o lago de um lado ao outro e descansa de vez em quando (`stay`). As poses
 são uma remada completa, desde que a pá entra na água, e o descanso é com a pá no ar, perto de três quartos delas. As cores em `lights` são a
 lanterna, que fica acesa, e `glow` é a cor da luz dela no barco e na água.
+
+O `float` é para um balão, bem longe, atrás dos morros: ele vai para onde o vento sopra, de uma ponta do `path` à outra, desce devagar e acende
+o fogo para subir. `going` é o desenho com o fogo apagado, e `rising` são as poses do fogo, com as cores dele em `lights`. Passa por trás das
+árvores e das montanhas, e não vem com vento forte.
 
 Os da água (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` e `row`) não têm `path`: andam pelo lago todo, cada vez por um caminho. Para ficarem só em uma parte,
 dê ao lugar um `shape`. Quanto mais longe, menores o Gock os pinta, então basta um desenho: faça-o para o meio do lago. Quem nada dá

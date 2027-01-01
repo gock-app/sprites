@@ -1,0 +1,182 @@
+{
+  "feasts": [
+    {
+      "id": "halloween",
+      "translations": {
+        "en-US": {
+          "name": "Halloween pumpkins",
+          "about": "Up from October 24 to 31. The candles are lit at sunset and at night."
+        },
+        "es-ES": {
+          "name": "Calabazas de Halloween",
+          "about": "Del 24 al 31 de octubre. Las velas se encienden al atardecer y de noche."
+        },
+        "pt-BR": {
+          "name": "Abóboras de Halloween",
+          "about": "De 24 a 31 de outubro. As velas acendem no pôr do sol e à noite."
+        }
+      },
+      "from": "10-24",
+      "to": "10-31",
+      "ornaments": [
+        {
+          "name": "end of the pier",
+          "pictures": ["pumpkin-1", "pumpkin-2", "pumpkin-3"],
+          "at": [375, 244.5],
+          "scale": 0.7,
+          "water": 261,
+          "out": "#2e1206"
+        },
+        {
+          "name": "middle of the pier",
+          "pictures": ["pumpkin-1", "pumpkin-2", "pumpkin-3"],
+          "at": [402, 242.5],
+          "scale": 0.7,
+          "water": 260,
+          "out": "#2e1206"
+        },
+        {
+          "name": "start of the pier",
+          "pictures": ["pumpkin-1", "pumpkin-2", "pumpkin-3"],
+          "at": [437, 240],
+          "scale": 0.7,
+          "water": 258,
+          "out": "#2e1206"
+        },
+        {
+          "name": "by the cabin",
+          "pictures": ["pumpkin-1", "pumpkin-2", "pumpkin-3"],
+          "at": [531, 236.5],
+          "scale": 0.7,
+          "out": "#2e1206"
+        },
+        {
+          "name": "stone on the near shore",
+          "pictures": ["great-pumpkin-1", "great-pumpkin-2", "great-pumpkin-3"],
+          "at": [140, 326],
+          "scale": 0.7,
+          "out": "#2e1206"
+        }
+      ]
+    },
+    {
+      "id": "christmas",
+      "translations": {
+        "en-US": {
+          "name": "Christmas lights",
+          "about": "Up from December 8 to January 6, with a snowman where it is winter. They are lit at sunset and at night."
+        },
+        "es-ES": {
+          "name": "Luces de Navidad",
+          "about": "Del 8 de diciembre al 6 de enero, con un muñeco de nieve donde es invierno. Se encienden al atardecer y de noche."
+        },
+        "pt-BR": {
+          "name": "Luzes de Natal",
+          "about": "De 8 de dezembro a 6 de janeiro, com um boneco de neve onde é inverno. Acendem no pôr do sol e à noite."
+        }
+      },
+      "from": "12-08",
+      "to": "01-06",
+      "ornaments": [
+        {
+          "name": "top of the pine",
+          "pictures": ["star-1"],
+          "at": [437, 204],
+          "scale": 0.7
+        },
+        {
+          "name": "gable",
+          "pictures": ["wreath-1"],
+          "at": [498.5, 197],
+          "scale": 0.7
+        },
+        {
+          "name": "snowman",
+          "pictures": ["snowman-1", "snowman-2"],
+          "at": [586, 238.5],
+          "scale": 0.7,
+          "seasons": ["winter"],
+          "white": [574, 230, 26, 14]
+        }
+      ],
+      "garlands": [
+        {
+          "name": "roof",
+          "line": [[469.5, 207], [498, 176], [527.5, 206.5], [567.5, 206]],
+          "gap": 4.6,
+          "sag": 0.9,
+          "colors": ["#ff5448", "#ffce54", "#5ce082", "#60b0ff"],
+          "mirror": [242.8, 1.12]
+        },
+        {
+          "name": "pine 1",
+          "line": [[435.2, 207], [438.8, 207]],
+          "gap": 3.6,
+          "sag": 0,
+          "bare": true,
+          "colors": ["#ff5448", "#ffce54", "#5ce082", "#60b0ff"]
+        },
+        {
+          "name": "pine 2",
+          "line": [[433.6, 212], [440.4, 212]],
+          "gap": 6.9,
+          "sag": 0,
+          "bare": true,
+          "colors": ["#ffce54", "#5ce082", "#60b0ff", "#ff5448"]
+        },
+        {
+          "name": "pine 3",
+          "line": [[431.9, 217], [442.1, 217]],
+          "gap": 5.1,
+          "sag": 1.4,
+          "bare": true,
+          "colors": ["#5ce082", "#60b0ff", "#ff5448", "#ffce54"]
+        },
+        {
+          "name": "pine 4",
+          "line": [[430.2, 222], [443.8, 222]],
+          "gap": 4.5,
+          "sag": 1.4,
+          "bare": true,
+          "colors": ["#60b0ff", "#ff5448", "#ffce54", "#5ce082"]
+        },
+        {
+          "name": "pine 5",
+          "line": [[428.6, 227], [445.4, 227]],
+          "gap": 5.6,
+          "sag": 1.4,
+          "bare": true,
+          "colors": ["#ff5448", "#ffce54", "#5ce082", "#60b0ff"]
+        }
+      ]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "pumpkin",
+      "size": [13, 13],
+      "poses": 3
+    },
+    {
+      "name": "great-pumpkin",
+      "size": [38, 36],
+      "poses": 3
+    },
+    {
+      "name": "snowman",
+      "size": [25, 31],
+      "poses": 2
+    },
+    {
+      "name": "wreath",
+      "size": [13, 14],
+      "poses": 1
+    },
+    {
+      "name": "star",
+      "size": [9, 9],
+      "poses": 1
+    }
+  ],
+  "lights": ["#ff8c28", "#ffb53e", "#ffd75e", "#fff2b4", "#f2c24a", "#ffe484", "#fff6cc"]
+}

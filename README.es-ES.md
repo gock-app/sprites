@@ -9,6 +9,7 @@ Los animales de los fondos de pantalla dinámicos de Gock, y el conversor que tr
 | `drawings` | Las hojas aprobadas, como las dibujó ChatGPT, con el fondo magenta. Una carpeta por animal |
 | `scripts` | Los programas que transforman las hojas en las sprite sheets finales y llevan los animales a una escena |
 | `animals` | Los animales listos para Gock. Una carpeta por animal: su imagen, con todas las poses, y el `animal.json`, que dice cómo se mueve, cuándo viene y con qué probabilidad |
+| `decor` | Los adornos de cada fiesta, como Halloween y Navidad: `decor.png`, que `decor.py` dibuja por código, y un `feasts.json` para cada escena. Copia los dos a la carpeta de la escena |
 
 Las carpetas deben estar una al lado de la otra, con esos nombres: el conversor lee `drawings` y escribe en `animals`.
 Las hojas que aún esperan aprobación van en la carpeta `new`, junto a ellas. Está solo en tu PC: git la ignora.
@@ -43,6 +44,7 @@ conversor junta varios en uno.
 | `squirrel` | `squirrel` | 32 | 2×2 | entero |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | entero |
 | `canoe` | ninguna: `boat.py` la dibuja por código | | 24 | entero; una palada completa |
+| `balloons` | ninguna: `balloon.py` los dibuja por código | | 16 | entero; cuatro globos, cada uno apagado y en tres poses de la llama |
 | `gock` | `gock` | 18 | 3×2 | entero; el parpadeo es la pose sentada con una raya en lugar de cada ojo |
 | `butterfly` | `butterfly` | 20 | 2×2 | 1 / 2,25, con más peso para las antenas y las manchas |
 | `dragonfly` | `dragonfly` | 32 | 2×2 | entero |
@@ -491,7 +493,7 @@ imágenes que le corresponden. Este camina por la orilla y nada en el lago:
 ]
 ```
 
-Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide` y `row`. Un
+Un dibujo que ningún lugar usa nunca aparece. Los movimientos son `fly`, `swim`, `drift`, `jump`, `visit`, `flit`, `dive`, `plunge`, `slide`, `row` y `float`. Un
 lugar con `moves` empieza de cero: salvo `speed` y `flock`, no toma nada del animal.
 
 `slide` es para el lago helado, como el pingüino: entra caminando, se tira de barriga, se desliza, se levanta y se queda un rato (`pauses`). Solo
@@ -501,6 +503,10 @@ cuya última pose es la de cuando se empuja; y `rising`, para cuando se levanta.
 `row` es para una barca con alguien dentro, como la canoa: cruza el lago de un lado a otro y descansa de vez en cuando (`stay`). Sus poses son
 una palada completa, desde que la pala entra en el agua, y descansa con la pala en el aire, hacia los tres cuartos de ellas. Los colores de
 `lights` son su farol, que queda encendido, y `glow` es el color de su luz en la barca y en el agua.
+
+`float` es para un globo, a lo lejos, sobre las colinas: va hacia donde sopla el viento, de una punta del `path` a la otra, baja poco a poco y
+enciende la llama para subir. `going` es el dibujo con la llama apagada, y `rising` son las poses de la llama, con sus colores en `lights`. Pasa por
+detrás de los árboles y las montañas, y no viene con viento fuerte.
 
 Los del agua (`swim`, `drift`, `jump`, `dive`, `plunge`, `slide` y `row`) no llevan `path`: andan por todo el lago, cada vez por un camino. Para que se queden en una
 parte, dale al lugar un `shape`. Cuanto más lejos, más pequeños los pinta Gock, así que basta un dibujo: hazlo para el medio del lago. El que

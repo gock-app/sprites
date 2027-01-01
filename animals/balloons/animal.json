@@ -1,0 +1,185 @@
+{
+  "id": "balloons",
+  "translations": {
+    "en-US": {
+      "name": "Hot-air balloon",
+      "about": "Goes by far away with the wind, and lights its flame to climb. From the sunrise to the sunset, in good weather."
+    },
+    "es-ES": {
+      "name": "Globo aerostático",
+      "about": "Pasa a lo lejos con el viento y enciende la llama para subir. Del amanecer al atardecer, con buen tiempo."
+    },
+    "pt-BR": {
+      "name": "Balão de ar quente",
+      "about": "Passa bem longe, com o vento, e acende o fogo para subir. Do amanhecer ao pôr do sol, com tempo bom."
+    }
+  },
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 2,
+      "afternoon": 1,
+      "sunset": 2
+    },
+    "summer": {
+      "sunrise": 3,
+      "morning": 2,
+      "afternoon": 1,
+      "sunset": 2
+    },
+    "autumn": {
+      "sunrise": 3,
+      "morning": 2,
+      "afternoon": 1,
+      "sunset": 2
+    },
+    "winter": {
+      "sunrise": 1.5,
+      "morning": 1,
+      "afternoon": 0.5,
+      "sunset": 1
+    }
+  },
+  "weathers": ["none", "partlyCloudy"],
+  "moves": "float",
+  "speed": 8,
+  "flock": [1, 2],
+  "places": [
+    {
+      "name": "over the hills",
+      "drawing": "far",
+      "scale": 0.7,
+      "rest": 20,
+      "path": [[-16, 104], [656, 104]]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "striped-floating",
+      "size": [31, 45],
+      "poses": 1
+    },
+    {
+      "name": "striped-burning",
+      "size": [31, 45],
+      "poses": 3
+    },
+    {
+      "name": "rainbow-floating",
+      "size": [31, 45],
+      "poses": 1
+    },
+    {
+      "name": "rainbow-burning",
+      "size": [31, 45],
+      "poses": 3
+    },
+    {
+      "name": "sunburst-floating",
+      "size": [31, 45],
+      "poses": 1
+    },
+    {
+      "name": "sunburst-burning",
+      "size": [31, 45],
+      "poses": 3
+    },
+    {
+      "name": "chequered-floating",
+      "size": [31, 45],
+      "poses": 1
+    },
+    {
+      "name": "chequered-burning",
+      "size": [31, 45],
+      "poses": 3
+    }
+  ],
+  "drawings": {
+    "far": {
+      "going": ["striped-floating-1"],
+      "rising": ["striped-burning-1", "striped-burning-2", "striped-burning-3"]
+    }
+  },
+  "lights": ["#ffa63d", "#ffd66b", "#fff5cc"],
+  "kinds": [
+    {
+      "name": "striped",
+      "translations": {
+        "en-US": {
+          "name": "Striped balloon"
+        },
+        "es-ES": {
+          "name": "Globo a rayas"
+        },
+        "pt-BR": {
+          "name": "Balão listrado"
+        }
+      }
+    },
+    {
+      "name": "rainbow",
+      "translations": {
+        "en-US": {
+          "name": "Rainbow balloon"
+        },
+        "es-ES": {
+          "name": "Globo arcoíris"
+        },
+        "pt-BR": {
+          "name": "Balão arco-íris"
+        }
+      },
+      "chance": 25,
+      "drawings": {
+        "far": {
+          "going": ["rainbow-floating-1"],
+          "rising": ["rainbow-burning-1", "rainbow-burning-2", "rainbow-burning-3"]
+        }
+      }
+    },
+    {
+      "name": "sunburst",
+      "translations": {
+        "en-US": {
+          "name": "Blue and gold balloon"
+        },
+        "es-ES": {
+          "name": "Globo azul y dorado"
+        },
+        "pt-BR": {
+          "name": "Balão azul e dourado"
+        }
+      },
+      "chance": 25,
+      "drawings": {
+        "far": {
+          "going": ["sunburst-floating-1"],
+          "rising": ["sunburst-burning-1", "sunburst-burning-2", "sunburst-burning-3"]
+        }
+      }
+    },
+    {
+      "name": "chequered",
+      "translations": {
+        "en-US": {
+          "name": "Chequered balloon"
+        },
+        "es-ES": {
+          "name": "Globo a cuadros"
+        },
+        "pt-BR": {
+          "name": "Balão quadriculado"
+        }
+      },
+      "chance": 25,
+      "drawings": {
+        "far": {
+          "going": ["chequered-floating-1"],
+          "rising": ["chequered-burning-1", "chequered-burning-2", "chequered-burning-3"]
+        }
+      }
+    }
+  ]
+}
