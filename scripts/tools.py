@@ -12,7 +12,7 @@ SIZE = {
     'raccoon-resting': 20,
     'owl-perched': 20,
     'crow-perched': 32, 'owl': 20, 'beaver': 24, 'heron': 16, 'hummingbird': 32, 'bat': 32, 'bee': 32, 'crow': 32, 'goose': 20, 'loon': 24, 'swan': 16,
-    'rabbit': 20, 'squirrel': 32, 'ducks': 24, 'rare-ducks': 24, 'fish-silver-and-koi': 28, 'fish-trout-and-perch': 28,
+    'rabbit': 20, 'rat': 12, 'squirrel': 32, 'ducks': 24, 'rare-ducks': 24, 'fish-silver-and-koi': 28, 'fish-trout-and-perch': 28,
     'bottle-and-boat': 32, 'ufo-and-birds': 32, 'gock': 18,
     'butterfly': 20, 'dragonfly': 32, 'otter': 16, 'kingfisher': 16, 'nessie': 11, 'woodpecker': 16, 'fox': 16,
     'fox-standing': 16, 'fox-walking': 16, 'frog': 16, 'turtle': 16, 'firefly': 24,
@@ -33,6 +33,7 @@ SIZE = {
     'horse': 8, 'cow': 8, 'sheep': 16, 'pig': 16, 'hen': 24, 'rooster-and-chicks': 20, 'wild-boar': 16,
     'tiger': 8, 'lion': 8, 'lioness': 8, 'elephant': 8, 'rhinoceros': 8, 'hippopotamus': 8, 'giraffe': 8, 'zebra': 8, 'ostrich': 8, 'flamingo': 12,
     'capuchin-monkey': 16, 'chimpanzee': 8, 'gorilla': 8, 'orangutan': 8, 'meerkat': 20, 'kangaroo': 8, 'koala': 20, 'panda': 12,
+    'goat': 12, 'billy-goat': 12, 'donkey': 8, 'camel': 8, 'dromedary': 8, 'leopard': 8, 'cheetah': 8,
 }
 lum = lambda c: (.3*c[0] + .59*c[1] + .11*c[2]) / 255
 def read(name):

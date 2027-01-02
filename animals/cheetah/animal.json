@@ -1,0 +1,122 @@
+{
+  "id": "cheetah",
+  "translations": {
+    "en-US": {
+      "name": "Cheetah",
+      "about": "Walks, crouches to stalk, sits, and lies on the grass for a long while."
+    },
+    "es-ES": {
+      "name": "Guepardo",
+      "about": "Camina, se agazapa para acechar, se sienta, y se echa en la hierba un buen rato."
+    },
+    "pt-BR": {
+      "name": "Guepardo",
+      "about": "Anda, se abaixa para espreitar, senta, e deita na grama por um bom tempo."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 3,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 3
+    },
+    "summer": {
+      "sunrise": 4,
+      "morning": 4,
+      "afternoon": 3,
+      "sunset": 4
+    },
+    "autumn": {
+      "sunrise": 3,
+      "morning": 4,
+      "afternoon": 4,
+      "sunset": 3
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 22,
+  "stride": 2,
+  "flock": [1, 2],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [75, 41],
+      "poses": 32
+    },
+    {
+      "name": "standing",
+      "size": [75, 41],
+      "poses": 2
+    },
+    {
+      "name": "stalking",
+      "size": [75, 41],
+      "poses": 1
+    },
+    {
+      "name": "sitting",
+      "size": [75, 41],
+      "poses": 1
+    },
+    {
+      "name": "resting",
+      "size": [75, 41],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30", "walking-31", "walking-32"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "stalk",
+          "often": 2,
+          "secs": [3, 7],
+          "rate": 1,
+          "frames": ["stalking-1"]
+        },
+        {
+          "name": "sit",
+          "often": 2,
+          "secs": [8, 20],
+          "rate": 1,
+          "frames": ["sitting-1"]
+        },
+        {
+          "name": "rest",
+          "often": 3,
+          "secs": [20, 45],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

@@ -41,6 +41,7 @@ vários em um.
 | `ducks` | `ducks` e `rare-ducks` | 24 | 2×2 | inteiro, e um menor para longe; o pato branco é o mesmo desenho com outras cores |
 | `rabbit` | `rabbit` | 20 | 2×2 | inteiro, e um menor para longe; o coelho branco é o mesmo desenho com outras cores |
 | `squirrel` | `squirrel` | 32 | 2×2 | inteiro |
+| `rat` | `rat` | 12 | 4×5 | inteiro; o `rodent.py` desenha a folha por código; corre, fareja, fica em pé e limpa o rosto |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | inteiro |
 | `canoe` | nenhuma: o `boat.py` desenha por código | | 24 | inteiro; uma remada completa |
 | `balloons` | nenhuma: o `balloon.py` desenha por código | | 16 | inteiro; quatro balões, cada um apagado e em três poses do fogo |
@@ -117,6 +118,13 @@ vários em um.
 | `kangaroo` | `kangaroo` | 8 | 2×2 | inteiro; pula e pisca por código |
 | `koala` | `koala` | 20 | 2×2 | inteiro; anda e pisca por código |
 | `panda` | `panda` | 12 | 2×2 | inteiro; anda como os ursos, por código |
+| `goat` | `goat` | 12 | 2×2 | inteiro; anda e pisca por código, e as outras poses são as da folha |
+| `billy_goat` | `billy-goat` | 12 | 2×2 | inteiro; anda e pisca por código, e as outras poses são as da folha |
+| `donkey` | `donkey` | 8 | 2×2 | inteiro; anda e pisca por código, e as outras poses são as da folha |
+| `camel` | `camel` | 8 | 2×2 | inteiro; anda e pisca por código, com as duas pernas do mesmo lado juntas, e as outras poses são as da folha |
+| `dromedary` | `dromedary` | 8 | 2×2 | inteiro; anda e pisca por código, com as duas pernas do mesmo lado juntas, e as outras poses são as da folha |
+| `leopard` | `leopard` | 8 | 2×2 | inteiro; anda e pisca por código, e as outras poses são as da folha |
+| `cheetah` | `cheetah` | 8 | 2×2 | inteiro; anda e pisca por código, e as outras poses são as da folha |
 
 ## A imagem de um bicho
 
@@ -213,7 +221,8 @@ escolhe esse andar:
 Com listras, ou com a coxa e o ombro à mostra, a perna que gira sozinha parece descolada do corpo. Por isso o `stride.py` não corta nem
 pinta nada: cada linha do desenho desliza, a coxa e o ombro vão junto com a perna, e o flanco entre eles estica. Os passos são os do
 `puppet.py`, ou os de um cavalo com `"gait": "hoof"`. O `slide`, no `walks.json`, é o que escolhe esse andar. Andam assim
-os felinos grandes, a zebra, o tamanduá, o mico-leão-dourado, o lobo, o cachorro, o alce, o cervo, o javali e o rinoceronte:
+os felinos grandes, a zebra, o tamanduá, o mico-leão-dourado, o lobo, o cachorro, o alce, o cervo, o javali, o rinoceronte,
+a cabra, o bode, o burro e os camelos:
 
 | Campo | O que diz |
 |---|---|

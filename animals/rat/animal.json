@@ -1,0 +1,140 @@
+{
+  "id": "rat",
+  "translations": {
+    "en-US": {
+      "name": "Rat",
+      "about": "From sunset to sunrise, in short dashes, with stops to sniff around and wash its face."
+    },
+    "es-ES": {
+      "name": "Rata",
+      "about": "Del atardecer al amanecer, en carreras cortas, con paradas para olfatear y limpiarse la cara."
+    },
+    "pt-BR": {
+      "name": "Rato",
+      "about": "Do pôr do sol ao amanhecer, em corridinhas, com paradas para farejar e limpar o rosto."
+    }
+  },
+  "family": "mammals",
+  "scenes": ["whispering-lake"],
+  "chance": {
+    "spring": {
+      "sunrise": 6,
+      "sunset": 9,
+      "night": 11
+    },
+    "summer": {
+      "sunrise": 6,
+      "sunset": 10,
+      "night": 12
+    },
+    "autumn": {
+      "sunrise": 7,
+      "sunset": 11,
+      "night": 12
+    },
+    "winter": {
+      "sunrise": 3,
+      "sunset": 4,
+      "night": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 30,
+  "stride": 36,
+  "flock": [1, 1],
+  "stay": [15, 45],
+  "pauses": [0.25, 1.8],
+  "places": [
+    {
+      "name": "pier",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[656, 238], [600, 240], [530, 241], [472, 239], [462, 238], [404, 243]],
+      "rest": 20
+    },
+    {
+      "name": "grass of the cabin",
+      "drawing": "near",
+      "scale": 0.67,
+      "path": [[656, 238], [600, 240], [565, 241]],
+      "rest": 20
+    },
+    {
+      "name": "foot of the tree",
+      "drawing": "near",
+      "path": [[-16, 296], [20, 290], [44, 287]],
+      "rest": 30
+    },
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [210, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [470, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "running",
+      "size": [26, 14],
+      "poses": 8
+    },
+    {
+      "name": "sniffing",
+      "size": [26, 14],
+      "poses": 4
+    },
+    {
+      "name": "rearing",
+      "size": [26, 14],
+      "poses": 3
+    },
+    {
+      "name": "washing",
+      "size": [26, 14],
+      "poses": 4
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["sniffing-1", "running-1", "running-2", "running-3", "running-4", "running-5", "running-6", "running-7", "running-8", "running-1", "running-2", "running-3", "running-4", "running-5", "running-6", "running-7", "running-8", "running-1", "running-2", "running-3", "running-4", "running-5", "running-6", "running-7", "running-8", "running-1", "running-2", "running-3", "running-4", "running-5", "running-6", "running-7", "running-8", "running-1", "running-2", "running-3", "running-4", "running-5", "running-6", "running-7", "running-8"],
+      "staying": ["sniffing-1"],
+      "acts": [
+        {
+          "name": "sniff",
+          "often": 4,
+          "secs": [0.6, 1.8],
+          "rate": 7,
+          "frames": ["sniffing-2", "sniffing-1", "sniffing-2", "sniffing-3"]
+        },
+        {
+          "name": "listen",
+          "often": 1,
+          "secs": [0.8, 2.5],
+          "rate": 1,
+          "frames": ["sniffing-4"]
+        },
+        {
+          "name": "rear",
+          "often": 2,
+          "secs": [2, 5],
+          "rate": 2.5,
+          "frames": ["rearing-1", "rearing-2", "rearing-1", "rearing-1", "rearing-3", "rearing-3"]
+        },
+        {
+          "name": "wash",
+          "often": 2,
+          "secs": [2, 5],
+          "rate": 9,
+          "frames": ["washing-1", "washing-2", "washing-3", "washing-4", "washing-3", "washing-2"]
+        }
+      ]
+    }
+  }
+}

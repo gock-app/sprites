@@ -46,6 +46,8 @@ def rabbit():
         for name, frames in (('near-going', go), ('near-staying', stay), ('far-going', far_go), ('far-staying', far_stay)): all[n + name] = [f(g) for g in frames]
     return all
 
+def rat():                                  # rodent.py draws the sheet; all on the same canvas
+    p = [[r[3:29] for r in g[2:16]] for g in poses('rat', 4, 5, fixed=True)]; return {'running': p[:8], 'sniffing': p[8:12], 'rearing': p[12:15], 'washing': p[16:]}
 def squirrel():
     p = poses('squirrel', 2, 2); return {'near-going': p[:2], 'near-staying': together(p[2], [p[3]])}
 
@@ -446,14 +448,27 @@ def penguin():                              # it has two legs: the bodies of its
     flop, *lies = [pad(g, W, H, 0, H - 1 - feet(g)) for g in (flop, *lies)]; lies = tight(lies)
     return {'walking': walk, 'standing': stay[:2], 'calling': stay[2:], 'flopping': [trim(flop), trim(lies[0])], 'sliding': lies[1:]}
 
-RECIPES = [birds, fish, ducks, squirrel, rabbit, ufo, adrift, canoe, balloons, gock, butterfly, dragonfly, firefly, frog, otter, turtle, kingfisher, woodpecker, fox, nessie,
+def plain(sheet, lid, *names):              # the walk by code of the first pose, its blink, and the four poses as they are in the sheet; lid: {color: the squares it takes as the eye shuts}
+    p = grounded(cells(sheet)); walk, f = afoot(sheet.replace('-', '_'), p[0], [p[0], shut(p[0], {at: c for c, squares in lid.items() for at in squares}), *p[1:]])
+    return {'walking': walk, 'standing': f[:2], **{n: [g] for n, g in zip(names, f[2:])}}
+def goat(): return plain('goat', {'#dccbb0': [(5, 34), (6, 32)], '#8a5a35': [(6, 33), (6, 34)]}, 'grazing', 'calling', 'resting')
+def billy_goat(): return plain('billy-goat', {'#cdbb9d': [(7, 39)], '#6e5a48': [(8, 39), (8, 40)]}, 'grazing', 'butting', 'resting')
+def donkey():
+    return plain('donkey', {'#a39a94': [(13, 47), (13, 48), (13, 49)], '#8a817c': [(14, x) for x in range(46, 51)] + [(15, 46), (15, 50), (16, 47), (16, 48), (16, 49)], '#3a3230': [(15, 47), (15, 48), (15, 49)]}, 'grazing', 'calling', 'resting')
+def camel(): return plain('camel', {'#c9955a': [(7, 66), (7, 67), (7, 68)], '#5a3a20': [(8, 66), (8, 67), (8, 68)]}, 'grazing', 'calling', 'resting')
+def dromedary(): return plain('dromedary', {'#cba46e': [(7, 62), (7, 63), (7, 64)], '#7a5a34': [(8, 62), (8, 63), (8, 64)]}, 'grazing', 'calling', 'resting')
+def leopard(): return plain('leopard', {'#e0a950': [(4, 57), (4, 58), (4, 59)], '#2a1a11': [(5, 58), (5, 59), (5, 60)]}, 'stalking', 'sitting', 'resting')
+def cheetah(): return plain('cheetah', {'#e8bd6c': [(3, 58), (3, 59), (3, 60)], '#d2a152': [(4, 59), (4, 60)], '#2e1e14': [(5, 58), (5, 59), (5, 60)]}, 'stalking', 'sitting', 'resting')
+
+RECIPES = [birds, fish, ducks, squirrel, rabbit, rat, ufo, adrift, canoe, balloons, gock, butterfly, dragonfly, firefly, frog, otter, turtle, kingfisher, woodpecker, fox, nessie,
            owl, raccoon, deer, beaver, heron, hummingbird, bat, bee, crow, goose, loon, swan,
            amazon_parrot, blue_and_yellow_macaw, hyacinth_macaw, scarlet_macaw, toco_toucan, capybara, giant_anteater, jaguar, maned_wolf,
            golden_lion_tamarin, sloth, anaconda, caiman, pink_river_dolphin, blue_morpho,
            snowshoe_hare, ermine, cardinal, snowy_owl, moose, wolf, bear, polar_bear, dog, cat, penguin,
            horse, cow, sheep, pig, wild_boar, chickens,
            tiger, lion, lioness, elephant, rhinoceros, hippopotamus, giraffe, zebra, ostrich, flamingo,
-           capuchin_monkey, chimpanzee, gorilla, orangutan, meerkat, kangaroo, koala, panda]
+           capuchin_monkey, chimpanzee, gorilla, orangutan, meerkat, kangaroo, koala, panda,
+           goat, billy_goat, donkey, camel, dromedary, leopard, cheetah]
 
 def write(folder, animal, drawn):
     n = save(folder, animal, drawn); print(animal, n, 'poses' + ''.join(f'; stride {v}{k[len(animal):]}' for k, v in STRIDES.items() if k.split(' at ')[0] == animal))

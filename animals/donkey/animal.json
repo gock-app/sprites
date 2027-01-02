@@ -1,0 +1,126 @@
+{
+  "id": "donkey",
+  "translations": {
+    "en-US": {
+      "name": "Donkey",
+      "about": "Walks, grazes and brays, or lies on the grass."
+    },
+    "es-ES": {
+      "name": "Burro",
+      "about": "Camina, pasta y rebuzna, o se echa en la hierba."
+    },
+    "pt-BR": {
+      "name": "Burro",
+      "about": "Anda, pasta e zurra, ou deita na grama."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 10,
+      "sunset": 8
+    },
+    "summer": {
+      "sunrise": 8,
+      "morning": 10,
+      "afternoon": 8,
+      "sunset": 8
+    },
+    "autumn": {
+      "sunrise": 6,
+      "morning": 8,
+      "afternoon": 8,
+      "sunset": 6
+    },
+    "winter": {
+      "morning": 5,
+      "afternoon": 5
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast", "lightFog"],
+  "moves": "visit",
+  "speed": 16,
+  "stride": 2,
+  "flock": [1, 2],
+  "stay": [40, 100],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-44, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[684, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [61, 42],
+      "poses": 18
+    },
+    {
+      "name": "standing",
+      "size": [61, 42],
+      "poses": 2
+    },
+    {
+      "name": "grazing",
+      "size": [61, 42],
+      "poses": 1
+    },
+    {
+      "name": "calling",
+      "size": [61, 42],
+      "poses": 1
+    },
+    {
+      "name": "resting",
+      "size": [61, 42],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "graze",
+          "often": 4,
+          "secs": [6, 14],
+          "rate": 1,
+          "frames": ["grazing-1"]
+        },
+        {
+          "name": "call",
+          "often": 2,
+          "secs": [1.5, 3],
+          "rate": 1,
+          "frames": ["calling-1"]
+        },
+        {
+          "name": "rest",
+          "often": 1,
+          "secs": [15, 40],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

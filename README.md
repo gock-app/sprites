@@ -42,6 +42,7 @@ squares into one.
 | `ducks` | `ducks` and `rare-ducks` | 24 | 2×2 | full, and a smaller one for far away; the white duck is the same drawing in other colors |
 | `rabbit` | `rabbit` | 20 | 2×2 | full, and a smaller one for far away; the white rabbit is the same drawing in other colors |
 | `squirrel` | `squirrel` | 32 | 2×2 | full |
+| `rat` | `rat` | 12 | 4×5 | full; `rodent.py` draws the sheet by code; it runs, sniffs, stands up and washes its face |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | full |
 | `canoe` | none: `boat.py` draws it by code | | 24 | full; a whole stroke of the paddle |
 | `balloons` | none: `balloon.py` draws them by code | | 16 | full; four balloons, each with its flame out and in three poses of it |
@@ -118,6 +119,13 @@ squares into one.
 | `kangaroo` | `kangaroo` | 8 | 2×2 | full; it hops and blinks by code |
 | `koala` | `koala` | 20 | 2×2 | full; it walks and blinks by code |
 | `panda` | `panda` | 12 | 2×2 | full; it walks as the bears, by code |
+| `goat` | `goat` | 12 | 2×2 | full; it walks and blinks by code, and its other poses are those of the sheet |
+| `billy_goat` | `billy-goat` | 12 | 2×2 | full; it walks and blinks by code, and its other poses are those of the sheet |
+| `donkey` | `donkey` | 8 | 2×2 | full; it walks and blinks by code, and its other poses are those of the sheet |
+| `camel` | `camel` | 8 | 2×2 | full; it walks and blinks by code, the two legs of a side together, and its other poses are those of the sheet |
+| `dromedary` | `dromedary` | 8 | 2×2 | full; it walks and blinks by code, the two legs of a side together, and its other poses are those of the sheet |
+| `leopard` | `leopard` | 8 | 2×2 | full; it walks and blinks by code, and its other poses are those of the sheet |
+| `cheetah` | `cheetah` | 8 | 2×2 | full; it walks and blinks by code, and its other poses are those of the sheet |
 
 ## The picture of an animal
 
@@ -211,7 +219,8 @@ whole around its joint. A leg is as thick in the air as on the ground, with the 
 With stripes, or a thigh and a shoulder that show, a leg that turns alone looks loose from the body. So `stride.py` cuts nothing and paints
 nothing: each row of the drawing slides, the thigh and the shoulder go with the leg, and the flank between them stretches. The steps are
 those of `puppet.py`, or of a horse with `"gait": "hoof"`. `slide` in `walks.json` chooses it. So walk the
-big cats, the zebra, the giant anteater, the golden lion tamarin, the wolf, the dog, the moose, the deer, the wild boar and the rhinoceros:
+big cats, the zebra, the giant anteater, the golden lion tamarin, the wolf, the dog, the moose, the deer, the wild boar, the rhinoceros, the
+goats, the donkey and the camels:
 
 | Field | What it says |
 |---|---|

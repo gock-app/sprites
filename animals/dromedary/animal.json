@@ -1,0 +1,122 @@
+{
+  "id": "dromedary",
+  "translations": {
+    "en-US": {
+      "name": "Dromedary",
+      "about": "The one with a single hump. Walks, eats the grass and bellows, or lies down."
+    },
+    "es-ES": {
+      "name": "Dromedario",
+      "about": "El de una sola joroba. Camina, come hierba y brama, o se echa."
+    },
+    "pt-BR": {
+      "name": "Dromedário",
+      "about": "O de uma corcova só. Anda, come grama e berra, ou deita."
+    }
+  },
+  "family": "mammals",
+  "scenes": [],
+  "chance": {
+    "spring": {
+      "sunrise": 4,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 4
+    },
+    "summer": {
+      "sunrise": 5,
+      "morning": 6,
+      "afternoon": 6,
+      "sunset": 5
+    },
+    "autumn": {
+      "sunrise": 4,
+      "morning": 5,
+      "afternoon": 5,
+      "sunset": 4
+    }
+  },
+  "weathers": ["none", "partlyCloudy", "overcast"],
+  "moves": "visit",
+  "speed": 21,
+  "stride": 2,
+  "flock": [1, 3],
+  "stay": [50, 110],
+  "places": [
+    {
+      "name": "front grass on the left",
+      "drawing": "near",
+      "path": [[-50, 357], [120, 357], [300, 355]],
+      "rest": 10
+    },
+    {
+      "name": "front grass on the right",
+      "drawing": "near",
+      "path": [[690, 357], [500, 356], [400, 355]],
+      "rest": 10
+    }
+  ],
+  "sheet": [
+    {
+      "name": "walking",
+      "size": [75, 60],
+      "poses": 32
+    },
+    {
+      "name": "standing",
+      "size": [75, 60],
+      "poses": 2
+    },
+    {
+      "name": "grazing",
+      "size": [75, 60],
+      "poses": 1
+    },
+    {
+      "name": "calling",
+      "size": [75, 60],
+      "poses": 1
+    },
+    {
+      "name": "resting",
+      "size": [75, 60],
+      "poses": 1
+    }
+  ],
+  "drawings": {
+    "near": {
+      "going": ["walking-1", "walking-2", "walking-3", "walking-4", "walking-5", "walking-6", "walking-7", "walking-8", "walking-9", "walking-10", "walking-11", "walking-12", "walking-13", "walking-14", "walking-15", "walking-16", "walking-17", "walking-18", "walking-19", "walking-20", "walking-21", "walking-22", "walking-23", "walking-24", "walking-25", "walking-26", "walking-27", "walking-28", "walking-29", "walking-30", "walking-31", "walking-32"],
+      "staying": ["standing-1"],
+      "acts": [
+        {
+          "name": "blink",
+          "often": 3,
+          "secs": [0.15, 0.25],
+          "rate": 1,
+          "frames": ["standing-2"]
+        },
+        {
+          "name": "graze",
+          "often": 4,
+          "secs": [6, 14],
+          "rate": 1,
+          "frames": ["grazing-1"]
+        },
+        {
+          "name": "call",
+          "often": 2,
+          "secs": [1.5, 3],
+          "rate": 1,
+          "frames": ["calling-1"]
+        },
+        {
+          "name": "rest",
+          "often": 2,
+          "secs": [20, 45],
+          "rate": 1,
+          "frames": ["resting-1"]
+        }
+      ]
+    }
+  }
+}

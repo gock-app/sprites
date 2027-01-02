@@ -42,6 +42,7 @@ conversor junta varios en uno.
 | `ducks` | `ducks` y `rare-ducks` | 24 | 2×2 | entero, y uno menor para lejos; el pato blanco es el mismo dibujo con otros colores |
 | `rabbit` | `rabbit` | 20 | 2×2 | entero, y uno menor para lejos; el conejo blanco es el mismo dibujo con otros colores |
 | `squirrel` | `squirrel` | 32 | 2×2 | entero |
+| `rat` | `rat` | 12 | 4×5 | entero; `rodent.py` dibuja la hoja por código; corre, olfatea, se pone de pie y se limpia la cara |
 | `adrift` | `bottle-and-boat` | 32 | 2×2 | entero |
 | `canoe` | ninguna: `boat.py` la dibuja por código | | 24 | entero; una palada completa |
 | `balloons` | ninguna: `balloon.py` los dibuja por código | | 16 | entero; cuatro globos, cada uno apagado y en tres poses de la llama |
@@ -118,6 +119,13 @@ conversor junta varios en uno.
 | `kangaroo` | `kangaroo` | 8 | 2×2 | entero; salta y parpadea por código |
 | `koala` | `koala` | 20 | 2×2 | entero; camina y parpadea por código |
 | `panda` | `panda` | 12 | 2×2 | entero; camina como los osos, por código |
+| `goat` | `goat` | 12 | 2×2 | entero; camina y parpadea por código, y las demás poses son las de la hoja |
+| `billy_goat` | `billy-goat` | 12 | 2×2 | entero; camina y parpadea por código, y las demás poses son las de la hoja |
+| `donkey` | `donkey` | 8 | 2×2 | entero; camina y parpadea por código, y las demás poses son las de la hoja |
+| `camel` | `camel` | 8 | 2×2 | entero; camina y parpadea por código, con las dos patas del mismo lado juntas, y las demás poses son las de la hoja |
+| `dromedary` | `dromedary` | 8 | 2×2 | entero; camina y parpadea por código, con las dos patas del mismo lado juntas, y las demás poses son las de la hoja |
+| `leopard` | `leopard` | 8 | 2×2 | entero; camina y parpadea por código, y las demás poses son las de la hoja |
+| `cheetah` | `cheetah` | 8 | 2×2 | entero; camina y parpadea por código, y las demás poses son las de la hoja |
 
 ## La imagen de un animal
 
@@ -214,7 +222,8 @@ gira entero alrededor de su articulación. La pata es tan gruesa en el aire como
 Con rayas, o con el muslo y el hombro a la vista, la pata que gira sola parece despegada del cuerpo. Por eso `stride.py` no corta ni pinta
 nada: cada fila del dibujo se desliza, el muslo y el hombro van con la pata, y el flanco entre ellos se estira. Los pasos son los de
 `puppet.py`, o los de un caballo con `"gait": "hoof"`. `slide`, en `walks.json`, es lo que elige este andar. Andan así
-los grandes felinos, la cebra, el oso hormiguero, el tití león dorado, el lobo, el perro, el alce, el ciervo, el jabalí y el rinoceronte:
+los grandes felinos, la cebra, el oso hormiguero, el tití león dorado, el lobo, el perro, el alce, el ciervo, el jabalí, el rinoceronte,
+la cabra, el macho cabrío, el burro y los camellos:
 
 | Campo | Qué dice |
 |---|---|
